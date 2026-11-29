@@ -634,6 +634,37 @@ img, svg { vertical-align: middle; }
 .hintline.warn { color: #B45309; }
 
 /* ==========================================================================
+   문의 폼 (/contact.html)
+   ========================================================================== */
+.contact-form { display: grid; gap: 11px; margin: 12px 0 8px; }
+.contact-form .cf-row { display: grid; gap: 11px; grid-template-columns: 1fr 1fr; align-items: start; }
+.contact-form .field > span i { font-style: normal; font-weight: 500; color: var(--meta); }
+.contact-form .field .req { color: #D92D20; font-weight: 800; }
+.contact-form .textarea { min-height: 132px; }
+.contact-form .cf-count { font-size: 11px; color: var(--meta); text-align: right; margin-top: -6px; }
+.contact-form .cf-agree {
+  display: flex; gap: 8px; align-items: flex-start;
+  font-size: 12.5px; color: var(--ink-2); line-height: 1.6; cursor: pointer;
+}
+.contact-form .cf-agree input { margin: 3px 0 0; flex: none; width: 15px; height: 15px; accent-color: var(--navy); }
+.contact-form .cf-agree a { text-decoration: underline; }
+.contact-form .cf-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 2px; }
+.contact-form .cf-actions .btn.primary { padding: 10px 24px; font-size: 13.5px; }
+.contact-form .cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cf-status {
+  font-size: 13px; line-height: 1.7; border-radius: var(--radius-sm);
+  padding: 11px 13px; border: 1px solid var(--line); background: var(--surface-2);
+}
+.cf-status[hidden] { display: none; }
+.cf-status.ok { background: #ECFDF3; border-color: #ABEFC6; color: #067647; }
+.cf-status.ok b { color: #05603A; }
+.cf-status.err { background: #FEF3F2; border-color: #FECDCA; color: #B42318; }
+.cf-receipt { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: -.02em; }
+@media (max-width: 640px) {
+  .contact-form .cf-row { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
    자유 수다방
    ========================================================================== */
 .tag {

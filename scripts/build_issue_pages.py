@@ -400,6 +400,7 @@ FOOT = """
         <a href="/issues/">이슈 전체</a>
         <a href="/articles/">확률 리포트</a>
         <a href="/about.html">서비스 소개</a>
+        <a href="/contact.html">문의하기</a>
         <a href="/privacy.html">개인정보처리방침</a>
         <a href="/terms.html">이용약관</a>
         <a href="/disclaimer.html">면책 고지</a>
@@ -904,6 +905,7 @@ def render_sitemap(items: list, data: dict, slug_map: dict) -> str:
         (SITE + "/", "hourly", "1.0", last),
         (SITE + "/issues/", "hourly", "0.9", last),
         (SITE + "/about.html", "monthly", "0.6", ""),
+        (SITE + "/contact.html", "yearly", "0.4", ""),
         (SITE + "/terms.html", "yearly", "0.4", ""),
         (SITE + "/privacy.html", "yearly", "0.3", ""),
         (SITE + "/disclaimer.html", "yearly", "0.3", ""),
