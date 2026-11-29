@@ -739,10 +739,19 @@ def main() -> int:
     others = {a["slug"]: a for a in items}
     today = date.today().isoformat()
 
+    # OG 이미지를 페이지보다 먼저 만든다. 나중에 만들면 첫 빌드에서 og:image 태그가
+    # 빠진 HTML이 나오고(이미지 404), 두 번째 빌드에서야 채워지는 순서 문제가 생긴다.
+    made = sum(1 for a in items if build_og(a))
+    if made == 0:
+        print("  · OG 이미지는 건너뜁니다(Pillow·폰트 없음). 기존 이미지를 그대로 씁니다.")
+
     pages = {}
+    missing_og = []
     for a in items:
         og_path = OG_DIR / f"art-{a['slug']}.png"
         og_url = f"{SITE}/og/art-{a['slug']}.png" if og_path.exists() else ""
+        if not og_url:
+            missing_og.append(a["slug"])
         pages[f"{a['slug']}.html"] = render_article(a, doc, others, idx, og_url)
 
     pages["index.html"] = render_index(items, doc, idx)
@@ -760,9 +769,9 @@ def main() -> int:
     for name, doc_html in pages.items():
         (articles_lib.ARTICLES_DIR / name).write_text(doc_html, encoding="utf-8")
 
-    made = sum(1 for a in items if build_og(a))
-    if made == 0:
-        print("  · OG 이미지는 건너뜁니다(Pillow·폰트 없음). 기존 이미지를 그대로 씁니다.")
+    if missing_og:
+        print(f"  ! OG 이미지가 없어 og:image 없이 만든 아티클: {', '.join(missing_og)}",
+              file=sys.stderr)
 
     if not args.no_sitemap:
         sync_sitemap()
