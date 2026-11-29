@@ -856,6 +856,8 @@
   document.addEventListener("click", function (e) {
     var tab = e.target.closest ? e.target.closest(".hd-tabs .tab") : null;
     if (tab) {
+      // 링크형 탭(/articles/ 등 다른 페이지로 가는 탭)은 그대로 이동시킨다.
+      if (tab.tagName === "A" && tab.getAttribute("href")) return;
       e.preventDefault();
       setTab(tab.getAttribute("data-tab"));
     }

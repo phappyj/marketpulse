@@ -33,6 +33,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 # 사생활·성추문·가십성 스캔들 필터(scripts/content_filter.py) — 수집 스크립트와 같은 기준.
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from content_filter import blocked_reason  # noqa: E402
+try:  # 검색 아티클(/articles/) URL — data/articles.json 이 없으면 빈 목록
+    import articles_lib  # noqa: E402
+except Exception:  # noqa: BLE001
+    articles_lib = None
 DATA_PATH = ROOT / "data" / "markets.json"
 ISSUES_DIR = ROOT / "issues"
 OG_DIR = ROOT / "og"
@@ -369,6 +373,7 @@ def head(title: str, desc: str, canonical: str, og_type: str = "article",
       <a class="tab" href="/#/live">오늘의 확률</a>
       <a class="tab" href="/#/talk">자유 수다방</a>
       <a class="tab" href="/#/guide">이슈 해설</a>
+      <a class="tab" href="/articles/">확률 리포트</a>
     </nav>
     <div class="hd-right">
       <a class="btn sm" href="/issues/">이슈 전체</a>
@@ -393,6 +398,7 @@ FOOT = """
       <nav class="footer-links" aria-label="사이트 정보">
         <a href="/">홈</a>
         <a href="/issues/">이슈 전체</a>
+        <a href="/articles/">확률 리포트</a>
         <a href="/about.html">서비스 소개</a>
         <a href="/privacy.html">개인정보처리방침</a>
         <a href="/terms.html">이용약관</a>
@@ -905,6 +911,14 @@ def render_sitemap(items: list, data: dict, slug_map: dict) -> str:
     for x in items:
         urls.append((f"{SITE}/issues/{slug_map[x['key']]}.html", "hourly", "0.8", last))
 
+    # 검색 아티클(/articles/) — 이 스크립트가 sitemap.xml 을 통째로 다시 쓰기 때문에
+    # 아티클 URL 을 여기서 합치지 않으면 2시간마다 사라진다.
+    if articles_lib is not None:
+        try:
+            urls.extend(articles_lib.sitemap_entries())
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! 아티클 sitemap 병합 실패: {e}", file=sys.stderr)
+
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, freq, prio, mod in urls:
@@ -920,6 +934,8 @@ def render_sitemap(items: list, data: dict, slug_map: dict) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않고 결과만 확인")
+    ap.add_argument("--sitemap-only", action="store_true",
+                    help="sitemap.xml 만 다시 쓴다(아티클 빌드에서 호출할 때)")
     args = ap.parse_args()
 
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
@@ -957,6 +973,16 @@ def main() -> int:
             n += 1
         used.add(s)
         slug_map[it["key"]] = s
+
+    if args.sitemap_only:
+        sitemap = render_sitemap(items, data, slug_map)
+        if args.dry_run:
+            print("(dry-run: sitemap.xml 을 쓰지 않았습니다)")
+            return 0
+        SITEMAP_PATH.write_text(sitemap, encoding="utf-8")
+        n_art = len(articles_lib.sitemap_entries()) if articles_lib is not None else 0
+        print(f"  → sitemap.xml ({len(items) + 6 + n_art}개 URL, 아티클 {n_art}개 포함)")
+        return 0
 
     pages = {f"{slug_map[it['key']]}.html": render_issue(it, items, data, slug_map) for it in items}
     pages["index.html"] = render_hub(items, data, slug_map)
@@ -1024,7 +1050,8 @@ def main() -> int:
         print(f"  · 정리한 페이지 {removed}개")
 
     SITEMAP_PATH.write_text(sitemap, encoding="utf-8")
-    print(f"  → sitemap.xml ({len(items) + 6}개 URL)")
+    n_art = len(articles_lib.sitemap_entries()) if articles_lib is not None else 0
+    print(f"  → sitemap.xml ({len(items) + 6 + n_art}개 URL, 아티클 {n_art}개 포함)")
     return 0
 
 

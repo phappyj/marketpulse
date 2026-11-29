@@ -16,11 +16,12 @@
 | 실시간 예측판 | TOP 3 + 카테고리 필터 + 이슈 카드(시장 확률, 한줄 투표, 댓글) |
 | 자유 수다방 | 말머리(금리·증시 / 코인 / AI·빅테크 / 자유) 게시판, 글·댓글 |
 | 이슈 해설 | 숫자를 읽는 네 가지 규칙, 여론과 시장 확률의 차이, 운영 원칙, FAQ |
+| 확률 리포트 | 검색 키워드형 해설 아티클 `/articles/` — 확률 비교표 · 배경 · 상반된 시각 · FAQ |
 
 ## 구조
 
 ```
-index.html                 메인 (탭 3개: 실시간 예측판 / 자유 수다방 / 이슈 해설)
+index.html                 메인 (탭 4개: 실시간 예측판 / 자유 수다방 / 이슈 해설 / 확률 리포트)
 about.html                 서비스 소개 · 편집 원칙
 privacy.html               개인정보처리방침
 terms.html                 이용약관
@@ -32,9 +33,14 @@ assets/app.js              데이터 렌더 · 한줄 투표 · 이슈 댓글
 assets/community.js        자유 수다방 (목록 · 글쓰기 · 상세 · 댓글)
 assets/favicon.svg         파비콘
 data/markets.json          사이트가 읽는 데이터 (자동 생성)
+data/articles.json         /articles/ 확률 리포트 원본 (제목 · 비교표 · 본문 · FAQ)
+articles/                  생성된 아티클 페이지 (index.html + {slug}.html, 손대지 않음)
+assets/articles.css        아티클 전용 보조 스타일
 db/schema.sql              Supabase 스키마 (테이블 · RLS · RPC)
 scripts/fetch_markets.py   Kalshi · Polymarket 공개 API → markets.json (표준 라이브러리만 사용)
-scripts/build_issue_pages.py  이슈별 SEO 페이지 · sitemap.xml 생성
+scripts/build_issue_pages.py  이슈별 SEO 페이지 · sitemap.xml 생성(아티클 URL 병합)
+scripts/articles_lib.py    articles.json 로더 · sitemap 아티클 URL (공용)
+scripts/build_articles.py  /articles/ 아티클 페이지 · OG 이미지 생성
 scripts/build_pages.py     문서 페이지(about/privacy/terms/disclaimer) 생성 (404.html은 직접 관리)
 .github/workflows/update-markets.yml   매 2시간 자동 갱신 워크플로
 ```
@@ -62,6 +68,9 @@ scripts/build_pages.py     문서 페이지(about/privacy/terms/disclaimer) 생�
 python3 scripts/fetch_markets.py            # data/markets.json 갱신
 python3 scripts/fetch_markets.py --dry-run  # 파일을 쓰지 않고 확인
 python3 scripts/build_pages.py              # 문서 페이지 재생성
+python3 scripts/build_articles.py           # /articles/ 아티클 페이지 + sitemap 갱신
+python3 scripts/build_articles.py --no-sitemap  # sitemap 은 건드리지 않고 페이지만
+python3 scripts/build_issue_pages.py --sitemap-only  # sitemap.xml 만 다시 쓰기
 ```
 
 1. `economy`, `fed`, `crypto`, `ai`, `tech`, `business`, `geopolitics`, `world`, `big-tech`,
@@ -70,6 +79,13 @@ python3 scripts/build_pages.py              # 문서 페이지 재생성
    카테고리별로 4개씩 고릅니다.
 3. 규칙에 맞는 마켓이 모자라면 거래량 기준 자동 선별로 채웁니다.
 4. 새 항목이 8개 미만이면 **기존 파일을 덮어쓰지 않습니다**(API 장애 시 사이트 보호).
+
+### 확률 리포트(아티클) 추가하기
+
+`data/articles.json` 의 `articles` 배열에 항목을 넣고 `python3 scripts/build_articles.py` 를 돌립니다.
+`slug` · `title` · `published` · `sections`(h2 + html) · `faq` · `table` · `related_keys`(markets.json 의 key)를 채우면
+목록 페이지·개별 페이지·sitemap·OG 이미지가 한 번에 만들어집니다. `related_keys` 는 `markets.json` 에 실제로 있는
+마켓만 링크되므로, 마켓이 사라져도 깨진 내부 링크가 남지 않습니다.
 
 ### 해설을 추가하려면
 

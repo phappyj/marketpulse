@@ -1,0 +1,775 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+예측판(YECHEUKPAN) — 검색 아티클(/articles/) 생성 스크립트
+=====================================================================
+
+`data/articles.json` 을 읽어 다음을 만든다.
+
+  articles/index.html        전체 아티클 목록(검색·카테고리 필터, 크롤러 진입 경로)
+  articles/{slug}.html       개별 아티클 — 배경·비교표·상반된 시각·FAQ·내부 링크
+  og/art-{slug}.png          SNS 공유용 OG 이미지(1200×630, Pillow 있을 때만)
+  sitemap.xml                /articles/ 와 각 아티클 URL 이 빠지지 않게 갱신
+                             (build_issue_pages.py 를 불러 한 곳에서 다시 쓴다)
+
+- 표준 라이브러리만 사용한다. Pillow 가 없으면 OG 이미지만 건너뛴다.
+- 베팅·투자 권유 표현은 쓰지 않는다. 공개 확률·해설·내부 링크만 담는다.
+- 이슈 페이지(issues/)는 건드리지 않는다. 내부 링크는 markets.json 에 키가
+  실제로 있을 때만 걸어, 마켓이 사라져도 깨진 링크가 남지 않게 한다.
+
+사용법:  python3 scripts/build_articles.py [--dry-run] [--no-sitemap]
+"""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import pathlib
+import re
+import subprocess
+import sys
+from datetime import date
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
+import articles_lib  # noqa: E402
+
+MARKETS_PATH = ROOT / "data" / "markets.json"
+OG_DIR = ROOT / "og"
+
+SITE = "https://yecheukpan.kr"
+SITE_NAME = "예측판 YECHEUKPAN"
+GA_ID = "G-D0QGKN71ZE"
+ADSENSE = "ca-pub-3318185141094112"
+CSS_VER = "20261129art"
+
+E = html.escape
+
+
+# ---------------------------------------------------------------------------
+# 공통 머리말·꼬리말
+# ---------------------------------------------------------------------------
+def head(title: str, description: str, canonical: str, keywords: str = "",
+         og_type: str = "article", og_image: str = "", published: str = "",
+         jsonld: list | None = None, robots: str = "index,follow,max-image-preview:large") -> str:
+    blocks = []
+    for doc in jsonld or []:
+        blocks.append('<script type="application/ld+json">\n'
+                      + json.dumps(doc, ensure_ascii=False, indent=2)
+                      + "\n</script>")
+    ld = "\n".join(blocks)
+    img = ""
+    if og_image:
+        img = f"""
+<meta property="og:image" content="{E(og_image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="{E(title)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{E(og_image)}">"""
+    else:
+        img = '\n<meta name="twitter:card" content="summary">'
+    pub = (f'\n<meta property="article:published_time" content="{E(published)}T09:00:00+09:00">'
+           if published else "")
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{E(title)}</title>
+<meta name="description" content="{E(description)}">
+{f'<meta name="keywords" content="{E(keywords)}">' if keywords else ''}
+<meta name="robots" content="{E(robots)}">
+<meta name="author" content="예측판">
+<meta name="theme-color" content="#F3F5F8">
+<meta name="google-site-verification" content="ThA5brScxksH1QMuJqSvX_Ec9ifUwkPqka6uS9mI-PQ" />
+<meta name="naver-site-verification" content="cc59fdda09927e7f07209eee2b067ef3844a3022" />
+<link rel="canonical" href="{E(canonical)}">
+<meta property="og:type" content="{E(og_type)}">
+<meta property="og:site_name" content="{SITE_NAME}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(description)}">
+<meta property="og:url" content="{E(canonical)}">{img}{pub}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261128emb">
+<link rel="stylesheet" href="/assets/articles.css?v={CSS_VER}">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA_ID}');
+</script>
+{ld}
+</head>
+"""
+
+
+def header(active: str = "articles") -> str:
+    art = ' aria-current="page"' if active == "articles" else ""
+    iss = ' aria-current="page"' if active == "issues" else ""
+    return f"""<body>
+
+<header class="site-header">
+  <div class="wrap hd-top">
+    <a class="logo" href="/" aria-label="예측판 홈">
+      <span class="logo-mark" aria-hidden="true">예</span>
+      <span class="logo-txt"><b>예측판</b><i>YECHEUKPAN</i></span>
+    </a>
+    <nav class="hd-tabs" aria-label="예측판 메뉴">
+      <a class="tab" href="/#/live">오늘의 확률</a>
+      <a class="tab" href="/#/talk">자유 수다방</a>
+      <a class="tab" href="/#/guide">이슈 해설</a>
+      <a class="tab" href="/articles/"{art}>확률 리포트</a>
+    </nav>
+    <div class="hd-right">
+      <a class="btn sm" href="/issues/"{iss}>이슈 전체</a>
+    </div>
+  </div>
+</header>
+"""
+
+
+def footer() -> str:
+    return """
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="/">
+          <span class="logo-mark" aria-hidden="true">예</span>
+          <span class="logo-txt"><b>예측판</b><i>YECHEUKPAN</i></span>
+        </a>
+        <p>시장이 매긴 확률 데이터를 한국어 해설과 함께 정리하는 정보 커뮤니티입니다.
+          베팅·거래·투자 권유를 목적으로 하지 않습니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="사이트 정보">
+        <a href="/">홈</a>
+        <a href="/issues/">이슈 전체</a>
+        <a href="/articles/">확률 리포트</a>
+        <a href="/about.html">서비스 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <a href="/disclaimer.html">면책 고지</a>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <p><strong>데이터 출처</strong> · Kalshi(미국 CFTC 인가)·Polymarket 등 글로벌 공개 시장. 확률은 해당 시장 참가자들이 매긴 값이며,
+        예측판이 계산하거나 보증하는 값이 아닙니다.</p>
+      <p><strong>문의</strong> · 데이터 오류 제보와 해설 보완 요청은
+        <a href="https://github.com/phappyj/marketpulse/issues" rel="noopener">저장소 이슈</a>로 남겨 주세요.</p>
+      <p>© 2026 YECHEUKPAN. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+"""
+
+
+# ---------------------------------------------------------------------------
+# 이슈 내부 링크 — markets.json 에 실제로 있는 마켓만
+# ---------------------------------------------------------------------------
+def market_index() -> dict:
+    try:
+        data = json.loads(MARKETS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {it["key"]: it for it in (data.get("items") or []) if it.get("key")}
+
+
+def delta_html(v) -> str:
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return '<i class="flat">—</i>'
+    if abs(v) < 0.05:
+        return '<i class="flat">변동 없음</i>'
+    cls = "up" if v > 0 else "down"
+    return f'<i class="{cls}">{"+" if v > 0 else "−"}{abs(v):.1f}%p</i>'
+
+
+def related_links(keys: list, idx: dict) -> list:
+    out = []
+    for key in keys or []:
+        it = idx.get(key)
+        if not it:
+            continue
+        slug = articles_lib.slug_of(key)
+        if not (ROOT / "issues" / f"{slug}.html").exists():
+            continue
+        src = it.get("source") or ""
+        badge = "kalshi" if src == "Kalshi" else "pm"
+        try:
+            yes = float(it.get("yes"))
+        except (TypeError, ValueError):
+            yes = None
+        out.append({
+            "href": f"/issues/{slug}.html",
+            "title": it.get("title") or key,
+            "source": src,
+            "badge": badge,
+            "yes": f"{yes:.1f}%" if yes is not None else "—",
+            "delta": delta_html(it.get("change_24h")),
+        })
+    return out
+
+
+def related_block(article: dict, idx: dict, others: dict) -> str:
+    rows = related_links(article.get("related_keys"), idx)
+    parts = []
+    if rows:
+        lis = "\n".join(
+            f'        <li><a href="{r["href"]}"><span class="ip-r-t">{E(r["title"])}</span>'
+            f'<span class="ip-r-v"><span class="src-tag {r["badge"]}">{E(r["source"])}</span> '
+            f'{r["yes"]} {r["delta"]}</span></a></li>'
+            for r in rows
+        )
+        parts.append(f"""      <section class="ip-sec" id="related-issues">
+        <h2>이 글에 나온 확률·이슈 페이지</h2>
+        <ul class="ip-related">
+{lis}
+        </ul>
+        <p class="ip-small">숫자를 누르면 실시간 확률 페이지로 이동합니다. 글에 적힌 값은 작성 시점의 저장값이고,
+          이슈 페이지에서는 Polymarket 1분·Kalshi 2시간 주기로 갱신됩니다.</p>
+      </section>""")
+
+    arts = [others[s] for s in (article.get("related_articles") or []) if s in others]
+    if arts:
+        lis = "\n".join(
+            f'        <li><a href="/articles/{a["slug"]}.html"><span class="ip-r-t">{E(a["title"])}</span>'
+            f'<span class="ip-r-v"><span class="art-tag">{E(articles_lib.CAT_LABEL.get(a.get("category"), "리포트"))}</span> '
+            f'{E(str(a.get("published") or ""))}</span></a></li>'
+            for a in arts
+        )
+        parts.append(f"""      <section class="ip-sec">
+        <h2>다른 확률 리포트</h2>
+        <ul class="ip-related">
+{lis}
+        </ul>
+      </section>""")
+    return "\n\n".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# 개별 아티클
+# ---------------------------------------------------------------------------
+def render_table(tbl: dict) -> str:
+    if not tbl:
+        return ""
+    head_cells = "".join(f"<th>{E(h)}</th>" for h in tbl.get("head") or [])
+    rows = []
+    for row in tbl.get("rows") or []:
+        cells = "".join(f"<td>{c}</td>" for c in row)
+        rows.append(f"          <tr>{cells}</tr>")
+    return f"""      <div class="art-table">
+        <table>
+          <caption>{E(tbl.get("caption") or "")}</caption>
+          <thead><tr>{head_cells}</tr></thead>
+          <tbody>
+{chr(10).join(rows)}
+          </tbody>
+        </table>
+        <p class="art-note">{E(tbl.get("note") or "")}</p>
+      </div>"""
+
+
+def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> str:
+    url = f"{SITE}/articles/{a['slug']}.html"
+    cats = articles_lib.CAT_LABEL.get(a.get("category"), "리포트")
+    icon = articles_lib.CAT_ICON.get(a.get("category"), "📄")
+    hn = a.get("headline_number") or {}
+
+    ld_article = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "@id": url + "#article",
+                "headline": a["title"],
+                "description": a.get("description", ""),
+                "datePublished": str(a.get("published")) + "T09:00:00+09:00",
+                "dateModified": str(a.get("updated") or a.get("published")) + "T09:00:00+09:00",
+                "inLanguage": "ko-KR",
+                "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+                "isAccessibleForFree": True,
+                "articleSection": cats,
+                "keywords": ", ".join(a.get("keywords") or []),
+                **({"image": og_url} if og_url else {}),
+                "author": {"@type": "Organization", "name": "예측판", "url": SITE + "/about.html"},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "YECHEUKPAN",
+                    "url": SITE + "/",
+                },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "예측판", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "확률 리포트", "item": SITE + "/articles/"},
+                    {"@type": "ListItem", "position": 3, "name": a["title"], "item": url},
+                ],
+            },
+        ],
+    }
+    faq = a.get("faq") or []
+    if faq:
+        ld_article["@graph"].append({
+            "@type": "FAQPage",
+            "@id": url + "#faq",
+            "mainEntity": [
+                {"@type": "Question", "name": f["q"],
+                 "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+                for f in faq
+            ],
+        })
+
+    points = "".join(f"<li>{E(p)}</li>" for p in a.get("points") or [])
+    toc = "".join(
+        f'<li><a href="#{s["id"]}">{E(s["h2"])}</a></li>' for s in a.get("sections") or []
+    )
+    secs = "\n".join(
+        f'      <section class="ip-sec art-sec" id="{s["id"]}">\n'
+        f'        <h2>{E(s["h2"])}</h2>\n'
+        f'        {s.get("html", "")}\n'
+        f"      </section>"
+        for s in a.get("sections") or []
+    )
+    faq_html = ""
+    if faq:
+        qa = "\n".join(
+            f'          <p class="faq-q">{E(f["q"])}</p>\n'
+            f'          <p class="faq-a">{E(f["a"])}</p>'
+            for f in faq
+        )
+        faq_html = f"""      <section class="ip-sec" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="art-faq">
+{qa}
+        </div>
+      </section>"""
+
+    table_html = render_table(a.get("table") or {})
+    first_link = related_links((a.get("related_keys") or [])[:1], idx)
+    live_btn = (f'<a class="btn primary sm" href="{first_link[0]["href"]}">실시간 확률 보기 →</a>'
+                if first_link else "")
+    tags = "".join(f'<a class="art-chip" href="/articles/?cat={E(a.get("category", ""))}">#{E(k)}</a>'
+                   for k in (a.get("keywords") or [])[:6])
+
+    flash = ""
+    if hn:
+        flash = f"""      <div class="art-flash">
+        <div>
+          <span class="art-flash-lb">{E(hn.get("label", "시장이 보는 확률"))}</span>
+          <div class="art-flash-num">{E(hn.get("value", ""))}</div>
+          <p class="art-flash-src">출처 {E(hn.get("source", ""))} · 데이터 기준 {E(a.get("data_as_of", ""))}</p>
+        </div>
+        <div class="art-flash-side">
+          <p>숫자는 시장 참가자들이 매긴 기대값이며 결과를 보장하지 않습니다.</p>
+          {live_btn}
+        </div>
+      </div>"""
+
+    return (head(
+        title=a.get("seo_title") or a["title"],
+        description=a.get("description", ""),
+        canonical=url,
+        keywords=", ".join(a.get("keywords") or []),
+        og_type="article",
+        og_image=og_url,
+        published=str(a.get("published") or ""),
+        jsonld=[ld_article],
+    ) + header("articles") + f"""
+<main class="wrap">
+  <nav class="ip-crumb" aria-label="페이지 위치">
+    <a href="/">예측판 홈</a><span aria-hidden="true">›</span><a href="/articles/">확률 리포트</a>
+    <span aria-hidden="true">›</span><em>{E(cats)}</em>
+  </nav>
+
+  <article class="page ip-page art-page">
+    <div class="page-in">
+
+      <header class="ip-head">
+        <span class="ctag {E(a.get("category", "economy"))}">{icon} {E(cats)}</span>
+        <span class="art-tag">확률 리포트</span>
+        <h1>{E(a["title"])}</h1>
+        <p class="art-dek">{E(a.get("dek", ""))}</p>
+        <p class="ip-meta-line">
+          <span>작성 <b>{E(str(a.get("published") or ""))}</b></span>
+          <span>데이터 기준 <b>{E(a.get("data_as_of", ""))}</b></span>
+          <span>출처 <b>Kalshi·Polymarket 공개 데이터</b></span>
+        </p>
+      </header>
+
+{flash}
+
+      <p class="art-lead">{E(a.get("lead", ""))}</p>
+
+      <div class="art-points">
+        <span class="art-points-h">3줄 요약</span>
+        <ul>{points}</ul>
+      </div>
+
+      <nav class="art-toc" aria-label="목차">
+        <span class="art-toc-h">목차</span>
+        <ol>{toc}</ol>
+      </nav>
+
+{table_html}
+
+{secs}
+
+{faq_html}
+
+{related_block(a, idx, others)}
+
+      <section class="ip-sec">
+        <h2>이 리포트를 읽는 기준</h2>
+        <p class="ip-small">확률 리포트는 예측판이 매일 수집하는 Kalshi·Polymarket 공개 데이터를 바탕으로,
+          배경과 상반된 시각을 함께 정리하는 해설입니다. 수치는 작성 시점의 저장값이며 이후 달라질 수 있습니다.
+          특정 자산의 매수·매도나 베팅을 권유하지 않고, 예측시장으로 연결되는 링크도 제공하지 않습니다.
+          데이터 산출 방식과 한계는 <a href="/about.html">서비스 소개</a>,
+          책임 범위는 <a href="/disclaimer.html">면책 고지</a>에 밝혀 두었습니다.</p>
+        <div class="art-tags">{tags}</div>
+      </section>
+
+      <div class="ip-note">
+        <p><strong>안내</strong> · 예측판은 글로벌 공개 시장의 확률을 한국어로 정리하는 정보 사이트입니다.
+          회원가입·입금·베팅·거래 기능이 없습니다. 확률은 결과를 보장하지 않으며 투자 판단의 근거가 될 수 없습니다.</p>
+        <p class="ip-small">데이터 기준 {E(a.get("data_as_of", ""))} · 글 작성 {E(str(a.get("published") or ""))}
+          · 오류 제보는 <a href="https://github.com/phappyj/marketpulse/issues" rel="noopener">저장소 이슈</a>로 보내 주세요.</p>
+      </div>
+
+      <p class="ip-actions">
+        <a class="btn primary" href="/#/live">홈에서 오늘의 확률 보기</a>
+        <a class="btn" href="/articles/">확률 리포트 전체</a>
+        <a class="btn ghost" href="/issues/">이슈 전체 목록</a>
+      </p>
+
+    </div>
+  </article>
+</main>
+""" + footer())
+
+
+# ---------------------------------------------------------------------------
+# 아티클 목록
+# ---------------------------------------------------------------------------
+def render_card(a: dict, idx: dict) -> str:
+    cats = articles_lib.CAT_LABEL.get(a.get("category"), "리포트")
+    icon = articles_lib.CAT_ICON.get(a.get("category"), "📄")
+    hn = a.get("headline_number") or {}
+    flash = ""
+    if hn:
+        flash = (f'<span class="art-card-num">{E(hn.get("value", ""))}</span>'
+                 f'<span class="art-card-numlb">{E(hn.get("label", ""))}</span>')
+    return f"""        <a class="art-card" href="/articles/{a['slug']}.html"
+           data-cat="{E(a.get("category", ""))}" data-q="{E((a['title'] + ' ' + ' '.join(a.get('keywords') or [])).lower())}">
+          <div class="art-card-top">
+            <span class="ctag {E(a.get("category", "economy"))}">{icon} {E(cats)}</span>
+            <span class="art-card-date">{E(str(a.get("published") or ""))}</span>
+          </div>
+          <h2 class="art-card-t">{E(a["title"])}</h2>
+          <p class="art-card-d">{E(a.get("dek", ""))}</p>
+          <div class="art-card-foot">{flash}</div>
+        </a>"""
+
+
+def render_index(items: list, doc: dict, idx: dict) -> str:
+    url = f"{SITE}/articles/"
+    title = "확률 리포트 — 시장 확률로 읽는 금리·코인 해설 | 예측판"
+    desc = ("금리·코인·AI 이슈를 글로벌 예측시장의 확률 데이터로 풀어 쓰는 예측판의 검색형 해설 아카이브입니다. "
+            "핵심 확률 비교표, 상반된 시각, 자주 묻는 질문을 함께 담았습니다.")
+    cards = "\n".join(render_card(a, idx) for a in items)
+    cats = []
+    for a in items:
+        c = a.get("category")
+        if c and c not in cats:
+            cats.append(c)
+    chips = ['<button class="art-chip on" type="button" data-cat="all" aria-pressed="true">전체</button>']
+    for c in cats:
+        chips.append(f'<button class="art-chip" type="button" data-cat="{E(c)}" aria-pressed="false">'
+                     f'{articles_lib.CAT_ICON.get(c, "")} {E(articles_lib.CAT_LABEL.get(c, c))}</button>')
+
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                "@id": url,
+                "url": url,
+                "name": "확률 리포트",
+                "description": desc,
+                "inLanguage": "ko-KR",
+                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE + "/"},
+            },
+            {
+                "@type": "ItemList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1,
+                     "url": f"{SITE}/articles/{a['slug']}.html", "name": a["title"]}
+                    for i, a in enumerate(items)
+                ],
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "예측판", "item": SITE + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "확률 리포트", "item": url},
+                ],
+            },
+        ],
+    }
+
+    return (head(title=title, description=desc, canonical=url,
+                 keywords="확률 리포트, 금리 전망, 비트코인 전망, 시장 확률 해설, 예측시장, 경제 해설, 예측판",
+                 og_type="website", jsonld=[ld])
+            + header("articles") + f"""
+<main class="wrap">
+  <nav class="ip-crumb" aria-label="페이지 위치">
+    <a href="/">예측판 홈</a><span aria-hidden="true">›</span><em>확률 리포트</em>
+  </nav>
+
+  <article class="page ip-page art-page">
+    <div class="page-in">
+
+      <header class="ip-head">
+        <span class="art-tag">검색형 해설 아카이브</span>
+        <h1>확률 리포트</h1>
+        <p class="art-dek">금리·코인·AI 이슈를 글로벌 예측시장의 확률 데이터로 풀어 씁니다.
+          숫자만 나열하지 않고, 배경과 상반된 시각, 그리고 무엇을 지켜봐야 하는지를 함께 담았습니다.</p>
+      </header>
+
+      <div class="art-intro">
+        <p><strong>무엇을 담나요</strong> — 한 이슈를 ① 지금 시장이 매긴 확률 ② 핵심 확률 비교표
+          ③ 배경과 상반된 시각 ④ 리스크·관전 포인트 ⑤ 자주 묻는 질문 순서로 정리합니다.
+          수치는 Kalshi·Polymarket이 공개한 값을 그대로 옮긴 것이며, 글마다 데이터 기준 시각을 밝힙니다.</p>
+        <p><strong>누가 쓰나요</strong> — 예측판 운영자가 직접 작성하고 검토합니다. 자동 번역문을 그대로 싣지 않으며,
+          모든 글에 작성일과 출처, 문의 창구를 표시합니다. 자세한 산출 방식은 <a href="/about.html">서비스 소개</a>에 있습니다.</p>
+        <p><strong>무엇을 하지 않나요</strong> — 베팅·거래·투자 권유는 하지 않습니다. 예측판은 매매 기능이 없는 정보 사이트이고,
+          예측시장으로 연결되는 링크나 제휴 코드도 제공하지 않습니다.</p>
+      </div>
+
+      <div class="art-filter">
+        <div class="art-chips" id="art-chips">{''.join(chips)}</div>
+        <label class="art-search">
+          <span class="sr-only">리포트 검색</span>
+          <input type="search" id="art-q" placeholder="금리, 비트코인, FOMC…" autocomplete="off">
+        </label>
+      </div>
+
+      <p class="art-count" id="art-count">리포트 {len(items)}편</p>
+
+      <div class="art-grid" id="art-grid">
+{cards}
+      </div>
+      <p class="art-empty" id="art-empty" hidden>조건에 맞는 리포트가 없습니다. 다른 키워드로 찾아보세요.</p>
+
+      <section class="ip-sec">
+        <h2>함께 보면 좋은 페이지</h2>
+        <ul class="ip-related">
+          <li><a href="/issues/"><span class="ip-r-t">이슈 전체 — 오늘의 확률 한눈에 보기</span><span class="ip-r-v">이슈 허브</span></a></li>
+          <li><a href="/#/guide"><span class="ip-r-t">숫자를 읽는 네 가지 규칙</span><span class="ip-r-v">이슈 해설</span></a></li>
+          <li><a href="/about.html"><span class="ip-r-t">데이터 출처와 산출 방식</span><span class="ip-r-v">서비스 소개</span></a></li>
+          <li><a href="/disclaimer.html"><span class="ip-r-t">확률의 한계와 책임 범위</span><span class="ip-r-v">면책 고지</span></a></li>
+        </ul>
+      </section>
+
+      <div class="ip-note">
+        <p><strong>안내</strong> · 예측판은 글로벌 공개 시장의 확률을 한국어로 정리하는 정보 사이트입니다.
+          회원가입·입금·베팅·거래 기능이 없습니다. 확률은 결과를 보장하지 않으며 투자 판단의 근거가 될 수 없습니다.</p>
+      </div>
+
+      <p class="ip-actions">
+        <a class="btn primary" href="/#/live">홈에서 오늘의 확률 보기</a>
+        <a class="btn" href="/issues/">이슈 전체 목록</a>
+      </p>
+
+    </div>
+  </article>
+</main>
+
+<script>
+(function () {{
+  var chips = document.querySelectorAll("#art-chips .art-chip");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#art-grid .art-card"));
+  var q = document.getElementById("art-q");
+  var cnt = document.getElementById("art-count");
+  var empty = document.getElementById("art-empty");
+  var cat = "all";
+
+  function apply() {{
+    var kw = (q && q.value || "").trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (c) {{
+      var okCat = cat === "all" || c.getAttribute("data-cat") === cat;
+      var okKw = !kw || (c.getAttribute("data-q") || "").indexOf(kw) > -1;
+      var show = okCat && okKw;
+      c.hidden = !show;
+      if (show) shown++;
+    }});
+    if (cnt) cnt.textContent = "리포트 " + shown + "편";
+    if (empty) empty.hidden = shown > 0;
+  }}
+
+  Array.prototype.forEach.call(chips, function (b) {{
+    b.addEventListener("click", function () {{
+      cat = b.getAttribute("data-cat");
+      Array.prototype.forEach.call(chips, function (o) {{
+        var on = o === b;
+        o.classList.toggle("on", on);
+        o.setAttribute("aria-pressed", on ? "true" : "false");
+      }});
+      apply();
+    }});
+  }});
+  if (q) q.addEventListener("input", apply);
+
+  var m = /[?&]cat=([a-z]+)/.exec(location.search);
+  if (m) {{
+    Array.prototype.forEach.call(chips, function (o) {{
+      if (o.getAttribute("data-cat") === m[1]) o.click();
+    }});
+  }}
+}})();
+</script>
+""" + footer())
+
+
+# ---------------------------------------------------------------------------
+# OG 이미지
+# ---------------------------------------------------------------------------
+def build_og(a: dict) -> bool:
+    """아티클 OG 이미지(1200×630). Pillow·폰트가 없으면 조용히 건너뛴다."""
+    try:
+        from PIL import Image, ImageDraw
+        import og_image
+    except Exception:  # noqa: BLE001
+        return False
+    if not og_image.fonts_available():
+        return False
+
+    W, H, M = 1200, 630, 64
+    img = Image.new("RGB", (W, H), (243, 245, 248))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([M // 2, M // 2, W - M // 2, H - M // 2], radius=18, fill=(255, 255, 255),
+                        outline=(229, 232, 235), width=2)
+
+    x = M
+    # 브랜드
+    d.text((x, M + 8), "예측판  YECHEUKPAN", font=og_image.font("Bold", 24), fill=(30, 58, 138))
+    d.text((x, M + 42), "확률 리포트 · 검색형 해설", font=og_image.font("Medium", 20), fill=(107, 118, 132))
+
+    cats = articles_lib.CAT_LABEL.get(a.get("category"), "리포트")
+    icon = articles_lib.CAT_ICON.get(a.get("category"), "📄")
+    pill = f"{icon} {cats}"
+    f_pill = og_image.font("Bold", 20)
+    pw = og_image.tw(d, pill, f_pill)
+    d.rounded_rectangle([x, M + 84, x + pw + 28, M + 84 + 38], radius=10, fill=(238, 242, 251))
+    d.text((x + 14, M + 92), pill, font=f_pill, fill=(30, 58, 138))
+
+    # 제목
+    f_t, lines, _ = og_image.fit_title(d, a.get("title", ""), W - M * 2, 3)
+    y = M + 146
+    for line in lines:
+        d.text((x, y), line, font=f_t, fill=(25, 31, 40))
+        y += int(f_t.size * 1.3)
+
+    # 대표 숫자
+    hn = a.get("headline_number") or {}
+    if hn.get("value"):
+        y2 = H - M - 150
+        d.text((x, y2), str(hn["value"]), font=og_image.font("ExtraBold", 76), fill=(217, 48, 37))
+        vw = og_image.tw(d, str(hn["value"]), og_image.font("ExtraBold", 76))
+        d.text((x + vw + 18, y2 + 26), str(hn.get("label", "")),
+               font=og_image.font("Bold", 26), fill=(78, 89, 104))
+
+    # 하단
+    d.line([(x, H - M - 62), (W - M, H - M - 62)], fill=(229, 232, 235), width=1)
+    d.text((x, H - M - 46), f"데이터 기준 {a.get('data_as_of', '')} · 출처 {hn.get('source', 'Kalshi·Polymarket')}",
+           font=og_image.font("Medium", 20), fill=(139, 149, 161))
+    site = "yecheukpan.kr"
+    f_s = og_image.font("ExtraBold", 28)
+    d.text((W - M - og_image.tw(d, site, f_s), H - M - 50), site, font=f_s, fill=(30, 58, 138))
+
+    OG_DIR.mkdir(parents=True, exist_ok=True)
+    out = OG_DIR / f"art-{a['slug']}.png"
+    img.save(out, "PNG", optimize=True)
+    print(f"  · OG 이미지 {out.relative_to(ROOT)}")
+    return True
+
+
+# ---------------------------------------------------------------------------
+def sync_sitemap() -> None:
+    """sitemap.xml 을 이슈 URL + 아티클 URL 로 다시 쓴다(한 곳에서 관리)."""
+    script = pathlib.Path(__file__).resolve().parent / "build_issue_pages.py"
+    if not script.exists():
+        print("  ! build_issue_pages.py 가 없어 sitemap.xml 을 그대로 둡니다.", file=sys.stderr)
+        return
+    r = subprocess.run([sys.executable, str(script), "--sitemap-only"], cwd=str(ROOT))
+    if r.returncode != 0:
+        print(f"  ! sitemap 갱신 실패(코드 {r.returncode})", file=sys.stderr)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않고 결과만 확인")
+    ap.add_argument("--no-sitemap", action="store_true", help="sitemap.xml 갱신 생략")
+    args = ap.parse_args()
+
+    doc = articles_lib.load()
+    items = articles_lib.articles()
+    if not items:
+        print("! data/articles.json 에 아티클이 없습니다. 아무것도 만들지 않습니다.", file=sys.stderr)
+        return 1
+
+    idx = market_index()
+    others = {a["slug"]: a for a in items}
+    today = date.today().isoformat()
+
+    pages = {}
+    for a in items:
+        og_path = OG_DIR / f"art-{a['slug']}.png"
+        og_url = f"{SITE}/og/art-{a['slug']}.png" if og_path.exists() else ""
+        pages[f"{a['slug']}.html"] = render_article(a, doc, others, idx, og_url)
+
+    pages["index.html"] = render_index(items, doc, idx)
+
+    print(f"아티클 {len(items)}편 → 페이지 {len(pages)}개 ({today})")
+    for a in items:
+        body = re.sub(r"<[^>]+>", "", a.get("lead", "") + "".join(s.get("html", "") for s in a.get("sections") or []))
+        print(f"  - articles/{a['slug']}.html  ← {a['title'][:40]}… ({len(re.sub(r'\\s+', '', body))}자)")
+
+    if args.dry_run:
+        print("(dry-run: 파일을 쓰지 않았습니다)")
+        return 0
+
+    articles_lib.ARTICLES_DIR.mkdir(parents=True, exist_ok=True)
+    for name, doc_html in pages.items():
+        (articles_lib.ARTICLES_DIR / name).write_text(doc_html, encoding="utf-8")
+
+    made = sum(1 for a in items if build_og(a))
+    if made == 0:
+        print("  · OG 이미지는 건너뜁니다(Pillow·폰트 없음). 기존 이미지를 그대로 씁니다.")
+
+    if not args.no_sitemap:
+        sync_sitemap()
+
+    print("  → articles/ 생성 완료")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

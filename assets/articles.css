@@ -1,0 +1,203 @@
+/* ==========================================================================
+   예측판 YECHEUKPAN — 확률 리포트(/articles/) 전용 스킨
+   기존 라이트 스킨(assets/style.css)의 토큰·클래스 위에 얹는 보조 시트.
+   ========================================================================== */
+
+.art-page { max-width: 900px; margin: 0 auto; }
+
+/* ---------- 머리말 ---------- */
+.art-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 100px;
+  border: 1px solid #DCE3F5; background: #F3F6FE; color: #1E3A8A;
+  font-size: 10.5px; font-weight: 750; letter-spacing: -.01em; vertical-align: 2px;
+}
+.art-dek {
+  margin: 0 0 9px; font-size: 13.5px; color: var(--muted); line-height: 1.75;
+  letter-spacing: -.02em;
+}
+.art-lead {
+  margin: 16px 0 0; font-size: 14px; color: var(--ink-2); line-height: 1.9;
+  letter-spacing: -.025em;
+}
+.art-lead::first-letter { font-weight: 700; }
+
+/* ---------- 대표 확률 카드 ---------- */
+.art-flash {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px;
+  align-items: center;
+  margin-top: 16px; padding: 16px 18px;
+  background: #FBFCFE; border: 1px solid #E1E8F5; border-left: 3px solid var(--navy);
+  border-radius: var(--radius);
+}
+.art-flash-lb { display: block; font-size: 11px; font-weight: 750; color: var(--navy); }
+.art-flash-num {
+  font-size: 46px; line-height: 1.05; font-weight: 800; letter-spacing: -.05em;
+  color: var(--ink); font-variant-numeric: tabular-nums; margin: 3px 0 2px;
+}
+.art-flash-src { margin: 0; font-size: 11px; color: var(--meta); }
+.art-flash-side { border-left: 1px dashed var(--line-2); padding-left: 16px; }
+.art-flash-side p { margin: 0 0 8px; font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+
+/* ---------- 3줄 요약 ---------- */
+.art-points {
+  margin-top: 18px; padding: 13px 16px 13px;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.art-points-h {
+  display: inline-block; margin-bottom: 4px;
+  font-size: 10.5px; font-weight: 800; color: var(--navy); letter-spacing: .02em;
+}
+.art-points ul { margin: 0; padding-left: 17px; }
+.art-points li { font-size: 12.6px; color: var(--ink-2); line-height: 1.75; margin: 3px 0; }
+
+/* ---------- 목차 ---------- */
+.art-toc {
+  margin-top: 16px; padding: 12px 15px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: #fff;
+}
+.art-toc-h {
+  display: inline-block; margin-bottom: 3px;
+  font-size: 10.5px; font-weight: 800; color: var(--meta); letter-spacing: .04em;
+}
+.art-toc ol { margin: 0; padding-left: 17px; columns: 2; column-gap: 22px; }
+.art-toc li { font-size: 12.2px; margin: 2px 0; break-inside: avoid; }
+.art-toc a { color: var(--ink-2); }
+.art-toc a:hover { color: var(--navy); }
+
+/* ---------- 비교표 ---------- */
+.art-table { margin-top: 20px; }
+.art-table table {
+  width: 100%; border-collapse: collapse; font-size: 12.4px;
+  border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.art-table caption {
+  caption-side: top; text-align: left; padding: 0 0 7px;
+  font-size: 11.5px; font-weight: 750; color: var(--muted);
+}
+.art-table thead th {
+  background: var(--surface-2); color: var(--muted); font-weight: 750;
+  font-size: 11px; letter-spacing: -.01em; white-space: nowrap;
+}
+.art-table th, .art-table td {
+  padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left;
+  vertical-align: middle;
+}
+.art-table tbody tr:last-child td { border-bottom: 0; }
+.art-table tbody tr:nth-child(even) td { background: #FCFDFE; }
+.art-table td:nth-child(n+3) {
+  font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; color: var(--ink);
+}
+.art-table td:nth-child(1) { color: var(--ink-2); font-weight: 600; }
+.art-note {
+  margin: 7px 0 0; font-size: 11px; color: var(--meta); line-height: 1.7;
+}
+
+/* ---------- 본문 절 ---------- */
+.art-sec h2 { font-size: 15.5px; }
+.art-sec { scroll-margin-top: 16px; }
+.art-sec p { font-size: 13.4px; line-height: 1.88; margin: 0 0 10px; }
+.art-sec p:last-child { margin-bottom: 0; }
+
+/* ---------- FAQ ---------- */
+.art-faq { margin-top: 8px; }
+.art-faq .faq-q {
+  margin: 12px 0 3px; font-size: 13px; font-weight: 800; color: var(--ink);
+  letter-spacing: -.02em;
+}
+.art-faq .faq-q::before { content: "Q. "; color: var(--navy); }
+.art-faq .faq-a {
+  margin: 0; font-size: 12.8px; color: var(--ink-2); line-height: 1.85;
+  padding-left: 15px; border-left: 2px solid var(--line);
+}
+
+/* ---------- 태그 ---------- */
+.art-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.art-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 100px;
+  border: 1px solid var(--line-2); background: #fff; color: var(--ink-2);
+  font-size: 11.5px; font-weight: 650; cursor: pointer; text-decoration: none;
+  transition: .15s ease;
+}
+.art-chip:hover { border-color: #C3CAD3; background: var(--surface-3); text-decoration: none; }
+.art-chip.on {
+  background: var(--navy); border-color: var(--navy); color: #fff;
+}
+
+/* ---------- 목록 ---------- */
+.art-intro {
+  margin-top: 16px; padding: 14px 16px;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.art-intro p { margin: 0 0 8px; font-size: 12.6px; color: var(--ink-2); line-height: 1.8; }
+.art-intro p:last-child { margin-bottom: 0; }
+
+.art-filter {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  margin-top: 18px; padding: 10px 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+}
+.art-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.art-search input {
+  height: 30px; width: 210px; padding: 0 11px;
+  border: 1px solid var(--line-2); border-radius: 100px; background: var(--surface-2);
+  font-size: 12px; font-family: inherit; color: var(--ink); outline: none;
+}
+.art-search input:focus { background: #fff; border-color: var(--blue); }
+.art-count { margin: 10px 2px 8px; font-size: 11.5px; color: var(--meta); }
+.art-empty {
+  margin: 0; padding: 30px 16px; text-align: center;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius);
+  font-size: 12.5px; color: var(--muted);
+}
+
+.art-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.art-card {
+  display: block; padding: 15px 17px 13px;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  text-decoration: none; transition: .16s ease;
+}
+.art-card:hover {
+  border-color: #C9D3E6; box-shadow: 0 6px 18px -14px rgba(30, 58, 138, .55);
+  text-decoration: none;
+}
+.art-card-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 7px;
+}
+.art-card-date { font-size: 10.5px; color: var(--meta); font-variant-numeric: tabular-nums; }
+.art-card-t {
+  margin: 0 0 5px; font-size: 15.5px; line-height: 1.45; letter-spacing: -.035em;
+  font-weight: 800; color: var(--ink);
+}
+.art-card:hover .art-card-t { color: var(--navy); }
+.art-card-d { margin: 0 0 10px; font-size: 12.4px; color: var(--muted); line-height: 1.7; }
+.art-card-foot {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  padding-top: 9px; border-top: 1px solid var(--line);
+}
+.art-card-num {
+  font-size: 20px; font-weight: 800; letter-spacing: -.04em;
+  color: var(--yes); font-variant-numeric: tabular-nums;
+}
+.art-card-numlb { font-size: 11.5px; color: var(--muted); }
+
+/* ---------- 반응형 ---------- */
+@media (min-width: 720px) {
+  .art-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .art-flash { grid-template-columns: 1fr; gap: 10px; padding: 14px 15px; }
+  .art-flash-num { font-size: 38px; }
+  .art-flash-side { border-left: 0; padding-left: 0; border-top: 1px dashed var(--line-2); padding-top: 9px; }
+  .art-page .ip-head h1 { font-size: 20px; }
+  .art-lead { font-size: 13.4px; }
+  .art-toc ol { columns: 1; }
+  .art-table { overflow-x: auto; }
+  .art-table table { font-size: 11.5px; min-width: 480px; }
+  .art-table caption { font-size: 11px; }
+  .art-search input { width: 100%; }
+  .art-filter { flex-direction: column; align-items: stretch; }
+  .art-card-t { font-size: 14.5px; }
+}
