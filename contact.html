@@ -235,7 +235,7 @@
     statusEl.className = "cf-status " + kind;
     statusEl.innerHTML = html;
     statusEl.hidden = false;
-    statusEl.scrollIntoView({ block: "center", behavior: "smooth" });
+    try { statusEl.scrollIntoView({ block: "center" }); } catch (e) { /* ignore */ }
   }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
