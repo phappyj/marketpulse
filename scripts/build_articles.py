@@ -43,7 +43,7 @@ SITE = "https://yecheukpan.kr"
 SITE_NAME = "예측판 YECHEUKPAN"
 GA_ID = "G-D0QGKN71ZE"
 ADSENSE = "ca-pub-3318185141094112"
-CSS_VER = "20261129art"
+CSS_VER = "20261129art2"
 
 E = html.escape
 
