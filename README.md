@@ -48,7 +48,7 @@ scripts/build_pages.py     문서 페이지(about/privacy/terms/disclaimer) 생�
 ## 커뮤니티 백엔드 (Supabase)
 
 - 프로젝트: `yecheukpan` (리전 ap-northeast-2 서울)
-- 테이블은 모두 `yp_` 접두어로 분리: `yp_posts`, `yp_comments`, `yp_votes`, `yp_reports`, `yp_banned_words`
+- 테이블은 모두 `yp_` 접두어로 분리: `yp_posts`, `yp_comments`, `yp_votes`, `yp_reports`, `yp_banned_words`, `yp_contacts`
 - **읽기**는 RLS 정책(`hidden = false and report_count < 3`)이 적용된 컬럼만 공개되고,
   `pw_hash`는 컬럼 권한에서 제외되어 공개 키로 읽을 수 없습니다.
 - **쓰기**는 전부 `SECURITY DEFINER` RPC로만 허용됩니다.
@@ -61,6 +61,20 @@ scripts/build_pages.py     문서 페이지(about/privacy/terms/disclaimer) 생�
 - 비밀번호는 `crypt(pw, gen_salt('bf'))` 해시로만 저장됩니다.
 
 스키마를 다시 적용하려면 Supabase SQL Editor에서 `db/schema.sql`을 실행합니다(재실행 안전).
+
+## 문의 접수 (/contact.html)
+
+- 폼은 `yp_add_contact()` RPC로만 저장합니다(`db/migrations/2026-11-29-contacts.sql`).
+  입력 검증(이름·이메일 형식·길이), 금칙어 검사, 도배 방지(같은 브라우저 1분 1건 / 하루 5건)가 서버에서 돌아갑니다.
+- `yp_contacts` 테이블은 **공개 키로 읽을 수 없습니다**(select 정책 없음 + 권한 회수).
+  접수된 문의는 Supabase 대시보드 → **Table Editor → `yp_contacts`** 에서 확인하고, `status`를 `new → read → done`으로 바꿔 처리합니다.
+  ```sql
+  select id, kind, status, name, email, contact, left(body, 60),
+         to_char(created_at at time zone 'Asia/Seoul', 'MM-DD HH24:MI') as at
+    from public.yp_contacts order by id desc limit 20;
+  ```
+- 문의 유형(`kind`): `data`(데이터·해설 오류) · `privacy`(삭제·개인정보) · `bug`(사이트 오류) · `partner`(제휴·광고) · `etc`(기타)
+- 운영자 개인 메일 주소는 페이지에 넣지 않습니다. 회신은 접수된 이메일로 직접 보내면 됩니다.
 
 ## 데이터 만들기
 
