@@ -235,7 +235,11 @@
     statusEl.className = "cf-status " + kind;
     statusEl.innerHTML = html;
     statusEl.hidden = false;
-    try { statusEl.scrollIntoView({ block: "center" }); } catch (e) { /* ignore */ }
+    // 클릭한 버튼으로 포커스가 돌아가며 화면이 되돌아가는 것을 막고, 한 프레임 뒤에 안내로 이동
+    try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) { /* ignore */ }
+    setTimeout(function () {
+      try { statusEl.scrollIntoView({ block: "center" }); } catch (e) { /* ignore */ }
+    }, 80);
   }
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
