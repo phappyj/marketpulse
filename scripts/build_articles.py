@@ -673,8 +673,7 @@ def build_og(a: dict) -> bool:
     d.text((x, M + 42), "확률 리포트 · 검색형 해설", font=og_image.font("Medium", 20), fill=(107, 118, 132))
 
     cats = articles_lib.CAT_LABEL.get(a.get("category"), "리포트")
-    icon = articles_lib.CAT_ICON.get(a.get("category"), "📄")
-    pill = f"{icon} {cats}"
+    pill = cats  # 이모지는 폰트에 색 글리프가 없어 OG 이미지에서는 빼고 글자만 쓴다.
     f_pill = og_image.font("Bold", 20)
     pw = og_image.tw(d, pill, f_pill)
     d.rounded_rectangle([x, M + 84, x + pw + 28, M + 84 + 38], radius=10, fill=(238, 242, 251))
