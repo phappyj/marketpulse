@@ -869,7 +869,10 @@ def build_og_images(items: list, slug_map: dict, data: dict) -> int:
         p.write_bytes(png)
         made += 1
     # 지금 목록에 없는 이슈의 이미지는 정리 (남겨 두면 og/ 가 계속 쌓인다)
+    # 단, 아티클 OG(art-*.png)는 build_articles.py 가 관리하므로 건드리지 않는다.
     for old in OG_DIR.glob("*.png"):
+        if old.name.startswith("art-"):
+            continue
         if old.name not in keep:
             old.unlink()
     print(f"  · OG 이미지 {len(keep)}장 (이번에 새로 쓴 것 {made}장)")
