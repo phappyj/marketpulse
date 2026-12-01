@@ -33,6 +33,40 @@
   "publisher": { "@type": "Organization", "name": "YECHEUKPAN" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "예측판 실시간 예측 확률 데이터 (칼시·폴리마켓)",
+  "alternateName": "YECHEUKPAN live prediction-market probabilities",
+  "description": "칼시(Kalshi)·폴리마켓(Polymarket) 공개 API의 마켓 가격을 확률(%)로 환산해 한국어로 정리한 데이터셋입니다. 금리·코인·AI·글로벌 이슈 마켓의 예측 확률과 24시간·1주·1개월 변동, 거래량, 유동성, 한국어 해설을 담고 2시간마다 자동 갱신됩니다. 베팅·거래 기능은 제공하지 않습니다.",
+  "url": "https://yecheukpan.kr/",
+  "identifier": "https://yecheukpan.kr/data/markets.json",
+  "keywords": ["예측 확률", "예측 시장", "금리 전망", "비트코인 확률", "AI 모델 순위", "글로벌 이슈", "Polymarket", "Kalshi", "경제 데이터"],
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "license": "https://yecheukpan.kr/terms.html",
+  "creator": { "@type": "Organization", "name": "예측판 YECHEUKPAN", "url": "https://yecheukpan.kr/" },
+  "publisher": { "@type": "Organization", "name": "예측판 YECHEUKPAN", "url": "https://yecheukpan.kr/" },
+  "isBasedOn": ["https://api.elections.kalshi.com/trade-api/v2", "https://gamma-api.polymarket.com"],
+  "spatialCoverage": "글로벌 (한국어 해설)",
+  "temporalCoverage": "2026/..",
+  "variableMeasured": [
+    { "@type": "PropertyValue", "name": "예측 확률", "unitText": "퍼센트(%)", "description": "시장 가격을 확률로 환산한 값(yes·no)" },
+    { "@type": "PropertyValue", "name": "확률 변동", "unitText": "퍼센트포인트", "description": "24시간·1주·1개월 확률 변화" },
+    { "@type": "PropertyValue", "name": "거래량", "unitText": "USD", "description": "24시간 및 누적 거래량" },
+    { "@type": "PropertyValue", "name": "유동성", "unitText": "USD" }
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "markets.json — 전체 마켓 확률 데이터",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://yecheukpan.kr/data/markets.json"
+    }
+  ]
+}
+</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3318185141094112" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — GA4 -->

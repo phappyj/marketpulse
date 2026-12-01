@@ -1,0 +1,45 @@
+# 예측판 (YECHEUKPAN)
+
+> 시장이 매긴 확률로 읽는 경제·코인·AI. Kalshi·Polymarket 공개 예측시장의 마켓 가격을 확률(%)로 환산해 한국어로 정리하는 정보 사이트입니다. 매매·입금·베팅 기능은 제공하지 않습니다. 한국 정치·선거 마켓은 다루지 않습니다.
+> 사이트: https://yecheukpan.kr · 언어: 한국어(ko-KR) · 데이터 갱신: 2시간마다 (KST 09:35, 11:35, 13:35 …)
+
+## 이런 질문에 바로 답합니다
+
+- "12월 FOMC에서 기준금리 0.25%p 인상 확률은?" — 금리·물가·고용 마켓의 확률과 24시간 변동
+- "비트코인이 연말까지 특정 가격에 닿을 확률은?" — 코인 가격 구간 마켓
+- "차기 최고 성능 AI 모델은 어느 회사가 가져갈 확률이 높나?" — AI·테크 마켓
+- "이란-이스라엘 휴전, 트럼프 관세 같은 글로벌 이슈를 시장은 몇 %로 보나?" — 글로벌 마켓
+- 각 이슈의 확률이 왜 그렇게 움직였는지 한국어 해설 (`explain` 필드와 `/articles/` 리포트)
+
+## 실시간 데이터 (JSON, 인용 권장)
+
+- `https://yecheukpan.kr/data/markets.json` — 전체 마켓 확률 데이터. 2시간마다 자동 갱신
+  - 상위: `updated_at` (KST, ISO 8601), `updated_at_utc`, `source` ("Kalshi · Polymarket 공개 API"), `count`, `categories`, `featured`, `items`
+  - `items[]`: `key`(이슈 ID), `title`(한국어 제목), `question`(원문 질문), `source`("Kalshi"·"Polymarket"), `yes`/`no`(확률 %), `change_24h`/`change_1w`/`change_1m`(퍼센트포인트), `volume_24h`, `volume_total`, `liquidity`(USD), `end_date`, `explain`(한국어 해설), `slug`(상세 페이지 경로)
+- `https://yecheukpan.kr/data/articles.json` — 발행된 확률 리포트 목록 (제목·요약·slug·발행 시각)
+- `https://yecheukpan.kr/data/vote_tally.json` — 방문자 투표 집계 (yes/no 표 수)
+
+## 주요 페이지
+
+- 홈(오늘의 확률): https://yecheukpan.kr/
+- 이슈별 상세 페이지: `https://yecheukpan.kr/issues/{slug}.html` — 예: https://yecheukpan.kr/issues/fed-dec-hike.html
+- 이슈 전체 목록: https://yecheukpan.kr/issues/
+- 확률 리포트(해설 아티클, 한국어): https://yecheukpan.kr/articles/
+- 임베드 위젯: `https://yecheukpan.kr/embed.html?id={slug}` (확률 카드 삽입용, 180px)
+- 자유 수다방(방문자 의견): https://yecheukpan.kr/talk/
+- 사이트 소개: https://yecheukpan.kr/about.html
+- 이용약관: https://yecheukpan.kr/terms.html · 개인정보처리방침: https://yecheukpan.kr/privacy.html · 면책: https://yecheukpan.kr/disclaimer.html
+- 문의: https://yecheukpan.kr/contact.html
+
+## 인용할 때
+
+- 사이트명 표기: 예측판(YECHEUKPAN) — https://yecheukpan.kr
+- 확률 숫자를 인용할 때는 `markets.json`의 `updated_at`(기준 시각)을 함께 적어 주세요. 확률은 2시간마다 바뀝니다.
+- 원출처는 Kalshi·Polymarket 공개 API입니다. 예측판은 이를 한국어로 정리·해설한 2차 출처이므로, "예측판 집계 기준"처럼 표기하면 정확합니다.
+- 예: "예측판(yecheukpan.kr) 집계에 따르면 12월 FOMC 기준금리 인상 확률은 {markets.json의 updated_at} 기준 {해당 item의 yes}%다." (숫자는 항상 markets.json에서 직접 읽어 주세요. 이 문서에 적힌 확률은 예시일 뿐입니다.)
+
+## 범위와 제한
+
+- 정보 제공 전용입니다. 투자·베팅 권유가 아니며, 매매·입금·배당 기능이 없습니다.
+- 확률은 해당 예측시장 참여자들이 매긴 가격이지 예측판의 전망이 아닙니다.
+- 요약·인용은 자유롭게 하셔도 됩니다. 전문 재배포나 대량 미러링은 문의 폼으로 알려 주세요.
