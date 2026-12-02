@@ -35,6 +35,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import articles_lib  # noqa: E402
+import asset_refs  # noqa: E402
 
 MARKETS_PATH = ROOT / "data" / "markets.json"
 OG_DIR = ROOT / "og"
@@ -98,7 +99,7 @@ def head(title: str, description: str, canonical: str, keywords: str = "",
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261128emb">
+<link rel="stylesheet" href="/assets/style.css?v=20261202ref">
 <link rel="stylesheet" href="/assets/articles.css?v={CSS_VER}">
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>
@@ -363,6 +364,16 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
       </section>"""
 
     table_html = render_table(a.get("table") or {})
+    # 주제와 같이 움직이는 참고 자산(코인·국내주·미국주) — 투자 권유 아님 표.
+    #   articles.json 에 ref_topic / ref_assets 를 넣으면 그 주제·항목을 우선 쓴다.
+    ref_text = " ".join([
+        a.get("title", ""), a.get("dek", ""), a.get("lead", ""),
+        " ".join(a.get("keywords") or []),
+    ])
+    ref_section = asset_refs.render(
+        ref_text, a.get("category", ""), a.get("ref_topic") or "",
+        a.get("ref_assets") or None, a.get("title") or "",
+    )
     first_link = related_links((a.get("related_keys") or [])[:1], idx)
     live_btn = (f'<a class="btn primary sm" href="{first_link[0]["href"]}">실시간 확률 보기 →</a>'
                 if first_link else "")
@@ -431,6 +442,8 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
 {table_html}
 
 {secs}
+
+{ref_section}
 
 {faq_html}
 

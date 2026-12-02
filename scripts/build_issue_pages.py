@@ -37,6 +37,10 @@ try:  # 검색 아티클(/articles/) URL — data/articles.json 이 없으면 �
     import articles_lib  # noqa: E402
 except Exception:  # noqa: BLE001
     articles_lib = None
+try:  # 주제별 참고 자산(코인·국내주·미국주) 표
+    import asset_refs  # noqa: E402
+except Exception:  # noqa: BLE001
+    asset_refs = None
 DATA_PATH = ROOT / "data" / "markets.json"
 ISSUES_DIR = ROOT / "issues"
 OG_DIR = ROOT / "og"
@@ -242,7 +246,7 @@ def render_redirect_stub(target: str, label: str) -> str:
 <meta http-equiv="refresh" content="0; url={href}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=20261128emb">
+<link rel="stylesheet" href="/assets/style.css?v=20261202ref">
 <!-- Google tag (gtag.js) — GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -345,7 +349,7 @@ def head(title: str, desc: str, canonical: str, og_type: str = "article",
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261128emb">
+<link rel="stylesheet" href="/assets/style.css?v=20261202ref">
 <script src="/assets/embed.js?v=20261128emb" defer></script>
 <script type="application/ld+json">
 {extra_ld}
@@ -648,6 +652,13 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
         if it.get("auto") else ""
     )
 
+    # 주제와 같이 움직이는 참고 자산(코인·국내주·미국주) — 투자 권유 아님 표
+    ref_section = ""
+    if asset_refs is not None:
+        ref_text = " ".join(str(it.get(k) or "") for k in
+                            ("title", "question", "event_title", "explain", "watch"))
+        ref_section = asset_refs.render(ref_text, cat, title=title)
+
     src = source_of(it)
     fresh = FRESH_TXT.get(src, FRESH_TXT["Polymarket"])
     fresh_cls = "kalshi" if src == "Kalshi" else "pm"
@@ -718,6 +729,8 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
         <h2>이 확률을 읽는 법</h2>
         {reading_blocks(it)}
       </section>
+
+{ref_section}
 
       <section class="ip-sec">
         <h2>원문 질문 · 판정 기준</h2>
