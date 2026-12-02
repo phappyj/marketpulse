@@ -1258,8 +1258,11 @@ img, svg { vertical-align: middle; }
 }
 .ref-list li:last-child { margin-bottom: 0 !important; }
 .ref-list li b {
-  display: inline-block; margin-right: 4px; color: var(--ink); font-weight: 800;
-  font-variant-numeric: tabular-nums;
+  display: inline-block; margin-right: 5px; color: var(--ink); font-weight: 800;
+}
+.ref-tk {
+  font-size: 10.6px; font-weight: 700; color: var(--meta);
+  font-variant-numeric: tabular-nums; letter-spacing: 0;
 }
 .ref-list li small {
   display: block; margin-top: 1px; font-size: 10.8px; font-weight: 600;
@@ -1269,6 +1272,24 @@ img, svg { vertical-align: middle; }
 .ref-note { margin: 8px 0 0 !important; font-size: 11px !important; color: var(--meta); line-height: 1.72; }
 
 @media (max-width: 620px) {
-  .ref-assets { min-width: 460px; }
-  .ref-list li { font-size: 12px !important; }
+  /* 좁은 화면에서는 세 칸을 세로로 쌓아 가로 스크롤 없이 읽게 한다. */
+  .ref-wrap { overflow-x: visible; }
+  .ref-assets { min-width: 0 !important; }
+  .ref-assets thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .ref-assets, .ref-assets tbody, .ref-assets tr, .ref-assets td {
+    display: block; width: 100%; border: 0;
+  }
+  .ref-assets tr { display: grid; }
+  .ref-assets td { border-top: 1px solid var(--line); padding: 9px 10px !important; }
+  .ref-assets td:nth-child(1) { border-top: 0; }
+  .ref-assets td::before {
+    content: attr(data-l); display: block; margin-bottom: 5px;
+    font-size: 10.5px; font-weight: 750; color: var(--muted); letter-spacing: 0;
+  }
+  .ref-list { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .ref-list li { margin: 0 !important; font-size: 12px !important; }
+  .ref-list li small { display: inline; margin-left: 4px; font-size: 10.4px; }
 }

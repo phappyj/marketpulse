@@ -233,7 +233,7 @@ CATEGORY_DEFAULT = {"economy": "rates", "crypto": "crypto", "ai": "ai-chip", "gl
 ORDER = ["crypto", "ai-chip", "ai-lab", "bigtech", "space", "us-politics",
          "korea-market", "trade", "oil", "geopolitics", "europe", "rates"]
 
-CAT_HEAD = [("coins", "🪙 코인"), ("kr", "🇰🇷 국내주"), ("us", "🇺🇸 미국주")]
+CAT_HEAD = [("coins", "코인"), ("kr", "국내주"), ("us", "미국주")]
 
 # 표 아래 공통 문구 — 애드센스·유사투자자문 정책 준수
 NOTE = ("티커는 같은 뉴스에 반응하는 대표 자산을 참고용으로만 나열한 것입니다. "
@@ -297,10 +297,11 @@ def assets_for(topic: str) -> dict:
 
 
 def _cell(items: list) -> str:
+    """한 칸 — 이름을 앞세우고 티커는 뒤에 작게. (한국어 화면에서 읽기 쉬운 순서)"""
     if not items:
         return '<p class="ref-none">직접 연관된 코인 없음</p>'
     rows = "".join(
-        f'<li><b>{E(ticker)}</b>{E(name)}'
+        f'<li><b>{E(name)}</b><span class="ref-tk">{E(ticker)}</span>'
         + (f'<small>{E(desc)}</small>' if desc else "")
         + "</li>"
         for ticker, name, desc in items
@@ -319,7 +320,8 @@ def render(text: str, category: str = "", explicit: str = "",
     if override:
         spec = {**spec, **{k: v for k, v in override.items() if v}}
     heads = "".join(f"<th>{E(label)}</th>" for _, label in CAT_HEAD)
-    cells = "".join(f"<td>{_cell(spec.get(k) or [])}</td>" for k, _ in CAT_HEAD)
+    cells = "".join(f'<td data-l="{E(label)}">{_cell(spec.get(k) or [])}</td>'
+                    for k, label in CAT_HEAD)
     return f"""
       <section class="ip-sec" id="ref-assets">
         <h2>이 이슈와 같이 움직이는 참고 자산 <span class="ref-badge">투자 권유 아님</span></h2>
