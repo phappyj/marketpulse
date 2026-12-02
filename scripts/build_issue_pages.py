@@ -265,6 +265,7 @@ def render_redirect_stub(target: str, label: str) -> str:
     </a>
     <nav class="hd-tabs" aria-label="예측판 메뉴">
       <a class="tab" href="/#/live">오늘의 확률</a>
+      <a class="tab" href="/articles/">확률 리포트</a>
       <a class="tab" href="/#/talk">자유 수다방</a>
       <a class="tab" href="/#/guide">이슈 해설</a>
     </nav>
@@ -375,9 +376,9 @@ def head(title: str, desc: str, canonical: str, og_type: str = "article",
     </a>
     <nav class="hd-tabs" aria-label="예측판 메뉴">
       <a class="tab" href="/#/live">오늘의 확률</a>
+      <a class="tab" href="/articles/">확률 리포트</a>
       <a class="tab" href="/#/talk">자유 수다방</a>
       <a class="tab" href="/#/guide">이슈 해설</a>
-      <a class="tab" href="/articles/">확률 리포트</a>
     </nav>
     <div class="hd-right">
       <a class="btn sm" href="/issues/">이슈 전체</a>
