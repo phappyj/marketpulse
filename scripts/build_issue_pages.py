@@ -33,6 +33,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 # 사생활·성추문·가십성 스캔들 필터(scripts/content_filter.py) — 수집 스크립트와 같은 기준.
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from content_filter import blocked_reason  # noqa: E402
+from title_ko import has_raw_english, konglish, repair_label  # noqa: E402
 try:  # 검색 아티클(/articles/) URL — data/articles.json 이 없으면 빈 목록
     import articles_lib  # noqa: E402
 except Exception:  # noqa: BLE001
@@ -218,6 +219,19 @@ def issue_title_of(doc: str) -> str:
     return pretty_title(t.split(" | ")[0].split(" — ")[0])
 
 
+def clean_stub_label(label: str) -> str:
+    """구 주소 안내 페이지 라벨에서 영문을 걷어낸다(옛 빌드가 만든 제목 대응).
+
+    1) 고유명사 사전으로 브랜드·지명만 한국어로 바꿔 본다(Anthropic → 앤트로픽).
+    2) 그래도 영문이 남으면 옛 문형을 되살려 한국어 제목을 다시 만든다.
+    3) 끝까지 안 되면 ''(일반 '이슈 전체 목록' 라벨)로 둔다. 다만 페이지 자체는 지우지 않는다.
+    """
+    label = pretty_title(konglish(label))
+    if label and has_raw_english(label):
+        return repair_label(label)
+    return label
+
+
 def render_redirect_stub(target: str, label: str) -> str:
     """구 주소를 살리는 안내 페이지. target은 issues/ 안의 파일명(""이면 목록)."""
     href = f"/issues/{target}" if target else "/issues/"
@@ -352,6 +366,7 @@ def head(title: str, desc: str, canonical: str, og_type: str = "article",
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=20261202ref2">
 <script src="/assets/embed.js?v=20261128emb" defer></script>
+<script src="/assets/issue-live.js?v=20261203live" defer></script>
 <script type="application/ld+json">
 {extra_ld}
 </script>
@@ -438,7 +453,7 @@ def reading_blocks(it: dict) -> str:
 
     out = []
     out.append(
-        f'<p>YES {num1(yes)}%는 시장 참가자들이 <strong>“{E(claim)}”</strong> 쪽에 지금 매기고 있는 '
+        f'<p>YES <span data-live-pct>{num1(yes)}%</span>는 시장 참가자들이 <strong>“{E(claim)}”</strong> 쪽에 지금 매기고 있는 '
         f'기대값입니다. 100명 중 {int(round(yes))}명이 그렇게 생각한다는 뜻이 아니라, 이 확률에 값을 매긴 '
         '사람들의 평균적인 기대가 그 정도라는 의미에 가깝습니다. 그래서 이 숫자는 여론조사보다 '
         '<strong>가격</strong>처럼 움직입니다.</p>'
@@ -512,7 +527,8 @@ def summary_line(it: dict) -> str:
         tone = "가능성은 낮게 보지만 변수는 남아 있는 구간입니다"
     else:
         tone = "시장은 사실상 어렵다고 보고 있는 구간입니다"
-    return (f"<strong>{E(title)}</strong> — 시장이 매긴 YES 확률은 <strong>{num1(yes)}%</strong>로, {tone}. "
+    return (f"<strong>{E(title)}</strong> — 시장이 매긴 YES 확률은 "
+            f"<strong data-live-pct>{num1(yes)}%</strong>로, {tone}. "
             f"24시간 {delta_txt(it.get('change_24h'))}, 마감 {E(end_kr(it.get('end_date', '')))}.")
 
 
@@ -647,6 +663,16 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
     ) or "<li>다른 카테고리 이슈를 준비 중입니다.</li>"
 
     dl = days_left(it.get("end_date", ""))
+
+    # 머리 확률은 퍼가기 카드(/embed.html)·홈과 같은 방식(Polymarket 1분 라이브)으로
+    # 브라우저에서 갱신한다. Kalshi 는 교차 출처 요청이 막혀 저장값을 그대로 쓴다.
+    live_attr = ""
+    if source_of(it) == "Polymarket":
+        for attr, value in (("mid", it.get("mid")), ("cond", it.get("condition_id")), ("slug", it.get("slug"))):
+            if value:
+                live_attr = (f' data-live-src="polymarket" data-live-{attr}="{E(str(value))}"')
+                break
+
     auto_note = (
         '<p class="ip-small">이 항목은 공개 마켓 중 거래량이 큰 이슈를 자동으로 골라 실은 것입니다. '
         '해설은 자동으로 생성되며, 원문 질문을 함께 확인하시길 권합니다.</p>'
@@ -680,22 +706,22 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
         <h1>{E(title)}</h1>
         <p class="ip-meta-line">
           <span>마감 <b>{E(end_kr(it.get("end_date", "")))}</b>{f' · {E(dl)}' if dl else ''}</span>
-          <span>데이터 기준 <b>{E(data.get("updated_label") or "")}</b></span>
+          <span>데이터 기준 <b data-live-basis>{E(data.get("updated_label") or "")}</b></span>
           <span>출처 <b>{E(src)} 공개 데이터</b> · {E(fresh)}</span>
         </p>
       </header>
 
-      <div class="ip-prob">
+      <div class="ip-prob"{live_attr}>
         <div class="ip-prob-main">
           <span class="ip-lb">🌐 글로벌 시장 확률 · YES</span>
-          <span class="fresh-tag {fresh_cls}">{E(fresh)}</span>
-          <div class="ip-num">{num1(yes)}<small>%</small></div>
-          <span class="ip-no">NO <b>{num1(no)}%</b></span>
+          <span class="fresh-tag {fresh_cls}" data-live-fresh>{E(fresh)}</span>
+          <div class="ip-num"><span data-live-yes>{num1(yes)}</span><small>%</small></div>
+          <span class="ip-no">NO <b data-live-no>{num1(no)}%</b></span>
         </div>
         <div class="ip-prob-side">
-          <span class="gauge ip-gauge"><i style="width:{max(2, min(100, yes)):.1f}%"></i></span>
+          <span class="gauge ip-gauge" data-live-gauge><i style="width:{max(2, min(100, yes)):.1f}%"></i></span>
           <ul class="ip-deltas">
-            <li><span>24시간</span><b class="{delta_cls(d24)}">{delta_txt(d24)}</b></li>
+            <li><span>24시간</span><b class="{delta_cls(d24)}" data-live-d24>{delta_txt(d24)}</b></li>
             <li><span>1주</span><b class="{delta_cls(d1w)}">{delta_txt(d1w)}</b></li>
             <li><span>1개월</span><b class="{delta_cls(d1m)}">{delta_txt(d1m)}</b></li>
           </ul>
@@ -764,8 +790,9 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
           회원가입·입금·베팅·거래 기능이 없고, 예측시장이나 관련 사이트로 연결되는 링크도 제공하지 않습니다.
           확률은 결과를 보장하지 않으며 투자 판단의 근거가 될 수 없습니다. 자세한 내용은
           <a href="/disclaimer.html">면책 고지</a>를 참고하세요.</p>
-        <p class="ip-small">이 페이지의 수치는 {E(data.get("updated_label") or "")} 기준 저장 데이터이며,
-          2시간마다 자동으로 새로 만들어집니다. 홈에서는 같은 이슈를 1분 단위 실시간 확률로 볼 수 있습니다.
+        <p class="ip-small">위 YES 확률과 24시간 변동은 이 페이지를 열어 둔 동안 Polymarket 공개 데이터로 1분마다
+          갱신되고, 아래 해설 문단의 수치는 {E(data.get("updated_label") or "")} 기준 저장 데이터입니다.
+          페이지는 2시간마다 자동으로 새로 만들어집니다.
           {'Kalshi 항목은 공개 API가 브라우저 교차 출처 요청을 허용하지 않아 저장값을 그대로 표시하며, 1분마다 실시간으로 갱신되는 Polymarket 항목과 숫자가 다를 수 있습니다.' if it.get('source') == 'Kalshi' else ''}</p>
       </div>
 
@@ -1045,9 +1072,12 @@ def main() -> int:
         except OSError:
             continue
         prev = stub_target_of(doc)
-        label = stub_label_of(doc) if prev is not None else issue_title_of(doc)
+        raw_label = stub_label_of(doc) if prev is not None else issue_title_of(doc)
+        label = clean_stub_label(raw_label)
         target = stub_target(label, prev)
-        if not label and prev is None:
+        # 제목을 아예 못 읽은 빈 페이지만 지운다. 제목이 있던 페이지는 라벨을 다듬지
+        # 못했더라도(영문 → '') 구 주소가 404 되지 않도록 안내 페이지로 남긴다.
+        if not label and not raw_label and prev is None:
             p.unlink()
             removed += 1
             continue

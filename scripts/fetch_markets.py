@@ -91,30 +91,6 @@ NOISE_BLOCK = re.compile(
     re.I,
 )
 
-# 마켓 원문에 자주 나오는 고유명사 한국어 표기
-GLOSSARY = [
-    (r"\bBitcoin\b", "비트코인"), (r"\bBTC\b", "비트코인"), (r"\bEthereum\b", "이더리움"),
-    (r"\bETH\b", "이더리움"), (r"\bSolana\b", "솔라나"), (r"\bSatoshi\b", "사토시"),
-    (r"\bthe Fed\b", "연준"), (r"\bFed\b", "연준"), (r"\bFOMC\b", "FOMC"),
-    (r"\bNVIDIA\b", "엔비디아"), (r"\bNvidia\b", "엔비디아"), (r"\bJensen Huang\b", "젠슨 황"),
-    (r"\bJerome Powell\b", "제롬 파월"), (r"\bElon Musk\b", "일론 머스크"), (r"\bSam Altman\b", "샘 올트먼"),
-    (r"\bApple\b", "애플"),
-    (r"\bMicrosoft\b", "마이크로소프트"), (r"\bGoogle\b", "구글"), (r"\bAlphabet\b", "알파벳"),
-    (r"\bAmazon\b", "아마존"), (r"\bMeta\b", "메타"), (r"\bTesla\b", "테슬라"),
-    (r"\bOpenAI\b", "오픈AI"), (r"\bAnthropic\b", "앤트로픽"), (r"\bSpaceX\b", "스페이스X"),
-    (r"\bTrump\b", "트럼프"), (r"\bPutin\b", "푸틴"), (r"\bZelenskyy?\b", "젤렌스키"),
-    (r"\bNetanyahu\b", "네타냐후"), (r"\bIran\b", "이란"), (r"\bIsrael\b", "이스라엘"),
-    (r"\bUkraine\b", "우크라이나"), (r"\bRussia\b", "러시아"), (r"\bChina\b", "중국"),
-    (r"\bJapan\b", "일본"), (r"\bFrance\b", "프랑스"), (r"\bUnited States\b", "미국"),
-    (r"\bStrait of Hormuz\b", "호르무즈 해협"), (r"\bCrude Oil\b", "국제유가"),
-    (r"\bGold\b", "금"), (r"\bS&P ?500\b", "S&P500"), (r"\bNasdaq\b", "나스닥"),
-]
-
-MONTHS_EN = {m: i for i, m in enumerate(
-    ["january", "february", "march", "april", "may", "june", "july",
-     "august", "september", "october", "november", "december"], start=1)}
-
-
 # ---------------------------------------------------------------------------
 # 큐레이션 규칙
 # ---------------------------------------------------------------------------
@@ -614,76 +590,15 @@ def find_market(pool: dict, rule: dict) -> dict | None:
 # ---------------------------------------------------------------------------
 # 자동 선별(큐레이션 매칭이 모자랄 때)
 # ---------------------------------------------------------------------------
-def konglish(text: str) -> str:
-    out = text
-    for pattern, korean in GLOSSARY:
-        out = re.sub(pattern, korean, out)
-    return out
+# 영문 질문 → 한국어 제목 규칙은 scripts/title_ko.py 에 모아 두었다.
+# (제목을 깔끔하게 옮길 수 없는 마켓은 auto_title 이 None 을 돌려주고,
+#  호출부가 그 마켓을 카드에서 뺀다. 영문 제목이 그대로 노출되지 않게 하는 안전장치.)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from title_ko import auto_title, has_raw_english, kdate, konglish, strip_will  # noqa: E402,F401
+from title_ko import MONTH_KO  # noqa: E402
 
-
-MONTH_KO = {
-    "january": "1", "february": "2", "march": "3", "april": "4", "may": "5", "june": "6",
-    "july": "7", "august": "8", "september": "9", "october": "10", "november": "11", "december": "12",
-}
-
-
-def kdate(text: str) -> str:
-    """영문 날짜 표기를 한국어로 바꾼다. 'December 31, 2026' → '2026년 12월 31일'."""
-    def rep(m: re.Match) -> str:
-        mon = m.group("mon").lower()
-        day = int(m.group("day"))
-        year = m.group("year")
-        if mon not in MONTH_KO:
-            return m.group(0)
-        return f"{year}년 {MONTH_KO[mon]}월 {day}일" if year else f"{MONTH_KO[mon]}월 {day}일"
-
-    out = re.sub(
-        r"\b(?P<mon>January|February|March|April|May|June|July|August|September|October|November|December)"
-        r"\s+(?P<year>\d{4})\b",
-        lambda m: f"{m.group('year')}년 {MONTH_KO.get(m.group('mon').lower(), '?')}월",
-        text, flags=re.I)
-    out = re.sub(
-        r"\b(?P<mon>January|February|March|April|May|June|July|August|September|October|November|December)"
-        r"\s+(?P<day>\d{1,2})(?!\d)(?:,\s*(?P<year>\d{4}))?",
-        rep, out, flags=re.I)
-    # 'by 2026년 12월 31일' 처럼 한국어 날짜 앞에 남은 전치사를 거둔다.
-    out = re.sub(r"\s+by\s+(?=\d{4}년)", " ", out)
-    # 날짜 없이 홀로 남은 월 이름('in November')도 한국어로 바꾼다.
-    out = re.sub(
-        r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\b",
-        lambda m: f"{MONTH_KO[m.group(1).lower()]}월", out, flags=re.I)
-    return out
-
-
-def strip_will(text: str) -> str:
-    """제목 앞의 'Will '을 덜어 문장을 짧고 자연스럽게 만든다."""
-    return re.sub(r"^\s*will\s+(?!there\b)", "", text, flags=re.I)
-
-
-def auto_title(row: dict) -> str:
-    """큐레이션에 없는 새 마켓용 간단 한국어 제목 생성(베스트 에포트)."""
-    q = row["question"]
-    base = q.rstrip("?")
-
-    # 자주 나오는 문형은 한국어 문장으로 옮긴다.
-    m = re.search(r"^(?:will\s+)?(.+?) be the largest company in the world by market cap on (.+)$", base, re.I)
-    if m:
-        return f"{konglish(strip_will(m.group(1))).strip()}, {kdate(m.group(2))}까지 세계 시가총액 1위?"
-    m = re.search(r"^(?:will\s+)?(.+?) announced resignation or removal again by (.+)$", base, re.I)
-    if m:
-        return f"{konglish(strip_will(m.group(1))).strip()} 퇴진·해임, {kdate(m.group(2))}까지?"
-
-    m = re.search(r"reach[s]? \$([\d,\.]+[KMB]?) (?:by|in|on) (.+)$", base, re.I)
-    if m:
-        return f"{konglish(strip_will(base[:m.start()])).strip()}, {kdate(m.group(2))}까지 ${m.group(1)} 도달?"
-    m = re.search(r"dip to \$([\d,\.]+[KMB]?) (?:by|in|on) (.+)$", base, re.I)
-    if m:
-        return f"{konglish(strip_will(base[:m.start()])).strip()}, {kdate(m.group(2))}까지 ${m.group(1)} 아래로?"
-    m = re.search(r"be above \$([\d,\.]+[KMB]?) on (.+)$", base, re.I)
-    if m:
-        return f"{konglish(strip_will(base[:m.start()])).strip()}, {kdate(m.group(2))} ${m.group(1)} 이상?"
-    title = kdate(konglish(strip_will(base)))
-    return title if title.endswith("?") else f"{title}?"
+# 'November' → 11 (k_period 등 Kalshi 제목 템플릿이 쓴다)
+MONTHS_EN = {m: int(n) for m, n in MONTH_KO.items()}
 
 
 def auto_explain(row: dict, cat_label: str) -> str:
@@ -698,12 +613,16 @@ def auto_explain(row: dict, cat_label: str) -> str:
     return " ".join(parts)
 
 
-def build_auto(row: dict, cat_id: str) -> dict:
+def build_auto(row: dict, cat_id: str) -> dict | None:
+    """자동 선별 항목 하나. 제목을 한국어로 깔끔하게 옮길 수 없으면 None."""
+    title = auto_title(row.get("question", ""), row.get("option", ""))
+    if not title:
+        return None
     cat_label = next(c["label"] for c in CATEGORIES if c["id"] == cat_id)
     rule = {
         "key": f"auto-{row['mid']}",
         "cat": cat_id,
-        "title": auto_title(row),
+        "title": title,
         "explain": auto_explain(row, cat_label),
         "watch": (
             "큐레이션 해설이 아직 붙지 않은 마켓입니다. 거래량과 확률 변화 폭을 함께 보면 "
@@ -715,8 +634,13 @@ def build_auto(row: dict, cat_id: str) -> dict:
     return item
 
 
-def pick_auto(pool: dict, cat: str, used: set[str]) -> dict | None:
-    """카테고리 태그가 맞고 잡음이 아닌 마켓 중 거래량이 큰 것 하나."""
+def pick_auto(pool: dict, cat: str, used: set[str], used_events: set[str] | None = None) -> dict | None:
+    """카테고리 태그가 맞고 잡음이 아닌 마켓 중 거래량이 큰 것 하나.
+
+    - 한국어 제목으로 옮길 수 없는 마켓(auto_title → None)은 건너뛴다.
+    - 같은 뉴스(이벤트)의 다른 회차 마켓이 카드에 겹치지 않도록 used_events 로 거른다.
+    """
+    used_events = used_events or set()
     tag_map = {
         "economy": {"economy", "fed", "macro", "finance"},
         # 'finance' 공통 태그만 달린 마켓(예: CEO 거취)이 코인 탭에 오지 않도록
@@ -738,6 +662,10 @@ def pick_auto(pool: dict, cat: str, used: set[str]) -> dict | None:
         if row["yes"] < 0.02 or row["yes"] > 0.98:
             continue
         if row["volume_24h"] < 3000:
+            continue
+        if row["event_title"] and row["event_title"] in used_events:
+            continue
+        if auto_title(row["question"], row.get("option", "")) is None:
             continue
         if best is None or row["volume_24h"] > best["volume_24h"]:
             best = row
@@ -1228,9 +1156,9 @@ def build_kalshi_item(cfg, ev: dict, mk: dict, rank: int) -> dict | None:
             title = None
     title = (title or "").strip()
     if not title:
-        title = auto_title({"question": mk.get("title") or "", "option": sub})
+        title = auto_title(mk.get("title") or "", sub)
     question = (mk.get("title") or "").strip()
-    if not question:
+    if not question or not title:
         return None
 
     cat_id = (cfg or {}).get("cat") or KALSHI_CATEGORY_MAP.get(ev.get("category") or "") or "global"
@@ -1412,8 +1340,8 @@ def fetch_kalshi(taken_topics: set[str]) -> list[dict]:
         item = build_kalshi_item(cfg, ev, mk, rank=20)
         if not item:
             continue
-        # 한국어 제목·해설이 붙지 않은 항목(번역 실패)은 카드로 내보내지 않는다.
-        if not re.search(r"[가-힣]", item["title"]):
+        # 한국어로 옮기지 못했거나 영문이 남은 제목은 카드로 내보내지 않는다.
+        if not re.search(r"[가-힣]", item["title"]) or has_raw_english(item["title"]):
             continue
         item["event_ticker"] = ev.get("event_ticker") or ""
         item["series_ticker"] = ev.get("series_ticker") or item["event_ticker"].split("-")[0]
@@ -1572,14 +1500,20 @@ def main() -> int:
             taken += 1
 
     print("[3/5] 부족한 카테고리 자동 선별")
+    used_events = {it.get("event_title") for it in items if it.get("event_title")}
     for cat in CATEGORIES:
         have = sum(1 for it in items if it["category"] == cat["id"])
         while have < TARGET_PER_CATEGORY:
-            row = pick_auto(pool, cat["id"], used)
+            row = pick_auto(pool, cat["id"], used, used_events)
             if not row:
                 break
-            items.append(build_auto(row, cat["id"]))
+            item = build_auto(row, cat["id"])
             used.add(row["mid"])
+            if item is None:      # 제목을 한국어로 옮기지 못한 마켓 — 다음 후보로
+                continue
+            items.append(item)
+            if row["event_title"]:
+                used_events.add(row["event_title"])
             have += 1
 
     # 이미 실린 Polymarket 이슈와 같은 주제(topic)는 Kalshi 에서 다시 싣지 않는다.
