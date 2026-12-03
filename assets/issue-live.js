@@ -68,6 +68,8 @@
       var d = delta(d24);
       var box = root.querySelector("[data-live-d24]");
       if (box) { box.textContent = d.txt; box.className = d.cls; }
+      var inline = document.querySelectorAll("[data-live-d24t]");
+      for (var j = 0; j < inline.length; j++) inline[j].textContent = d.txt;
     }
     var basis = document.querySelector("[data-live-basis]");
     if (basis) basis.textContent = nowKst() + " (실시간)";

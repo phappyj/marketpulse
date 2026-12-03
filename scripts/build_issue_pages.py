@@ -529,7 +529,8 @@ def summary_line(it: dict) -> str:
         tone = "시장은 사실상 어렵다고 보고 있는 구간입니다"
     return (f"<strong>{E(title)}</strong> — 시장이 매긴 YES 확률은 "
             f"<strong data-live-pct>{num1(yes)}%</strong>로, {tone}. "
-            f"24시간 {delta_txt(it.get('change_24h'))}, 마감 {E(end_kr(it.get('end_date', '')))}.")
+            f"24시간 <span data-live-d24t>{delta_txt(it.get('change_24h'))}</span>, "
+            f"마감 {E(end_kr(it.get('end_date', '')))}.")
 
 
 def issue_card_row(it: dict, slug: str) -> str:
