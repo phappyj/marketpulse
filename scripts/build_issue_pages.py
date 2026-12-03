@@ -366,7 +366,7 @@ def head(title: str, desc: str, canonical: str, og_type: str = "article",
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=20261202ref2">
 <script src="/assets/embed.js?v=20261128emb" defer></script>
-<script src="/assets/issue-live.js?v=20261203live" defer></script>
+<script src="/assets/issue-live.js?v=20261203live2" defer></script>
 <script type="application/ld+json">
 {extra_ld}
 </script>
