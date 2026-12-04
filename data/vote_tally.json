@@ -28,7 +28,7 @@
   "no": 4
  },
  "best-model-google-dec": {
-  "yes": 4,
+  "yes": 5,
   "no": 0
  },
  "kalshi-kxspacexcount-26b-140": {
@@ -40,7 +40,7 @@
   "no": 1
  },
  "auto-701502": {
-  "yes": 0,
+  "yes": 1,
   "no": 2
  },
  "kalshi-kxbtcmaxy-26dec31-99999.99": {
@@ -161,7 +161,7 @@
  },
  "kalshi-kxtrumpout27-27-28": {
   "yes": 0,
-  "no": 1
+  "no": 2
  },
  "israel-iran-ceasefire": {
   "yes": 4,
