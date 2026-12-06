@@ -11,6 +11,7 @@
   og/art-{slug}.png          SNS 공유용 OG 이미지(1200×630, Pillow 있을 때만)
   sitemap.xml                /articles/ 와 각 아티클 URL 이 빠지지 않게 갱신
                              (build_issue_pages.py 를 불러 한 곳에서 다시 쓴다)
+  rss.xml                    RSS 2.0 피드 (build_rss.py)
 
 - 표준 라이브러리만 사용한다. Pillow 가 없으면 OG 이미지만 건너뛴다.
 - 베팅·투자 권유 표현은 쓰지 않는다. 공개 확률·해설·내부 링크만 담는다.
@@ -89,6 +90,7 @@ def head(title: str, description: str, canonical: str, keywords: str = "",
 <meta name="google-site-verification" content="ThA5brScxksH1QMuJqSvX_Ec9ifUwkPqka6uS9mI-PQ" />
 <meta name="naver-site-verification" content="cc59fdda09927e7f07209eee2b067ef3844a3022" />
 <link rel="canonical" href="{E(canonical)}">
+<link rel="alternate" type="application/rss+xml" title="예측판 확률 리포트" href="https://yecheukpan.kr/rss.xml">
 <meta property="og:type" content="{E(og_type)}">
 <meta property="og:site_name" content="{SITE_NAME}">
 <meta property="og:locale" content="ko_KR">
@@ -725,6 +727,17 @@ def build_og(a: dict) -> bool:
 
 
 # ---------------------------------------------------------------------------
+def sync_rss() -> None:
+    """rss.xml 을 아티클 전체로 다시 쓴다(네이버·RSS 리더용 RSS 2.0)."""
+    script = pathlib.Path(__file__).resolve().parent / "build_rss.py"
+    if not script.exists():
+        print("  ! build_rss.py 가 없어 rss.xml 을 그대로 둡니다.", file=sys.stderr)
+        return
+    r = subprocess.run([sys.executable, str(script)], cwd=str(ROOT))
+    if r.returncode != 0:
+        print(f"  ! rss.xml 갱신 실패(코드 {r.returncode})", file=sys.stderr)
+
+
 def sync_sitemap() -> None:
     """sitemap.xml 을 이슈 URL + 아티클 URL 로 다시 쓴다(한 곳에서 관리)."""
     script = pathlib.Path(__file__).resolve().parent / "build_issue_pages.py"
@@ -788,6 +801,7 @@ def main() -> int:
 
     if not args.no_sitemap:
         sync_sitemap()
+        sync_rss()
 
     print("  → articles/ 생성 완료")
     return 0
