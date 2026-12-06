@@ -6,7 +6,7 @@
     <description>폴리마켓·칼시가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sun, 06 Dec 2026 16:08:01 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 21:39:40 +0900</lastBuildDate>
     <pubDate>Sun, 06 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -24,6 +24,34 @@
       <category>국제유가</category>
       <category>브렌트유</category>
       <category>WTI</category>
+    </item>
+    <item>
+      <title>12월 FOMC·CPI 빅위크 — 25bp 인상 97%, 점도표와 물가가 코스피 5,200선에 남기는 것</title>
+      <link>https://yecheukpan.kr/articles/fomc-december-2026-dot-plot-cpi-kospi-monday.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/fomc-december-2026-dot-plot-cpi-kospi-monday.html</guid>
+      <pubDate>Sun, 06 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 4일 코스피는 5.01% 급락한 5,241.55, 코스닥은 5.92% 내린 711.39로 마감했습니다. 이번 주 12월 8~9일 FOMC에서 25bp 인상이 확률 97%로 사실상 확정됐고, 12월 10일 미국 11월 CPI가 이어집니다. 월요일 국장 개장의 세 가지 관문과 유가·호르무즈 변수를 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>12월 FOMC</category>
+      <category>FOMC 금리 인상</category>
+      <category>점도표</category>
+      <category>미국 CPI 12월</category>
+      <category>코스피 전망</category>
+      <category>코스피 5200</category>
+    </item>
+    <item>
+      <title>비트코인 4만6,724달러 반등 — &#x27;연내 4만달러 이탈&#x27; 확률 69%→49%, 반등인가 되돌림인가</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-rebound-46724-december-2026-40000-odds.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-rebound-46724-december-2026-40000-odds.html</guid>
+      <pubDate>Sun, 06 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 6일 밤 비트코인은 24시간 저점 4만787달러에서 4만6,724달러까지 14.5% 반등했습니다. 폴리마켓의 &#x27;연내 4만달러 이탈&#x27; 확률은 오전 69.3%에서 48.9%로 내려왔고, 칼시는 52%입니다. 기록적 투매 소진과 숏 청산, 오픈AI·앤트로픽의 공동 성명이 만든 반등의 성격과 12월 남은 관문을 정리했습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 반등</category>
+      <category>비트코인 시세</category>
+      <category>비트코인 12월 전망</category>
+      <category>비트코인 4만달러</category>
+      <category>비트코인 청산</category>
+      <category>양자내성암호</category>
     </item>
     <item>
       <title>비트코인 &#x27;4만 달러 아래&#x27; 69%와 36.6% — 터치와 종가, 무엇을 물었느냐의 차이</title>
