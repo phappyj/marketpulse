@@ -1,7 +1,15 @@
 {
+ "kalshi-kxbtcy-27jan0100-b42500": {
+  "yes": 1,
+  "no": 0
+ },
  "crude-ath": {
   "yes": 2,
   "no": 2
+ },
+ "auto-7581272": {
+  "yes": 0,
+  "no": 1
  },
  "kalshi-kxusairanagreement-27-27jul": {
   "yes": 1,
@@ -47,6 +55,10 @@
   "yes": 0,
   "no": 1
  },
+ "kalshi-kxbtcminy-27jan01-40000.00": {
+  "yes": 1,
+  "no": 0
+ },
  "auto-7287077": {
   "yes": 0,
   "no": 2
@@ -59,6 +71,10 @@
   "yes": 0,
   "no": 3
  },
+ "auto-1339768": {
+  "yes": 0,
+  "no": 1
+ },
  "kalshi-kxfed-26dec-t4.25": {
   "yes": 0,
   "no": 1
@@ -66,6 +82,10 @@
  "kalshi-kxbtcy-27jan0100-b62500": {
   "yes": 2,
   "no": 0
+ },
+ "kalshi-kxethy-27jan0100-b1375": {
+  "yes": 0,
+  "no": 1
  },
  "kalshi-kxhormuznorm-26mar17-b270401": {
   "yes": 1,
