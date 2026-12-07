@@ -254,6 +254,13 @@ def related_block(article: dict, idx: dict, others: dict) -> str:
       </section>""")
 
     arts = [others[s] for s in (article.get("related_articles") or []) if s in others]
+    if not arts:
+        # related_articles 를 지정하지 않은 글도 막다른 길이 되지 않게,
+        # 같은 카테고리의 최신 글 3편을 대신 건다.
+        arts = [a for a in sorted(others.values(),
+                                  key=lambda x: str(x.get("published") or ""), reverse=True)
+                if a.get("slug") != article.get("slug")
+                and a.get("category") == article.get("category")][:3]
     if arts:
         lis = "\n".join(
             f'        <li><a href="/articles/{a["slug"]}.html"><span class="ip-r-t">{E(a["title"])}</span>'
@@ -513,8 +520,10 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
 
       <p class="ip-actions">
         <a class="btn primary" href="/#/live">홈에서 오늘의 확률 보기</a>
+        <a class="btn" href="/weekly/">이번 주 주간 리포트 — 투표 vs 시장</a>
         <a class="btn" href="/articles/">확률 리포트 전체</a>
         <a class="btn ghost" href="/issues/">이슈 전체 목록</a>
+        <a class="btn ghost" href="/#/talk">자유 수다방에서 의견 남기기</a>
       </p>
 
     </div>
@@ -640,6 +649,8 @@ def render_index(items: list, doc: dict, idx: dict) -> str:
         <h2>함께 보면 좋은 페이지</h2>
         <ul class="ip-related">
           <li><a href="/issues/"><span class="ip-r-t">이슈 전체 — 오늘의 확률 한눈에 보기</span><span class="ip-r-v">이슈 허브</span></a></li>
+          <li><a href="/weekly/"><span class="ip-r-t">주간 리포트 — 예측판 투표 vs 시장 확률</span><span class="ip-r-v">매주 비교</span></a></li>
+          <li><a href="/#/talk"><span class="ip-r-t">자유 수다방 — 오늘 시장 이야기</span><span class="ip-r-v">커뮤니티</span></a></li>
           <li><a href="/#/guide"><span class="ip-r-t">숫자를 읽는 네 가지 규칙</span><span class="ip-r-v">이슈 해설</span></a></li>
           <li><a href="/about.html"><span class="ip-r-t">데이터 출처와 산출 방식</span><span class="ip-r-v">서비스 소개</span></a></li>
           <li><a href="/disclaimer.html"><span class="ip-r-t">확률의 한계와 책임 범위</span><span class="ip-r-v">면책 고지</span></a></li>

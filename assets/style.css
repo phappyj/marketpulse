@@ -1316,3 +1316,102 @@ img, svg { vertical-align: middle; }
   .wk-banner { grid-template-columns: auto 1fr; grid-template-areas: "lb title" "lb sub"; }
   .wk-banner .go { display: none; }
 }
+
+/* ==========================================================================
+   홈 → 확률 리포트(/articles/) 이동 경로 (2026-12-08)
+   - .hrep     : 주간 배너 아래 한 줄 띠 (최신 3편) — build_issue_pages.py 가 마커 사이를 교체
+   - .hreads   : 이슈 목록 아래 '더 읽을거리' 블록 (카테고리별 1편 + 주간·수다방·이슈)
+   - .dd-rep   : 이슈 상세 모달의 '이 이슈를 다룬 확률 리포트'
+   레이아웃을 밀지 않도록 배너/리스트 톤만 쓰고, 팝업·고정 바는 두지 않는다.
+   ========================================================================== */
+.hrep {
+  display: flex; align-items: center; gap: 9px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 6px 10px; margin: 0 0 10px;
+}
+.hrep-lb {
+  flex: none; font-size: 10.5px; font-weight: 800; letter-spacing: -.01em;
+  color: #0B5FA5; background: #EAF3FD; border-radius: 4px; padding: 2px 6px;
+}
+.hrep-list {
+  display: flex; align-items: center; gap: 4px 16px;
+  flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none;
+}
+.hrep-list::-webkit-scrollbar { display: none; }
+.hrep-it {
+  display: inline-flex; align-items: baseline; gap: 6px; flex: none;
+  max-width: 320px; text-decoration: none; color: var(--ink-2);
+  font-size: 12.5px; font-weight: 650; letter-spacing: -.02em;
+}
+.hrep-it b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
+.hrep-it i {
+  flex: none; font-style: normal; font-size: 10.5px; font-weight: 700;
+  color: var(--meta);
+}
+.hrep-it:hover b { color: var(--navy); text-decoration: underline; }
+.hrep-all {
+  flex: none; font-size: 11.5px; font-weight: 800; color: #0B5FA5; text-decoration: none;
+}
+.hrep-all:hover { text-decoration: underline; }
+
+.hreads {
+  margin-top: 14px; padding: 12px 13px 11px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.hreads-head { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.hreads-head h2 { margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: -.03em; color: var(--ink); }
+.hreads-head a { margin-left: auto; font-size: 11.5px; font-weight: 700; color: #0B5FA5; text-decoration: none; white-space: nowrap; }
+.hreads-head a:hover { text-decoration: underline; }
+.hreads-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.hreads-list li { margin: 0; }
+.hreads-list a {
+  display: grid; grid-template-columns: auto 1fr; gap: 3px 8px;
+  grid-template-areas: "cat meta" "title title" "dek dek";
+  padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface-2); text-decoration: none; color: inherit;
+}
+.hreads-list a:hover { border-color: #9CCBF2; background: #F4FAFF; }
+.hreads-cat {
+  grid-area: cat; font-size: 10.5px; font-weight: 800; color: var(--ink-2);
+}
+.hreads-meta { grid-area: meta; justify-self: end; font-size: 10.5px; color: var(--meta); }
+.hreads-list b {
+  grid-area: title; font-size: 14px; font-weight: 750; letter-spacing: -.03em;
+  color: var(--ink); line-height: 1.35;
+}
+.hreads-dek {
+  grid-area: dek; font-size: 12px; color: var(--muted); line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hreads-more {
+  display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px;
+  padding-top: 9px; border-top: 1px dashed var(--line-2);
+}
+.hreads-more a { font-size: 11.5px; font-weight: 650; color: var(--ink-2); text-decoration: none; }
+.hreads-more a:hover { color: var(--navy); text-decoration: underline; }
+
+/* 이슈 상세 모달 — 이 이슈를 다룬 확률 리포트 */
+.dd-rep {
+  margin: 14px 0 0; padding: 11px 12px;
+  border: 1px solid #CBE4FA; border-radius: 8px; background: #F7FBFF;
+}
+.dd-rep h4 {
+  margin: 0 0 7px; font-size: 11.5px; font-weight: 800; color: #0B5FA5;
+  letter-spacing: -.02em;
+}
+.dd-rep a {
+  display: flex; align-items: baseline; gap: 7px;
+  padding: 5px 0; font-size: 12.5px; font-weight: 650; color: var(--ink-2);
+  text-decoration: none; line-height: 1.4;
+}
+.dd-rep a + a { border-top: 1px solid #DCEBFA; }
+.dd-rep a:hover { color: var(--navy); text-decoration: underline; }
+.dd-rep a span { flex: none; margin-left: auto; font-size: 10.5px; color: var(--meta); }
+
+@media (max-width: 760px) {
+  .hrep { padding: 5px 8px; gap: 7px; margin-bottom: 8px; }
+  .hrep-it { max-width: 68vw; font-size: 12px; }
+  .hreads { padding: 10px 10px 9px; }
+  .hreads-list b { font-size: 13.5px; }
+  .hreads-dek { font-size: 11.5px; -webkit-line-clamp: 2; }
+}

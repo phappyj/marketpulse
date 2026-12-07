@@ -711,6 +711,7 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
     src = source_of(it)
     fresh = FRESH_TXT.get(src, SL.fresh(src))
     fresh_cls = SL.cls(src)
+    reports_sec = reports_section(it)
 
     # 퍼가기 바 — 확률 숫자와 24시간 변동을 그대로 요약해 복사한다.
     share_txt = f"시장이 매긴 YES 확률 {num1(yes)}%"
@@ -799,6 +800,8 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
           같은 사건도 확률이 달라질 수 있습니다. 숫자를 비교할 때는 원문 질문과 마감일을 함께 확인하세요.</p>
       </section>
 
+{reports_sec}
+
 {embed_section(it, slug)}
 
       <section class="ip-sec">
@@ -827,9 +830,9 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
       </div>
 
       <p class="ip-actions">
-        <a class="btn primary" href="/#/live">홈에서 실시간 확률 보기</a>
-        <a class="btn" href="/issues/">이슈 전체 목록</a>
-        <a class="btn ghost" href="#share">이 카드 퍼가기</a>
+        <a class="btn primary" href="/#/live">홈에서 이 확률에 투표하기 👍👎</a>
+        <a class="btn" href="/articles/">확률 리포트 전체</a>
+        <a class="btn ghost" href="/issues/">이슈 전체 목록</a>
       </p>
 
     </div>
@@ -948,6 +951,196 @@ def build_og_images(items: list, slug_map: dict, data: dict) -> int:
             old.unlink()
     print(f"  · OG 이미지 {len(keep)}장 (이번에 새로 쓴 것 {made}장)")
     return len(keep)
+
+
+# ---------------------------------------------------------------------------
+# 이슈 ↔ 확률 리포트(/articles/) 역링크
+#   아티클은 이미 "이 글에 나온 확률·이슈 페이지"로 이슈를 가리킨다. 반대 방향이
+#   비어 있어서 이슈 페이지(28개)로 들어온 독자가 해설 아티클로 이어지지 못했다.
+#   articles.json 의 related_keys 를 뒤집어 이슈별 아티클 목록을 만든다.
+# ---------------------------------------------------------------------------
+_ART_BY_KEY: dict | None = None
+
+
+def articles_by_issue() -> dict:
+    """이슈 key → [아티클 dict] (최신 우선). 없으면 빈 dict."""
+    global _ART_BY_KEY
+    if _ART_BY_KEY is not None:
+        return _ART_BY_KEY
+    out: dict = {}
+    if articles_lib is not None:
+        try:
+            for a in articles_lib.articles():
+                for k in a.get("related_keys") or []:
+                    out.setdefault(str(k), []).append(a)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! 아티클 역인덱스 실패: {e}", file=sys.stderr)
+    _ART_BY_KEY = out
+    return out
+
+
+def report_rows(key: str, limit: int = 4) -> str:
+    """이슈 페이지·홈 모달에 넣을 '이 이슈를 다룬 확률 리포트' 목록 HTML."""
+    arts = articles_by_issue().get(str(key)) or []
+    rows = []
+    for a in arts[:limit]:
+        cat = CAT_LABEL.get(a.get("category"), "리포트")
+        rows.append(
+            f'        <li><a href="/articles/{E(a["slug"])}.html">'
+            f'<span class="ip-r-t">{E(a.get("title") or "")}</span>'
+            f'<span class="ip-r-v"><span class="art-tag">{E(cat)}</span> '
+            f'{E(str(a.get("published") or ""))}</span></a></li>'
+        )
+    return "\n".join(rows)
+
+
+def reports_section(it: dict) -> str:
+    """이 이슈를 다룬 아티클이 있으면 섹션 HTML, 없으면 빈 문자열."""
+    arts = articles_by_issue().get(str(it.get("key"))) or []
+    if not arts:
+        return ""
+    rows = report_rows(it.get("key"), limit=4)
+    more = (f'<p class="ip-small">해설 아티클 {len(arts)}편 중 {min(4, len(arts))}편입니다. '
+            '<a href="/articles/">확률 리포트 전체 보기 →</a></p>')
+    return f"""      <section class="ip-sec" id="reports">
+        <h2>이 이슈를 다룬 확률 리포트 <span class="ip-cnt">{len(arts)}편</span></h2>
+        <ul class="ip-related">
+{rows}
+        </ul>
+        {more}
+      </section>"""
+
+
+def _replace_block(doc: str, start: str, end: str, new: str) -> tuple[str, bool]:
+    """<!-- START --> ... <!-- END --> 사이를 new 로 바꿔 두 마커를 함께 유지한다."""
+    pat = re.compile(re.escape(start) + r".*?" + re.escape(end), re.S)
+    if not pat.search(doc):
+        return doc, False
+    return pat.sub(lambda _m: new, doc, count=1), True
+
+
+def _read_minutes(a: dict) -> int:
+    """본문 글자수로 어림한 읽기 시간(한국어 500자/분)."""
+    raw = " ".join([str(a.get("lead") or "")] +
+                  [str(s.get("html") or "") for s in (a.get("sections") or [])])
+    text = re.sub(r"<[^>]+>", " ", raw)
+    text = re.sub(r"\s+", "", text)
+    return max(2, round(len(text) / 500))
+
+
+def home_reports_strip(items: list) -> str:
+    """홈 첫 화면(주간 배너 아래) 한 줄 짜리 '오늘의 리포트' 띠."""
+    arts = articles_lib.articles() if articles_lib is not None else []
+    if not arts:
+        return "<!-- HOME_REPORTS_START --><!-- HOME_REPORTS_END -->"
+    links = []
+    for a in arts[:3]:
+        cat = CAT_LABEL.get(a.get("category"), "리포트")
+        links.append(
+            f'\n            <a class="hrep-it" href="/articles/{E(a["slug"])}.html" data-yp-link="home_top">'
+            f'<b>{E(a.get("title") or "")}</b><i>{E(cat)}</i></a>'
+        )
+    return (
+        '<!-- HOME_REPORTS_START -->\n'
+        '        <div class="hrep" aria-label="최신 확률 리포트">\n'
+        '          <span class="hrep-lb">오늘의 리포트</span>\n'
+        '          <div class="hrep-list">' + "".join(links) +
+        f'\n            <a class="hrep-all" href="/articles/" data-yp-link="home_top_all">전체 {len(arts)}편 →</a>\n'
+        '          </div>\n'
+        '        </div>\n'
+        '        <!-- HOME_REPORTS_END -->'
+    )
+
+
+def home_reads_block(items: list, count: int) -> str:
+    """홈 목록 아래 — 주제가 다른 리포트 3편 + 주간 리포트·수다방·이슈 전체."""
+    arts = articles_lib.articles() if articles_lib is not None else []
+    if not arts:
+        return "<!-- HOME_READS_START --><!-- HOME_READS_END -->"
+    picked, seen = [], set()
+    for a in arts:  # 카테고리마다 가장 최근 한 편씩 → 주제가 겹치지 않는다
+        c = a.get("category")
+        if c in seen:
+            continue
+        seen.add(c)
+        picked.append(a)
+        if len(picked) == 3:
+            break
+    cards = []
+    for a in picked:
+        cat = a.get("category") or "economy"
+        dek = re.sub(r"\s+", " ", str(a.get("dek") or a.get("description") or "")).strip()
+        if len(dek) > 78:
+            dek = dek[:76].rstrip() + "…"
+        cards.append(
+            f'\n            <li><a href="/articles/{E(a["slug"])}.html" data-yp-link="home_reads">'
+            f'<span class="hreads-cat">{CAT_ICON.get(cat, "")} {E(CAT_LABEL.get(cat, "리포트"))}</span>'
+            f'<b>{E(a.get("title") or "")}</b>'
+            f'<span class="hreads-dek">{E(dek)}</span>'
+            f'<span class="hreads-meta">{E(str(a.get("published") or ""))} · 읽기 약 {_read_minutes(a)}분</span>'
+            '</a></li>'
+        )
+    return (
+        '<!-- HOME_READS_START -->\n'
+        '        <section class="hreads" aria-labelledby="hreads-t">\n'
+        '          <div class="hreads-head">\n'
+        '            <h2 id="hreads-t">확률 리포트 — 숫자의 배경까지</h2>\n'
+        '            <a href="/articles/" data-yp-link="home_reads_all">리포트 전체 →</a>\n'
+        '          </div>\n'
+        '          <ul class="hreads-list">' + "".join(cards) + '\n          </ul>\n'
+        '          <div class="hreads-more">\n'
+        '            <a href="/weekly/" data-yp-link="home_weekly">📊 이번 주 주간 리포트 — 한국 투표 vs 시장</a>\n'
+        '            <a href="#/talk" data-yp-link="home_talk">💬 자유 수다방에서 의견 남기기</a>\n'
+        f'            <a href="/issues/" data-yp-link="home_issues">🗂 이슈 {count}개 전체</a>\n'
+        '          </div>\n'
+        '        </section>\n'
+        '        <!-- HOME_READS_END -->'
+    )
+
+
+def issue_report_map(items: list) -> str:
+    """홈 이슈 상세 모달에서 쓸 '이슈 key → 리포트' JSON (인라인, 추가 요청 없음)."""
+    data = {}
+    for it in items:
+        arts = (articles_by_issue().get(str(it.get("key"))) or [])[:3]
+        if not arts:
+            continue
+        data[str(it["key"])] = [
+            {"s": a["slug"], "t": a.get("title") or "", "d": str(a.get("published") or "")}
+            for a in arts
+        ]
+    js = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    return ('<!-- ISSUE_REPORTS_JSON_START -->\n'
+            f'<script type="application/json" id="yp-issue-reports">{js}</script>\n'
+            '<!-- ISSUE_REPORTS_JSON_END -->')
+
+
+def sync_index_home(items: list) -> None:
+    """index.html 의 홈 안쪽 블록(리포트 띠·목록·모달 JSON)을 지금 데이터로 다시 쓴다.
+
+    홈은 손으로 관리하는 파일이지만, 2시간마다 도는 이 스크립트가 마커 사이만
+    갈아 끼우므로 다른 부분은 건드리지 않는다.
+    """
+    try:
+        doc = INDEX_PATH.read_text(encoding="utf-8")
+    except OSError:
+        return
+    changed = []
+    for start, end, new, name in (
+        ("<!-- HOME_REPORTS_START -->", "<!-- HOME_REPORTS_END -->", home_reports_strip(items), "리포트 띠"),
+        ("<!-- HOME_READS_START -->", "<!-- HOME_READS_END -->", home_reads_block(items, len(items)), "리포트 블록"),
+        ("<!-- ISSUE_REPORTS_JSON_START -->", "<!-- ISSUE_REPORTS_JSON_END -->", issue_report_map(items), "모달 JSON"),
+    ):
+        new_doc, ok = _replace_block(doc, start, end, new)
+        if not ok:
+            print(f"  ! index.html 마커를 찾지 못했습니다 — {name}", file=sys.stderr)
+            continue
+        if new_doc != doc:
+            changed.append(name)
+        doc = new_doc
+    if changed:
+        INDEX_PATH.write_text(doc, encoding="utf-8")
+        print(f"  · index.html 갱신 — {', '.join(changed)}")
 
 
 def sync_index_count(count: int) -> None:
@@ -1093,6 +1286,7 @@ def main() -> int:
     # 이슈별 OG 이미지 + index.html 초기 문구의 이슈 수 동기화
     build_og_images(items, slug_map, data)
     sync_index_count(len(items))
+    sync_index_home(items)
 
     # 사라진 이슈 페이지 정리 — 지우지 않고 "새 주소로 이동" 안내 페이지로 바꾼다.
     # (검색엔진·블로그·X에 남은 구 주소가 404가 되지 않도록)

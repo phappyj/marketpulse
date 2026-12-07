@@ -435,6 +435,43 @@
       ' — 예측판 확률 카드" loading="lazy" scrolling="no"></iframe>';
   }
 
+  /* ---------------- 이 이슈를 다룬 확률 리포트(/articles/) ---------------- */
+  /* index.html 의 인라인 JSON(#yp-issue-reports)을 읽는다 — 추가 요청 없음.
+     build_issue_pages.py 가 2시간마다 최신 articles.json 기준으로 갱신한다. */
+  var ISSUE_REPORTS = null;
+  function issueReports() {
+    if (ISSUE_REPORTS) return ISSUE_REPORTS;
+    ISSUE_REPORTS = {};
+    var el = document.getElementById("yp-issue-reports");
+    if (!el) return ISSUE_REPORTS;
+    try { ISSUE_REPORTS = JSON.parse(el.textContent || "{}") || {}; } catch (e) { ISSUE_REPORTS = {}; }
+    return ISSUE_REPORTS;
+  }
+
+  function reportsHTML(key) {
+    var list = issueReports()[key];
+    if (!list || !list.length) return "";
+    var rows = list.map(function (r) {
+      return '<a href="/articles/' + esc(r.s) + '.html" data-yp-link="modal_report">' +
+        esc(r.t) + '<span>' + esc(r.d || "") + '</span></a>';
+    }).join("");
+    return '<div class="dd-rep"><h4>📄 이 이슈를 다룬 확률 리포트</h4>' + rows + '</div>';
+  }
+
+  /* 홈·모달에서 /articles/·/weekly/·수다방으로 나가는 클릭을 GA4 이벤트로 남긴다.
+     (내부 이동이라 GA4 기본 페이지뷰만으로는 경로가 보이지 않는다) */
+  function trackInternalLink() {
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("[data-yp-link]") : null;
+      if (!a || typeof window.gtag !== "function") return;
+      window.gtag("event", "internal_link", {
+        link_id: a.getAttribute("data-yp-link") || "",
+        link_url: a.getAttribute("href") || "",
+        page: location.pathname
+      });
+    }, true);
+  }
+
   function detailHTML(it) {
     var yes = Math.max(0, Math.min(100, Number(it.yes) || 0));
     var dl = daysLeft(it.end_date);
@@ -471,6 +508,7 @@
         '<div class="dd-block"><h4>관전 포인트</h4><p>' + esc(it.watch) + '</p></div>' +
         '<div class="dd-block origin"><h4>원문 질문</h4><p>' + esc(it.question) + '</p></div>' +
       '</div>' +
+      reportsHTML(it.key) +
       '<a class="dd-open" href="issues/' + esc(issueSlug(it.key)) + '.html">' +
         '📄 이 이슈 상세 페이지 열기 ↗ <span>해설·1개월 변화·판정 기준</span></a>' +
       '<div class="dd-emb">' +
@@ -1245,6 +1283,7 @@
 
   function init() {
     initFilters();
+    trackInternalLink();
     route();
 
     var btn = $("refresh");
