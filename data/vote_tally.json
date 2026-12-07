@@ -3,13 +3,121 @@
   "yes": 1,
   "no": 0
  },
- "crude-ath": {
-  "yes": 2,
-  "no": 2
- },
  "auto-7581272": {
   "yes": 0,
   "no": 1
+ },
+ "auto-1339767": {
+  "yes": 0,
+  "no": 1
+ },
+ "auto-701502": {
+  "yes": 1,
+  "no": 2
+ },
+ "kalshi-kxbtcmaxy-26dec31-99999.99": {
+  "yes": 0,
+  "no": 1
+ },
+ "kalshi-kxbtcminy-27jan01-55000.00": {
+  "yes": 0,
+  "no": 3
+ },
+ "kalshi-kxfed-26dec-t4.25": {
+  "yes": 0,
+  "no": 1
+ },
+ "kalshi-kxbtcy-27jan0100-b62500": {
+  "yes": 2,
+  "no": 0
+ },
+ "kalshi-kxethy-27jan0100-b1625": {
+  "yes": 1,
+  "no": 0
+ },
+ "kalshi-kxethy-27jan0100-b1375": {
+  "yes": 0,
+  "no": 2
+ },
+ "kalshi-kxhormuznorm-26mar17-b270401": {
+  "yes": 1,
+  "no": 1
+ },
+ "lepen-france": {
+  "yes": 4,
+  "no": 0
+ },
+ "auto-4418549": {
+  "yes": 1,
+  "no": 0
+ },
+ "auto-7043500": {
+  "yes": 0,
+  "no": 1
+ },
+ "russia-ukraine-ceasefire": {
+  "yes": 1,
+  "no": 2
+ },
+ "kalshi-kxopenshare-26dec07-17.3": {
+  "yes": 0,
+  "no": 1
+ },
+ "auto-7612073": {
+  "yes": 0,
+  "no": 1
+ },
+ "satoshi-move": {
+  "yes": 0,
+  "no": 4
+ },
+ "kalshi-kxspacexcount-26nov-7": {
+  "yes": 1,
+  "no": 0
+ },
+ "kalshi-kxgovtshutdown-26dec12": {
+  "yes": 1,
+  "no": 2
+ },
+ "kalshi-kxspacexcount-26b-142": {
+  "yes": 1,
+  "no": 0
+ },
+ "anthropic-flip-btc": {
+  "yes": 2,
+  "no": 0
+ },
+ "fed-jan-hike": {
+  "yes": 5,
+  "no": 0
+ },
+ "fed-dec-hike": {
+  "yes": 5,
+  "no": 0
+ },
+ "kalshi-kxhormuznorm-26mar17-b270601": {
+  "yes": 0,
+  "no": 1
+ },
+ "auto-7372249": {
+  "yes": 1,
+  "no": 0
+ },
+ "auto-7468164": {
+  "yes": 0,
+  "no": 1
+ },
+ "fed-hikes-2026-two": {
+  "yes": 1,
+  "no": 0
+ },
+ "kalshi-kxbtcminy-27jan01-50000.00": {
+  "yes": 0,
+  "no": 1
+ },
+ "crude-ath": {
+  "yes": 2,
+  "no": 2
  },
  "kalshi-kxusairanagreement-27-27jul": {
   "yes": 1,
@@ -24,10 +132,6 @@
   "no": 1
  },
  "auto-7287079": {
-  "yes": 0,
-  "no": 1
- },
- "auto-1339767": {
   "yes": 0,
   "no": 1
  },
@@ -47,15 +151,19 @@
   "yes": 3,
   "no": 1
  },
- "auto-701502": {
+ "kalshi-kxfed-26dec-t4.00": {
   "yes": 1,
-  "no": 2
- },
- "kalshi-kxbtcmaxy-26dec31-99999.99": {
-  "yes": 0,
-  "no": 1
+  "no": 0
  },
  "kalshi-kxbtcminy-27jan01-40000.00": {
+  "yes": 1,
+  "no": 1
+ },
+ "kalshi-kxbtcy-27jan0100-b47500": {
+  "yes": 1,
+  "no": 0
+ },
+ "kalshi-kxcpiyoy-26dec-t3.4": {
   "yes": 1,
   "no": 0
  },
@@ -67,41 +175,13 @@
   "yes": 1,
   "no": 3
  },
- "kalshi-kxbtcminy-27jan01-55000.00": {
-  "yes": 0,
-  "no": 3
- },
  "auto-1339768": {
   "yes": 0,
-  "no": 1
- },
- "kalshi-kxfed-26dec-t4.25": {
-  "yes": 0,
-  "no": 1
- },
- "kalshi-kxbtcy-27jan0100-b62500": {
-  "yes": 2,
-  "no": 0
- },
- "kalshi-kxethy-27jan0100-b1375": {
-  "yes": 0,
-  "no": 1
- },
- "kalshi-kxhormuznorm-26mar17-b270401": {
-  "yes": 1,
-  "no": 1
+  "no": 2
  },
  "auto-7176939": {
   "yes": 0,
   "no": 1
- },
- "lepen-france": {
-  "yes": 4,
-  "no": 0
- },
- "auto-4418549": {
-  "yes": 1,
-  "no": 0
  },
  "kalshi-kxcodingmodel-26dec-anth": {
   "yes": 3,
@@ -111,11 +191,15 @@
   "yes": 1,
   "no": 1
  },
- "auto-7043500": {
+ "us-invade-iran": {
   "yes": 0,
   "no": 1
  },
  "kalshi-kxbtcy-27jan0100-b57500": {
+  "yes": 1,
+  "no": 1
+ },
+ "fed-hike-hike-hike": {
   "yes": 0,
   "no": 1
  },
@@ -127,20 +211,20 @@
   "yes": 0,
   "no": 1
  },
- "russia-ukraine-ceasefire": {
-  "yes": 1,
-  "no": 2
- },
  "fed-another-hike": {
   "yes": 1,
   "no": 0
  },
  "kalshi-kxratecutcount-26dec31-t0": {
-  "yes": 2,
+  "yes": 3,
   "no": 0
  },
  "btc-50k-nov": {
   "yes": 1,
+  "no": 1
+ },
+ "kalshi-kxgdp-27jan28-t3.0": {
+  "yes": 0,
   "no": 1
  },
  "auto-701501": {
@@ -163,17 +247,9 @@
   "yes": 1,
   "no": 3
  },
- "satoshi-move": {
+ "auto-7625573": {
   "yes": 0,
-  "no": 4
- },
- "kalshi-kxspacexcount-26nov-7": {
-  "yes": 1,
-  "no": 0
- },
- "kalshi-kxgovtshutdown-26dec12": {
-  "yes": 1,
-  "no": 2
+  "no": 1
  },
  "eth-3k-dec": {
   "yes": 4,
@@ -181,7 +257,7 @@
  },
  "kalshi-kxtrumpout27-27-28": {
   "yes": 0,
-  "no": 2
+  "no": 3
  },
  "israel-iran-ceasefire": {
   "yes": 4,
@@ -191,24 +267,12 @@
   "yes": 1,
   "no": 0
  },
- "anthropic-flip-btc": {
-  "yes": 2,
-  "no": 0
- },
  "kalshi-kxu3-26nov-t4.1": {
   "yes": 1,
   "no": 1
  },
- "fed-jan-hike": {
-  "yes": 5,
-  "no": 0
- },
  "auto-676739": {
   "yes": 0,
   "no": 1
- },
- "fed-dec-hike": {
-  "yes": 5,
-  "no": 0
  }
 }

@@ -6,11 +6,39 @@
     <description>폴리마켓·칼시가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sun, 06 Dec 2026 21:39:40 +0900</lastBuildDate>
-    <pubDate>Sun, 06 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Mon, 07 Dec 2026 09:15:35 +0900</lastBuildDate>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>트럼프는 ‘대폭 인하’라 했고, 시장은 인하 확률을 0.3%로 찍었다</title>
+      <link>https://yecheukpan.kr/articles/december-fomc-trump-rate-cut-demand-kospi-rebound-2026.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/december-fomc-trump-rate-cut-demand-kospi-rebound-2026.html</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 6일 트럼프 대통령이 ‘대폭 인하’를 요구했지만 예측시장이 매긴 12월 FOMC 인하 확률은 0.3%, 25bp 인상은 96.9%입니다. 12월 9일 점도표와 10일 미국 CPI를 앞두고 코스피는 5,318.22(+1.46%)로 개장했습니다. 남은 세 가지 관문과 국내 증시의 반등 조건을 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>12월 FOMC</category>
+      <category>FOMC 금리 인상</category>
+      <category>트럼프 금리 인하</category>
+      <category>점도표</category>
+      <category>12월 CPI</category>
+      <category>코스피 반등</category>
+    </item>
+    <item>
+      <title>비트코인 4만 달러 ‘터치’ 51.8%, 연말 종가가 4만 아래일 확률은 27.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-40000-touch-vs-year-end-close-odds-2026.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-40000-touch-vs-year-end-close-odds-2026.html</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+      <description>비트코인은 4만 달러 붕괴 직전인 4만810달러에서 4만6,534달러까지 반등했습니다. 예측시장은 연내 4만 달러 ‘터치’ 확률을 51.8%(폴리마켓)·49.5%(칼시)로, 연말 종가가 4만 달러 미만일 확률은 27.5%(칼시 구간 합)로 매기고 있습니다. 22%포인트 차이의 의미와 ETF 자금 흐름을 정리했습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 4만 달러</category>
+      <category>비트코인 전망</category>
+      <category>비트코인 연말</category>
+      <category>비트코인 ETF</category>
+      <category>김치 프리미엄</category>
+      <category>비트코인 반등</category>
+    </item>
     <item>
       <title>푸자이라 유조선 이틀 연속 피격 — 호르무즈 정상화 11%, 유가보다 먼저 움직이는 비용</title>
       <link>https://yecheukpan.kr/articles/fujairah-tanker-attack-hormuz-oil-december-2026.html</link>

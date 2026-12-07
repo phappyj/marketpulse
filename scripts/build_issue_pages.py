@@ -61,6 +61,7 @@ SITE_NAME = "예측판 YECHEUKPAN"
 FRESH_TXT = {"Kalshi": "2시간마다 갱신", "Polymarket": "1분마다 실시간 갱신"}
 GA_ID = "G-D0QGKN71ZE"
 ADSENSE = "ca-pub-3318185141094112"
+SHARE_VER = "20261207sh1"          # assets/share.css · assets/share.js
 
 CAT_ICON = {"economy": "📉", "crypto": "🪙", "ai": "🤖", "global": "🌍"}
 CAT_LABEL = {"economy": "경제·금리", "crypto": "코인·금융", "ai": "AI·테크", "global": "글로벌"}
@@ -365,6 +366,8 @@ def head(title: str, desc: str, canonical: str, og_type: str = "article",
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=20261202ref2">
+<link rel="stylesheet" href="/assets/share.css?v={SHARE_VER}">
+<script src="/assets/share.js?v={SHARE_VER}" defer></script>
 <script src="/assets/embed.js?v=20261128emb" defer></script>
 <script src="/assets/issue-live.js?v=20261203live2" defer></script>
 <script type="application/ld+json">
@@ -547,6 +550,20 @@ def issue_card_row(it: dict, slug: str) -> str:
 # ---------------------------------------------------------------------------
 # 퍼가는 확률 카드(임베드) — /embed.html?id={slug}
 # ---------------------------------------------------------------------------
+def share_bar(title: str, text: str, url: str, kind: str = "issue",
+              ident: str = "", label: str = "이 확률 페이지 퍼가기") -> str:
+    """[data-share-bar] 한 벌 — 실제 복사·공유는 assets/share.js 가 처리한다."""
+    return f"""      <div class="sh-bar" data-share-bar data-share-kind="{E(kind)}" data-share-id="{E(ident)}"
+           data-share-title="{E(title)}" data-share-text="{E(text)}" data-share-url="{E(url)}"
+           role="group" aria-label="{E(label)}">
+        <span class="sh-lb">{E(label)}</span>
+        <button class="btn primary sm" type="button" data-share="summary">톡방에 요약+링크 복사</button>
+        <button class="btn sm" type="button" data-share="link">링크 복사</button>
+        <button class="btn sm" type="button" data-share="native">공유하기</button>
+        <button class="btn sm" type="button" data-share="x">X에 공유</button>
+      </div>"""
+
+
 def embed_snippet(slug: str, title: str) -> str:
     """블로그에 붙일 <iframe> 한 줄. 높이는 180px 고정, 너비는 넣는 곳에 맞춘다."""
     alt = f"{pretty_title(title)} — 예측판 확률 카드"
@@ -691,6 +708,12 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
     fresh = FRESH_TXT.get(src, FRESH_TXT["Polymarket"])
     fresh_cls = "kalshi" if src == "Kalshi" else "pm"
 
+    # 퍼가기 바 — 확률 숫자와 24시간 변동을 그대로 요약해 복사한다.
+    share_txt = f"시장이 매긴 YES 확률 {num1(yes)}%"
+    if d24 is not None:
+        share_txt += f" · 24시간 {delta_txt(d24)}"
+    sh_bar = share_bar(title, share_txt, canonical, ident=slug)
+
     body = f"""
 <main class="wrap">
   <nav class="ip-crumb" aria-label="페이지 위치">
@@ -730,6 +753,8 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
       </div>
 
       <p class="ip-summary">{summary_line(it)}</p>
+
+{sh_bar}
 
       <table class="ip-facts">
         <caption>거래·마감 정보</caption>

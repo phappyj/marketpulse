@@ -1,0 +1,41 @@
+/* ==========================================================================
+   예측판 YECHEUKPAN — 글 공유 바(톡방에 요약+링크 복사 · 링크 복사 · 공유하기 · X)
+   · 확률 리포트(/articles/)·이슈 상세·자유 수다방 글 상세가 같이 쓴다.
+   · 기존 라이트 스킨(assets/style.css)의 토큰만 쓰고 새 색은 만들지 않는다.
+   ========================================================================== */
+
+.sh-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  margin: 14px 0 0; padding: 9px 11px;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+}
+.sh-lb {
+  margin-right: 1px; flex: none;
+  font-size: 10.5px; font-weight: 800; color: var(--meta);
+  letter-spacing: .01em;
+}
+.sh-bar .btn { font-size: 11.5px; padding: 5px 10px; font-weight: 700; }
+.sh-bar .btn[data-busy="1"] { opacity: .75; }
+
+/* 글 상세(자유 수다방) 안에서는 본문 아래에 붙는 보조 줄 */
+.pv-body + .sh-bar { margin: 0 14px 12px; }
+
+/* 정적 페이지(아티클·이슈)에는 #toast 가 없으므로 공유 스크립트가 직접 띄운다 */
+.sh-toast {
+  position: fixed; left: 50%; bottom: 22px; z-index: 9999;
+  transform: translate(-50%, 14px);
+  background: #191F28; color: #fff;
+  font-size: 12.5px; font-weight: 650; line-height: 1.4;
+  padding: 9px 15px; border-radius: 4px;
+  max-width: min(88vw, 420px); text-align: center;
+  opacity: 0; pointer-events: none; transition: .22s ease;
+}
+.sh-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.sh-toast.err { background: #B42318; }
+
+@media (max-width: 620px) {
+  .sh-bar { padding: 8px 10px; gap: 5px; }
+  .sh-lb { width: 100%; margin-bottom: 1px; }
+  .sh-bar .btn { flex: 1 1 auto; }
+  .sh-bar .btn.primary { flex: 1 1 100%; }
+}

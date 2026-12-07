@@ -126,6 +126,27 @@
   }
 
   /* ---------------- post view ---------------- */
+  /* 공유(퍼가기) — 제목 + 본문 첫부분 + 글 주소. 실제 복사·공유는 assets/share.js */
+  function shareText(body) {
+    var s = String(body || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+    if (s.length > 110) s = s.slice(0, 108).replace(/[\s,·]$/, "") + "…";
+    return s;
+  }
+
+  function shareBarHTML(p) {
+    var url = "https://yecheukpan.kr/#/talk/post/" + p.id;
+    return '<div class="sh-bar" data-share-bar data-share-kind="talk" data-share-id="' + esc(String(p.id)) + '"' +
+        ' data-share-title="' + esc(p.title) + '"' +
+        ' data-share-text="' + esc(shareText(p.body)) + '"' +
+        ' data-share-url="' + esc(url) + '" role="group" aria-label="이 글 퍼가기">' +
+        '<span class="sh-lb">이 글 퍼가기</span>' +
+        '<button class="btn primary sm" type="button" data-share="summary">톡방에 요약+링크 복사</button>' +
+        '<button class="btn sm" type="button" data-share="link">링크 복사</button>' +
+        '<button class="btn sm" type="button" data-share="native">공유하기</button>' +
+        '<button class="btn sm" type="button" data-share="x">X에 공유</button>' +
+      '</div>';
+  }
+
   function postHTML(data) {
     var p = data.post, cs = data.comments || [];
     return '' +
@@ -146,6 +167,7 @@
           '</div>' +
         '</div>' +
         '<div class="pv-body">' + esc(p.body) + '</div>' +
+        shareBarHTML(p) +
         '<div class="cmt-box">' +
           '<div class="cmt-head">💬 댓글 <span class="n">' + cs.length + '</span></div>' +
           '<div class="cmt-list">' +

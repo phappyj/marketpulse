@@ -46,6 +46,7 @@ SITE_NAME = "예측판 YECHEUKPAN"
 GA_ID = "G-D0QGKN71ZE"
 ADSENSE = "ca-pub-3318185141094112"
 CSS_VER = "20261129art2"
+SHARE_VER = "20261207sh1"          # assets/share.css · assets/share.js 캐시 무효화
 
 E = html.escape
 
@@ -103,6 +104,7 @@ def head(title: str, description: str, canonical: str, keywords: str = "",
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/style.css?v=20261202ref2">
 <link rel="stylesheet" href="/assets/articles.css?v={CSS_VER}">
+<link rel="stylesheet" href="/assets/share.css?v={SHARE_VER}">
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — GA4 -->
@@ -177,6 +179,7 @@ def footer() -> str:
   </div>
 </footer>
 
+<script src="/assets/share.js?v={SHARE_VER}" defer></script>
 </body>
 </html>
 """
@@ -264,6 +267,37 @@ def related_block(article: dict, idx: dict, others: dict) -> str:
         </ul>
       </section>""")
     return "\n\n".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# 공유(퍼가기) 바 — 아티클·이슈·수다방이 같은 마크업/스크립트를 쓴다
+# ---------------------------------------------------------------------------
+def share_summary(a: dict) -> str:
+    """톡방에 붙일 한 줄 요약 — dek(부제)를 쓰고, 없으면 lead 첫 문장."""
+    text = re.sub(r"\s+", " ", str(a.get("dek") or "")).strip()
+    if not text:
+        lead = re.sub(r"\s+", " ", str(a.get("lead") or "")).strip()
+        text = re.split(r"(?<=[.!?])\s", lead)[0] if lead else ""
+    if len(text) > 160:
+        text = text[:158].rstrip() + "…"
+    return text
+
+
+def share_bar(title: str, text: str, url: str, kind: str = "article",
+              ident: str = "", label: str = "이 리포트 퍼가기",
+              primary: str = "톡방에 요약+링크 복사", extra_class: str = "") -> str:
+    """[data-share-bar] 한 벌 — 제목·요약·주소를 data 속성으로 넘기고,
+    실제 복사·공유는 assets/share.js 가 처리한다."""
+    cls = ("sh-bar " + extra_class).strip()
+    return f"""      <div class="{cls}" data-share-bar data-share-kind="{E(kind)}" data-share-id="{E(ident)}"
+           data-share-title="{E(title)}" data-share-text="{E(text)}" data-share-url="{E(url)}"
+           role="group" aria-label="{E(label)}">
+        <span class="sh-lb">{E(label)}</span>
+        <button class="btn primary sm" type="button" data-share="summary">{E(primary)}</button>
+        <button class="btn sm" type="button" data-share="link">링크 복사</button>
+        <button class="btn sm" type="button" data-share="native">공유하기</button>
+        <button class="btn sm" type="button" data-share="x">X에 공유</button>
+      </div>"""
 
 
 # ---------------------------------------------------------------------------
@@ -379,6 +413,10 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
     first_link = related_links((a.get("related_keys") or [])[:1], idx)
     live_btn = (f'<a class="btn primary sm" href="{first_link[0]["href"]}">실시간 확률 보기 →</a>'
                 if first_link else "")
+    # 퍼가기 바 — 본문 상단(제목 아래)와 하단 CTA 앞. 제목+한 줄 요약+링크를 복사한다.
+    sh_top = share_bar(a["title"], share_summary(a), url, kind="article", ident=a["slug"])
+    sh_foot = share_bar(a["title"], share_summary(a), url, kind="article", ident=a["slug"],
+                        label="이 리포트가 도움이 됐다면", extra_class="sh-bar-foot")
     tags = "".join(f'<a class="art-chip" href="/articles/?cat={E(a.get("category", ""))}">#{E(k)}</a>'
                    for k in (a.get("keywords") or [])[:6])
 
@@ -427,6 +465,8 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
         </p>
       </header>
 
+{sh_top}
+
 {flash}
 
       <p class="art-lead">{E(a.get("lead", ""))}</p>
@@ -467,6 +507,8 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
         <p class="ip-small">데이터 기준 {E(a.get("data_as_of", ""))} · 글 작성 {E(str(a.get("published") or ""))}
           · 오류 제보는 <a href="/contact.html">문의하기</a> 폼으로 보내 주세요.</p>
       </div>
+
+{sh_foot}
 
       <p class="ip-actions">
         <a class="btn primary" href="/#/live">홈에서 오늘의 확률 보기</a>
