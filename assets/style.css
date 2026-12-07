@@ -1296,22 +1296,23 @@ img, svg { vertical-align: middle; }
 
 /* 주간 리포트 배너 (홈 상단) — build_weekly.py 가 마커 사이를 매주 교체한다 */
 .wk-banner {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px;
-  margin: 12px 0 14px; padding: 12px 14px; border-radius: 12px;
+  display: grid; grid-template-columns: auto 1fr auto;
+  grid-template-areas: "lb title go" "lb sub go";
+  align-items: center; gap: 2px 12px;
+  margin: 12px 0 14px; padding: 11px 14px; border-radius: 12px;
   border: 1px solid #CBE4FA; background: linear-gradient(180deg, #F7FBFF, #EEF6FF);
   text-decoration: none; color: inherit;
 }
 .wk-banner .lb {
-  grid-row: 1 / span 2; align-self: stretch; display: flex; align-items: center;
+  grid-area: lb; align-self: stretch; display: flex; align-items: center;
   font-size: 11px; font-weight: 800; color: #fff; background: #0B5FA5;
-  border-radius: 8px; padding: 4px 9px; white-space: nowrap;
+  border-radius: 8px; padding: 4px 10px; white-space: nowrap;
 }
-.wk-banner b { font-size: 14.5px; letter-spacing: -.02em; }
-.wk-banner .sub { grid-column: 2; font-size: 11.5px; color: #4E5968; }
-.wk-banner .go { grid-row: 1 / span 2; font-size: 12px; font-weight: 800; color: #0B5FA5; white-space: nowrap; }
+.wk-banner b { grid-area: title; font-size: 14.5px; letter-spacing: -.02em; }
+.wk-banner .sub { grid-area: sub; font-size: 11.5px; color: #4E5968; }
+.wk-banner .go { grid-area: go; font-size: 12px; font-weight: 800; color: #0B5FA5; white-space: nowrap; }
 .wk-banner:hover { border-color: #9CCBF2; background: linear-gradient(180deg, #F2F9FF, #E7F2FF); }
 @media (max-width: 560px) {
-  .wk-banner { grid-template-columns: auto 1fr; }
+  .wk-banner { grid-template-columns: auto 1fr; grid-template-areas: "lb title" "lb sub"; }
   .wk-banner .go { display: none; }
-  .wk-banner .sub { grid-column: 2; }
 }
