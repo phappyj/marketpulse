@@ -173,7 +173,7 @@
   /* ---------------- state ---------------- */
   var state = {
     data: null,
-    byMid: {},      // Polymarket market id -> item (Kalshi 항목은 mid 없음)
+    byMid: {},      // 실시간 공개 API의 market id -> item (저장값 항목은 mid 없음)
     cat: "all",
     q: "",
     openKey: null,
@@ -249,7 +249,7 @@
       (k ? "2시간마다 갱신" : "1분마다 실시간 갱신") + '</span>';
   }
 
-  /* Kalshi 거래량은 계약 수, Polymarket 은 금액이다. */
+  /* 저장값 항목의 거래량은 계약 수, 실시간 항목은 금액이다. */
   function contracts(n) {
     if (n === null || n === undefined || n === "") return "—";
     n = Number(n);
@@ -901,11 +901,11 @@
   }
 
   /* ==========================================================================
-     실시간 확률 — 브라우저가 Polymarket Gamma API를 직접 조회합니다.
+     실시간 확률 — 브라우저가 공개 API를 직접 조회합니다.
      · 첫 화면은 data/markets.json으로 즉시 그리고(SEO·폴백), 곧바로 실시간 값으로 덮어씁니다.
      · 실패·타임아웃(5초)이면 저장된 값을 조용히 유지합니다(화면을 깨지 않음).
-     · Kalshi 공개 API는 교차 출처 요청을 허용하지 않아(Origin 헤더 → 403) 브라우저가
-       직접 부를 수 없습니다. Kalshi 항목은 실시간 조회에서 빼고 markets.json 값을 그대로
+     · 저장값 항목의 공개 API는 교차 출처 요청을 허용하지 않아(Origin 헤더 → 403) 브라우저가
+       직접 부를 수 없습니다. 그 항목은 실시간 조회에서 빼고 markets.json 값을 그대로
        쓰미며, 카드의 출처 배지로 그 사실을 밝힙니다(2시간마다 갱신).
      ========================================================================== */
   var LIVE = {
@@ -932,8 +932,8 @@
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
   function liveRef(it) {
-    // Kalshi 는 브라우저 교차 출처 요청을 받지 않는다(Origin 헤더가 붙으면 403).
-    // 그래서 Kalshi 항목은 60초 실시간 조회 대상에서 빼고 data/markets.json 값을 유지한다.
+    // 저장값 항목의 공개 API 는 브라우저 교차 출처 요청을 받지 않는다(Origin 헤더가 붙으면 403).
+    // 그래서 그 항목은 60초 실시간 조회 대상에서 빼고 data/markets.json 값을 유지한다.
     if (it.source && String(it.source).toLowerCase().indexOf("polymarket") !== 0) return null;
     if (it.mid) return { key: "id", val: String(it.mid) };
     if (it.condition_id) return { key: "condition_ids", val: String(it.condition_id) };
