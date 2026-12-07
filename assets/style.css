@@ -270,10 +270,10 @@ img, svg { vertical-align: middle; }
   border: 1px solid var(--line-2); background: var(--surface-2); color: var(--muted);
   white-space: nowrap;
 }
-.src-tag.kalshi { color: #0B5FA5; background: #EAF4FE; border-color: #CBE4FA; }
-.src-tag.pm { color: #4E5968; background: #F4F6F9; border-color: #E1E6EC; }
+.src-tag.stored { color: #0B5FA5; background: #EAF4FE; border-color: #CBE4FA; }
+.src-tag.live { color: #4E5968; background: #F4F6F9; border-color: #E1E6EC; }
 
-/* 갱신 주기 — Kalshi(2시간 저장값)와 Polymarket(1분 실시간)을 색으로 구분해 카드에서 바로 보이게 */
+/* 갱신 주기 — 저장값(2시간)과 실시간(1분)을 색으로 구분해 카드에서 바로 보이게 */
 .fresh-tag {
   display: inline-flex; align-items: center; gap: 4px;
   font-size: 10px; font-weight: 750; letter-spacing: -.01em;
@@ -281,8 +281,8 @@ img, svg { vertical-align: middle; }
   border: 1px solid transparent; white-space: nowrap;
 }
 .fresh-tag::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .55; }
-.fresh-tag.kalshi { color: #0B5FA5; background: #F2F8FE; border-color: #DCEBF9; }
-.fresh-tag.pm { color: #6B7684; background: #F6F8FA; border-color: #E7EBF0; }
+.fresh-tag.stored { color: #0B5FA5; background: #F2F8FE; border-color: #DCEBF9; }
+.fresh-tag.live { color: #6B7684; background: #F6F8FA; border-color: #E7EBF0; }
 .pcard-fresh { margin-top: 5px; display: flex; }
 .dd-glob .fresh-tag { margin-left: 6px; vertical-align: middle; }
 @media (max-width: 560px) {
@@ -1292,4 +1292,26 @@ img, svg { vertical-align: middle; }
   .ref-list { display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .ref-list li { margin: 0 !important; font-size: 12px !important; }
   .ref-list li small { display: inline; margin-left: 4px; font-size: 10.4px; }
+}
+
+/* 주간 리포트 배너 (홈 상단) — build_weekly.py 가 마커 사이를 매주 교체한다 */
+.wk-banner {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px;
+  margin: 12px 0 14px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid #CBE4FA; background: linear-gradient(180deg, #F7FBFF, #EEF6FF);
+  text-decoration: none; color: inherit;
+}
+.wk-banner .lb {
+  grid-row: 1 / span 2; align-self: stretch; display: flex; align-items: center;
+  font-size: 11px; font-weight: 800; color: #fff; background: #0B5FA5;
+  border-radius: 8px; padding: 4px 9px; white-space: nowrap;
+}
+.wk-banner b { font-size: 14.5px; letter-spacing: -.02em; }
+.wk-banner .sub { grid-column: 2; font-size: 11.5px; color: #4E5968; }
+.wk-banner .go { grid-row: 1 / span 2; font-size: 12px; font-weight: 800; color: #0B5FA5; white-space: nowrap; }
+.wk-banner:hover { border-color: #9CCBF2; background: linear-gradient(180deg, #F2F9FF, #E7F2FF); }
+@media (max-width: 560px) {
+  .wk-banner { grid-template-columns: auto 1fr; }
+  .wk-banner .go { display: none; }
+  .wk-banner .sub { grid-column: 2; }
 }

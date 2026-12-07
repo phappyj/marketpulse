@@ -57,8 +57,11 @@ except Exception:  # noqa: BLE001
 SITE = "https://yecheukpan.kr"
 SITE_NAME = "예측판 YECHEUKPAN"
 
-# 출처별 갱신 주기 — Kalshi(2시간 저장값)와 Polymarket(1분 실시간)을 섞지 않는다.
-FRESH_TXT = {"Kalshi": "2시간마다 갱신", "Polymarket": "1분마다 실시간 갱신"}
+import source_label as SL
+
+# 출처별 갱신 주기 — 실시간(1분)과 저장값(2시간)을 섞지 않는다.
+#   공개 화면에는 서비스 이름을 쓰지 않고 "해외 공개 예측 데이터"로만 표기한다.
+FRESH_TXT = {"Kalshi": SL.fresh("Kalshi"), "Polymarket": SL.fresh("Polymarket")}
 GA_ID = "G-D0QGKN71ZE"
 ADSENSE = "ca-pub-3318185141094112"
 SHARE_VER = "20261207sh1"          # assets/share.css · assets/share.js
@@ -89,7 +92,7 @@ def money(n) -> str:
 
 
 def vol_txt(n, it: dict) -> str:
-    """거래량 표기 — Kalshi 는 계약 수, Polymarket 은 금액."""
+    """거래량 표기 — 저장값 항목은 계약 수, 실시간 항목은 금액."""
     if (it or {}).get("source") == "Kalshi":
         try:
             n = float(n)
@@ -108,9 +111,10 @@ def source_of(it: dict) -> str:
 
 
 def src_tag(it: dict) -> str:
-    """카드·상세에 붙는 출처 배지."""
+    """카드·상세에 붙는 출처 배지 — 서비스 이름 대신 '해외 1분/해외 2시간'."""
     s = source_of(it)
-    return f'<span class="src-tag {"kalshi" if s == "Kalshi" else "pm"}">{E(s)}</span>'
+    return (f'<span class="src-tag {SL.cls(s)}" title="{E(SL.tip(s))}">'
+            f'{E(SL.tag(s))}</span>')
 
 
 def num1(v) -> str:
@@ -430,8 +434,8 @@ FOOT = """
       </nav>
     </div>
     <div class="footer-legal">
-      <p><strong>데이터 출처</strong> · Kalshi(미국 CFTC 인가)·Polymarket 등 글로벌 공개 시장. 확률은 해당 시장 참가자들이 매긴 값이며,
-        예측판이 계산하거나 보증하는 값이 아닙니다.</p>
+      <p><strong>데이터 출처</strong> · 해외 공개 예측 데이터(비베팅 정보 지표). 확률은 해당 시장 참가자들이 매긴 값이며,
+        예측판이 계산하거나 보증하는 값이 아닙니다. 이 콘텐츠는 정보 제공용이며, 투자나 베팅·특정 서비스 이용을 권유하지 않습니다.</p>
       <p>© 2026 YECHEUKPAN. All rights reserved.</p>
     </div>
   </div>
@@ -595,8 +599,8 @@ def embed_section(it: dict, slug: str) -> str:
             <a class="btn sm" href="/embed.html?id={E(slug)}" target="_blank" rel="noopener">카드만 열어 보기 ↗</a>
           </p>
           <p class="emb-small">가로는 넣는 곳 너비에 맞춰 늘어나고 세로는 180px 고정입니다.
-            카드 숫자는 예측판 홈처럼 Polymarket은 1분마다 실시간으로 갱신되고,
-            Kalshi는 공개 API가 브라우저 교차 출처 요청을 허용하지 않아 예측판 저장값(2시간마다 갱신)을 씁니다.
+            카드 숫자는 예측판 홈처럼 실시간 항목은 1분마다 갱신되고,
+            저장값 항목은 예측판이 2시간마다 모아 둔 값을 씁니다.
             카드에는 광고·추적 스크립트를 넣지 않습니다.</p>
         </div>
       </section>
@@ -688,7 +692,7 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
     if source_of(it) == "Polymarket":
         for attr, value in (("mid", it.get("mid")), ("cond", it.get("condition_id")), ("slug", it.get("slug"))):
             if value:
-                live_attr = (f' data-live-src="polymarket" data-live-{attr}="{E(str(value))}"')
+                live_attr = (f' data-live-src="live" data-live-{attr}="{E(str(value))}"')
                 break
 
     auto_note = (
@@ -705,8 +709,8 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
         ref_section = asset_refs.render(ref_text, cat, title=title)
 
     src = source_of(it)
-    fresh = FRESH_TXT.get(src, FRESH_TXT["Polymarket"])
-    fresh_cls = "kalshi" if src == "Kalshi" else "pm"
+    fresh = FRESH_TXT.get(src, SL.fresh(src))
+    fresh_cls = SL.cls(src)
 
     # 퍼가기 바 — 확률 숫자와 24시간 변동을 그대로 요약해 복사한다.
     share_txt = f"시장이 매긴 YES 확률 {num1(yes)}%"
@@ -731,7 +735,7 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
         <p class="ip-meta-line">
           <span>마감 <b>{E(end_kr(it.get("end_date", "")))}</b>{f' · {E(dl)}' if dl else ''}</span>
           <span>데이터 기준 <b data-live-basis>{E(data.get("updated_label") or "")}</b></span>
-          <span>출처 <b>{E(src)} 공개 데이터</b> · {E(fresh)}</span>
+          <span>출처 <b>{E(SL.label(src))}</b> · {E(fresh)}</span>
         </p>
       </header>
 
@@ -761,7 +765,7 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
         <tbody>
           <tr><th>24시간 거래량</th><td>{vol_txt(it.get("volume_24h"), it)}</td>
               <th>누적 거래량</th><td>{vol_txt(it.get("volume_total"), it)}</td></tr>
-          <tr><th>{'미결제 약정' if source_of(it) == 'Kalshi' else '호가 유동성'}</th>
+          <tr><th>{'미결제 약정' if SL.feed_key(source_of(it)) == 'kalshi' else '호가 유동성'}</th>
               <td>{f"{int(it.get('open_interest') or 0):,}계약" if source_of(it) == 'Kalshi' else money(it.get("liquidity"))}</td>
               <th>마감일</th><td>{E(end_kr(it.get("end_date", "")))} <span class="ip-mut">(미국 동부시간 기준)</span></td></tr>
         </tbody>
@@ -816,10 +820,10 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
           회원가입·입금·베팅·거래 기능이 없고, 예측시장이나 관련 사이트로 연결되는 링크도 제공하지 않습니다.
           확률은 결과를 보장하지 않으며 투자 판단의 근거가 될 수 없습니다. 자세한 내용은
           <a href="/disclaimer.html">면책 고지</a>를 참고하세요.</p>
-        <p class="ip-small">위 YES 확률과 24시간 변동은 이 페이지를 열어 둔 동안 Polymarket 공개 데이터로 1분마다
-          갱신되고, 아래 해설 문단의 수치는 {E(data.get("updated_label") or "")} 기준 저장 데이터입니다.
+        <p class="ip-small">위 YES 확률과 24시간 변동은 이 페이지를 열어 둔 동안 실시간 항목(1분 갱신)은
+          브라우저에서 새로 받아 갱신되고, 아래 해설 문단의 수치는 {E(data.get("updated_label") or "")} 기준 저장 데이터입니다.
           페이지는 2시간마다 자동으로 새로 만들어집니다.
-          {'Kalshi 항목은 공개 API가 브라우저 교차 출처 요청을 허용하지 않아 저장값을 그대로 표시하며, 1분마다 실시간으로 갱신되는 Polymarket 항목과 숫자가 다를 수 있습니다.' if it.get('source') == 'Kalshi' else ''}</p>
+          {'이 항목은 저장값(2시간 갱신)을 그대로 표시하므로, 1분마다 갱신되는 실시간 항목과 숫자가 다를 수 있습니다.' if SL.feed_key(it.get('source')) == 'kalshi' else ''}</p>
       </div>
 
       <p class="ip-actions">
@@ -885,11 +889,11 @@ def render_hub(items: list, data: dict, slug_map: dict) -> str:
         <p class="ip-meta-line">
           <span>총 <b>{len(items)}개</b> 이슈</span>
           <span>데이터 기준 <b>{E(data.get("updated_label") or "")}</b></span>
-          <span>출처 <b>Kalshi · Polymarket 공개 데이터</b></span>
+          <span>출처 <b>해외 공개 예측 데이터</b></span>
         </p>
       </header>
 
-      <p>금리·코인·AI·글로벌 이슈마다 Kalshi·Polymarket 등 글로벌 공개 시장 참가자들이 매긴 YES 확률과 24시간 변동을 정리했습니다.
+      <p>금리·코인·AI·글로벌 이슈마다 해외 공개 예측 데이터(글로벌 예측시장 참가자들이 매긴 값)의 YES 확률과 24시간 변동을 정리했습니다.
         이슈를 누르면 배경 해설, 1주·1개월 변화, 거래량·마감일, 원문 질문까지 담은 상세 페이지로 이동합니다.
         홈(<a href="/">yecheukpan.kr</a>)에서는 같은 이슈를 1분 단위 실시간 확률과 한줄 투표로 볼 수 있습니다.</p>
       {"".join(blocks)}
@@ -982,6 +986,20 @@ def render_sitemap(items: list, data: dict, slug_map: dict) -> str:
     ]
     for x in items:
         urls.append((f"{SITE}/issues/{slug_map[x['key']]}.html", "hourly", "0.8", last))
+
+    # 주간 리포트(/weekly/) — data/weekly_history.json 에 기록된 주차 전부
+    try:
+        hp = ROOT / "data" / "weekly_history.json"
+        if hp.exists():
+            hist = json.loads(hp.read_text(encoding="utf-8"))
+            wks = sorted(hist.get("weeks", []), key=lambda w: w.get("week", ""), reverse=True)
+            if wks:
+                urls.append((SITE + "/weekly/", "weekly", "0.7", (wks[0].get("generated_at") or "")[:10]))
+            for w in wks:
+                urls.append((f"{SITE}/weekly/{w['week']}.html", "weekly", "0.6",
+                             (w.get("generated_at") or "")[:10]))
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! 주간 리포트 sitemap 병합 실패: {e}", file=sys.stderr)
 
     # 검색 아티클(/articles/) — 이 스크립트가 sitemap.xml 을 통째로 다시 쓰기 때문에
     # 아티클 URL 을 여기서 합치지 않으면 2시간마다 사라진다.

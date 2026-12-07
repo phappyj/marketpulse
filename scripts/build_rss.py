@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import html
+import json
 import pathlib
 import re
 import sys
@@ -36,7 +37,7 @@ FEED_URL = f"{SITE}/rss.xml"
 ARTICLES_URL = f"{SITE}/articles/"
 SITE_NAME = "예측판 YECHEUKPAN"
 CHANNEL_DESC = (
-    "폴리마켓·칼시가 매긴 확률로 읽는 경제·코인·AI 뉴스. "
+    "해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. "
     "시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트."
 )
 KST = timezone(timedelta(hours=9))
@@ -93,6 +94,27 @@ def build(feed_path: pathlib.Path | None = None) -> str:
         "    <generator>build_rss.py</generator>",
         f'    <atom:link href="{E(FEED_URL)}" rel="self" type="application/rss+xml"/>',
     ]
+
+    # 주간 리포트 — 최신 주차부터 RSS 상단에 넣는다.
+    try:
+        hp = ROOT / "data" / "weekly_history.json"
+        if hp.exists():
+            hist = json.loads(hp.read_text(encoding="utf-8"))
+            for w in sorted(hist.get("weeks", []), key=lambda x: x.get("week", ""), reverse=True)[:8]:
+                url = f"{SITE}/weekly/{w['week']}.html"
+                s_ = w.get("summary", {})
+                out += [
+                    "    <item>",
+                    f"      <title>{E((w.get('week_label') or w['week']) + ' — 한국 투표 vs 시장 확률')}</title>",
+                    f"      <link>{E(url)}</link>",
+                    f'      <guid isPermaLink="true">{E(url)}</guid>',
+                    f"      <pubDate>{_rfc822(_pub_dt({'published': (w.get('generated_at') or '')[:10]}))}</pubDate>",
+                    f"      <description>{E('예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 ' + str(s_.get('questions', 0)) + '개 · 판정 ' + str(s_.get('judged', 0)) + '개 · 표본 부족 ' + str(s_.get('insufficient', 0)) + '개.')}</description>",
+                    "      <category>주간 리포트</category>",
+                    "    </item>",
+                ]
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! 주간 리포트 RSS 병합 실패: {e}", file=sys.stderr)
 
     for a in items:
         slug = a["slug"]

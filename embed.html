@@ -63,8 +63,10 @@
     flex: none; font-size: 9.5px; font-weight: 700; padding: 1px 5px; border-radius: 3px;
     border: 1px solid var(--line); color: var(--ink-2); background: #F8FAFC;
   }
-  .src.kalshi { color: #7A4A00; border-color: #EEDCB8; background: #FDF7EA; }
-  .src.pm { color: #15438C; border-color: #CBDCF5; background: #F4F8FF; }
+  .src.stored { color: #7A4A00; border-color: #EEDCB8; background: #FDF7EA; }
+  .ft-src { font-size: 9px; color: #9AA4B2; flex: none; }
+  .ft .basis::before { content: "· "; }
+  .src.live { color: #15438C; border-color: #CBDCF5; background: #F4F8FF; }
   .fresh { font-size: 9.5px; color: var(--meta); flex: none; }
   .d24 { margin-left: auto; flex: none; font-size: 10.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .d24.up { color: var(--up); }
@@ -158,8 +160,8 @@
       '예측판에서 다른 이슈 보기 →</a></div>';
   }
 
-  /* 라이브 상태: Polymarket 항목만 브라우저가 gamma-api 를 직접 조회해 1분마다 갱신한다.
-     Kalshi 공개 API 는 교차 출처 요청을 받지 않으므로 저장값(2시간 갱신)을 쓴다. */
+  /* 라이브 상태: 1분 실시간 갱신이 가능한 항목만 브라우저가 공개 API 를 직접 조회해
+     1분마다 갱신한다. 교차 출처 요청이 막힌 항목은 저장값(2시간 갱신)을 쓴다. */
   var ST = { data: null, item: null, live: false };
   var LIVE = { api: "https://gamma-api.polymarket.com", interval: 60000, timeout: 5000, timer: null };
 
@@ -175,14 +177,15 @@
     var data = ST.data, it = ST.item;
     var slug = issueSlug(it.key);
     var d = delta(it.change_24h);
-    var src = it.source || "Polymarket";
-    var fresh = src === "Kalshi" ? "2시간 갱신" : (ST.live ? "1분 실시간" : "저장값");
+    var src = it.source || "polymarket";
+    var isStored = String(src).toLowerCase().indexOf("kalshi") === 0;
+    var fresh = isStored ? "2시간 갱신" : (ST.live ? "1분 실시간" : "저장값");
     var basis = ST.live ? nowKst() : basisTxt(data, it);
     var yes = Math.max(0, Math.min(100, Number(it.yes) || 0));
     CARD.innerHTML =
       '<div class="hd">' +
         '<span class="brand"><i aria-hidden="true">예</i>예측판</span>' +
-        '<span class="src ' + (src === "Kalshi" ? "kalshi" : "pm") + '">' + esc(src) + '</span>' +
+        '<span class="src ' + (isStored ? "stored" : "live") + '">' + (isStored ? "해외 2시간" : "해외 1분") + '</span>' +
         '<span class="fresh">' + esc(fresh) + '</span>' +
         '<span class="d24 ' + d.cls + '">24시간 ' + esc(d.txt) + '</span>' +
       '</div>' +
@@ -195,7 +198,8 @@
       '<div class="gauge"><i style="width:' + Math.max(2, yes).toFixed(1) + '%"></i></div>' +
       '<div class="ft">' +
         '<a class="more" href="' + SITE + '/issues/' + esc(slug) + '.html" target="_blank" rel="noopener">' +
-          '예측판(yecheukpan.kr)에서 자세히 보기 →</a>' +
+          '예측판에서 보기 →</a>' +
+        '<span class="ft-src">출처 · 해외 공개 예측 데이터</span>' +
         '<span class="basis">' + esc(basis) + '</span>' +
       '</div>';
     document.title = it.title + " — YES " + num1(it.yes) + "% | 예측판";
@@ -234,9 +238,9 @@
       fail("확률을 불러오지 못했습니다.", "잠시 후 새로고침해 주세요.");
     });
 
-  /* ---- Polymarket 1분 라이브 ---- */
+  /* ---- 1분 실시간 라이브 ---- */
   function liveRef(it) {
-    if (it.source && it.source !== "Polymarket") return null;
+    if (it.source && String(it.source).toLowerCase().indexOf("polymarket") !== 0) return null;
     if (it.mid) return { key: "id", val: String(it.mid) };
     if (it.condition_id) return { key: "condition_ids", val: String(it.condition_id) };
     if (it.slug) return { key: "slug", val: String(it.slug) };

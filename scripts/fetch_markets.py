@@ -897,7 +897,7 @@ KALSHI_SERIES = [
             "Cut >25bps": "0.25%p 넘는 인하?",
         }.get((mk.get("yes_sub_title") or "").strip())),
         explain=("미 연준(FOMC)이 이번 회의에서 기준금리를 어느 폭으로 움직일지를 두고 시장 참가자들이 매긴 확률입니다. "
-                 "미국 CFTC가 인가한 Kalshi에서 거래되는 마켓으로, 금리·달러·주가 기대가 한 줄로 모이는 지표입니다."),
+                 "금리·달러·주가 기대가 한 줄로 모이는 해외 공개 예측 데이터입니다."),
         watch=("인상 확률이 90%를 넘으면 결과가 이미 가격에 반영된 '재료 소진' 구간에 가깝습니다. "
                "동결·인하 확률이 함께 오르는지 보면 시장이 연준의 다음 수를 어떻게 보는지 알 수 있습니다."),
     ),
@@ -953,7 +953,7 @@ KALSHI_SERIES = [
     dict(
         ticker="KXBTCY", cat="crypto", pick="bucket",
         title=lambda ev, mk: f"{k_kr_date(ev)} 비트코인 가격, {k_bucket(mk.get('yes_sub_title') or '')}?",
-        explain=("연말 시점 비트코인 가격이 어느 구간에 있을지를 묻는 Kalshi 마켓입니다. "
+        explain=("연말 시점 비트코인 가격이 어느 구간에 있을지를 묻는 해외 공개 예측 데이터입니다. "
                  "구간별 확률을 모두 더하면 시장이 그리는 가격 분포가 됩니다."),
         watch=("확률이 가장 높은 구간이 시장의 중심값입니다. 한 달 전과 비교해 분포가 위·아래 어느 쪽으로 "
                "이동했는지 보세요."),
@@ -975,7 +975,7 @@ KALSHI_SERIES = [
     dict(
         ticker="KXETHY", cat="crypto", pick="bucket",
         title=lambda ev, mk: f"{k_kr_date(ev)} 이더리움 가격, {k_bucket(mk.get('yes_sub_title') or '')}?",
-        explain=("연말 시점 이더리움 가격이 어느 구간에 있을지를 묻는 Kalshi 마켓입니다. "
+        explain=("연말 시점 이더리움 가격이 어느 구간에 있을지를 묻는 해외 공개 예측 데이터입니다. "
                  "비트코인 마켓과 나란히 보면 알트코인의 상대 강도를 가늠할 수 있습니다."),
         watch=("확률이 가장 높은 구간이 시장의 중심값입니다. 비트코인 분포와 비교해 어느 쪽으로 더 쏠려 있는지 "
                "확인해 보세요."),
@@ -997,7 +997,7 @@ KALSHI_SERIES = [
     dict(
         ticker="KXLLM1", cat="ai", pick="winner",
         title=lambda ev, mk: f"{k_kr_date(ev)} 기준 최고 AI 모델은 {k_vendor(mk.get('yes_sub_title') or '')}?",
-        explain=("월말 또는 연말 기준으로 가장 성능이 좋은 AI를 고르는 Kalshi 마켓입니다. "
+        explain=("월말 또는 연말 기준으로 가장 성능이 좋은 AI를 고르는 해외 공개 예측 데이터입니다. "
                  "AI 모델 순위는 빅테크 주가와 AI 밸류에이션 논쟁에 바로 연결됩니다."),
         watch=("1위 확률이 한 회사로 쏠릴수록 경쟁 구도가 굳어졌다는 뜻입니다. "
                "2위 확률의 변화가 다음 분기 판도를 보여 줍니다."),
@@ -1034,7 +1034,7 @@ KALSHI_SERIES = [
     dict(
         ticker="KXHORMUZNORM", cat="global", pick="soonest",
         title=lambda ev, mk: f"호르무즈 해협 통항, {k_before(mk.get('yes_sub_title') or '')}까지 정상화?",
-        explain=("호르무즈 해협 통항이 언제 정상으로 돌아올지를 시점별로 묻는 Kalshi 마켓입니다. "
+        explain=("호르무즈 해협 통항이 언제 정상으로 돌아올지를 시점별로 묻는 해외 공개 예측 데이터입니다. "
                  "전 세계 원유·LNG 물동량의 길목이라 유가·해운 운임에 직접 영향을 줍니다."),
         watch=("확률이 처음으로 두 자릿수가 되는 시점이 시장이 보는 정상화의 하한선입니다."),
     ),
@@ -1387,13 +1387,14 @@ def build(items: list[dict], pool_size: int) -> dict:
     items.sort(key=lambda it: (order[it["category"]], it.get("rank", 90),
                                0 if it["featured"] else 1, -heat(it)))
     counts = {c["id"]: sum(1 for it in items if it["category"] == c["id"]) for c in CATEGORIES}
+    # 공개 JSON 에도 서비스 이름은 쓰지 않는다(내부 source 값만 유지).
     sources = [
-        {"key": "kalshi", "label": SOURCE_KALSHI,
+        {"key": "kalshi", "label": "해외 2시간",
          "count": sum(1 for it in items if it.get("source") == SOURCE_KALSHI),
-         "note": "미국 CFTC 인가 공개 예측시장"},
-        {"key": "polymarket", "label": SOURCE_POLYMARKET,
+         "note": "해외 공개 예측 데이터 · 2시간 저장값"},
+        {"key": "polymarket", "label": "해외 1분",
          "count": sum(1 for it in items if it.get("source") == SOURCE_POLYMARKET),
-         "note": "글로벌 공개 예측시장"},
+         "note": "해외 공개 예측 데이터 · 1분 실시간"},
     ]
 
     return {
@@ -1402,9 +1403,9 @@ def build(items: list[dict], pool_size: int) -> dict:
         "updated_at": now.isoformat(timespec="seconds"),
         "updated_at_utc": now.astimezone(timezone.utc).isoformat(timespec="seconds"),
         "updated_label": now.strftime("%Y년 %-m월 %-d일 %H:%M") + " (KST)",
-        "source": "Kalshi · Polymarket 공개 API",
+        "source": "해외 공개 예측 데이터",
         "sources": [s for s in sources if s["count"]],
-        "source_note": "시장이 매긴 확률 데이터를 한국어로 정리했습니다. "
+        "source_note": "해외 공개 예측 데이터(비베팅 정보 지표)를 한국어로 정리했습니다. "
                        "베팅·거래 기능은 제공하지 않습니다.",
         "pool_size": pool_size,
         "count": len(items),

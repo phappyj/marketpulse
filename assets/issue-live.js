@@ -14,7 +14,7 @@
   var INTERVAL = 60000;
   var TIMEOUT = 5000;
 
-  var root = document.querySelector('[data-live-src="polymarket"]');
+  var root = document.querySelector('[data-live-src="live"]');
   if (!root) return;
 
   var ref = null;
@@ -63,7 +63,7 @@
     var bar = root.querySelector("[data-live-gauge] i");
     if (bar) bar.style.width = Math.max(2, Math.min(100, yes)).toFixed(1) + "%";
     var fresh = setText("[data-live-fresh]", "1분마다 실시간 갱신");
-    if (fresh) fresh.className = "fresh-tag pm";
+    if (fresh) fresh.className = "fresh-tag live";
     if (d24 !== null && d24 !== undefined) {
       var d = delta(d24);
       var box = root.querySelector("[data-live-d24]");

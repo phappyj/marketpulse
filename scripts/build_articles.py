@@ -37,6 +37,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import articles_lib  # noqa: E402
 import asset_refs  # noqa: E402
+import source_label as SL  # noqa: E402
 
 MARKETS_PATH = ROOT / "data" / "markets.json"
 OG_DIR = ROOT / "og"
@@ -170,8 +171,8 @@ def footer() -> str:
       </nav>
     </div>
     <div class="footer-legal">
-      <p><strong>데이터 출처</strong> · Kalshi(미국 CFTC 인가)·Polymarket 등 글로벌 공개 시장. 확률은 해당 시장 참가자들이 매긴 값이며,
-        예측판이 계산하거나 보증하는 값이 아닙니다.</p>
+      <p><strong>데이터 출처</strong> · 해외 공개 예측 데이터(비베팅 정보 지표). 확률은 해당 시장 참가자들이 매긴 값이며,
+        예측판이 계산하거나 보증하는 값이 아닙니다. 이 콘텐츠는 정보 제공용이며, 투자나 베팅·특정 서비스 이용을 권유하지 않습니다.</p>
       <p><strong>문의</strong> · 데이터 오류 제보와 해설 보완 요청은
         <a href="/contact.html">문의하기</a> 폼으로 보내 주세요.</p>
       <p>© 2026 YECHEUKPAN. All rights reserved.</p>
@@ -217,7 +218,7 @@ def related_links(keys: list, idx: dict) -> list:
         if not (ROOT / "issues" / f"{slug}.html").exists():
             continue
         src = it.get("source") or ""
-        badge = "kalshi" if src == "Kalshi" else "pm"
+        badge = SL.cls(src)
         try:
             yes = float(it.get("yes"))
         except (TypeError, ValueError):
@@ -239,7 +240,7 @@ def related_block(article: dict, idx: dict, others: dict) -> str:
     if rows:
         lis = "\n".join(
             f'        <li><a href="{r["href"]}"><span class="ip-r-t">{E(r["title"])}</span>'
-            f'<span class="ip-r-v"><span class="src-tag {r["badge"]}">{E(r["source"])}</span> '
+            f'<span class="ip-r-v"><span class="src-tag {r["badge"]}" title="{E(SL.tip(r["source"]))}">{E(SL.tag(r["source"]))}</span> '
             f'{r["yes"]} {r["delta"]}</span></a></li>'
             for r in rows
         )
@@ -249,7 +250,7 @@ def related_block(article: dict, idx: dict, others: dict) -> str:
 {lis}
         </ul>
         <p class="ip-small">숫자를 누르면 실시간 확률 페이지로 이동합니다. 글에 적힌 값은 작성 시점의 저장값이고,
-          이슈 페이지에서는 Polymarket 1분·Kalshi 2시간 주기로 갱신됩니다.</p>
+          이슈 페이지에서는 1분 실시간 갱신 항목과 2시간 저장값 항목을 구분해 표시합니다.</p>
       </section>""")
 
     arts = [others[s] for s in (article.get("related_articles") or []) if s in others]
@@ -461,7 +462,7 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
         <p class="ip-meta-line">
           <span>작성 <b>{E(str(a.get("published") or ""))}</b></span>
           <span>데이터 기준 <b>{E(a.get("data_as_of", ""))}</b></span>
-          <span>출처 <b>Kalshi·Polymarket 공개 데이터</b></span>
+          <span>출처 <b>해외 공개 예측 데이터</b></span>
         </p>
       </header>
 
@@ -493,7 +494,7 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
 
       <section class="ip-sec">
         <h2>이 리포트를 읽는 기준</h2>
-        <p class="ip-small">확률 리포트는 예측판이 매일 수집하는 Kalshi·Polymarket 공개 데이터를 바탕으로,
+        <p class="ip-small">확률 리포트는 예측판이 매일 수집하는 해외 공개 예측 데이터(비베팅 정보 지표)를 바탕으로,
           배경과 상반된 시각을 함께 정리하는 해설입니다. 수치는 작성 시점의 저장값이며 이후 달라질 수 있습니다.
           특정 자산의 매수·매도나 베팅을 권유하지 않고, 예측시장으로 연결되는 링크도 제공하지 않습니다.
           데이터 산출 방식과 한계는 <a href="/about.html">서비스 소개</a>,
@@ -613,7 +614,7 @@ def render_index(items: list, doc: dict, idx: dict) -> str:
       <div class="art-intro">
         <p><strong>무엇을 담나요</strong> — 한 이슈를 ① 지금 시장이 매긴 확률 ② 핵심 확률 비교표
           ③ 배경과 상반된 시각 ④ 리스크·관전 포인트 ⑤ 자주 묻는 질문 순서로 정리합니다.
-          수치는 Kalshi·Polymarket이 공개한 값을 그대로 옮긴 것이며, 글마다 데이터 기준 시각을 밝힙니다.</p>
+          수치는 해외 공개 예측 데이터가 공개한 값을 그대로 옮긴 것이며, 글마다 데이터 기준 시각을 밝힙니다.</p>
         <p><strong>누가 쓰나요</strong> — 예측판 운영자가 직접 작성하고 검토합니다. 자동 번역문을 그대로 싣지 않으며,
           모든 글에 작성일과 출처, 문의 창구를 표시합니다. 자세한 산출 방식은 <a href="/about.html">서비스 소개</a>에 있습니다.</p>
         <p><strong>무엇을 하지 않나요</strong> — 베팅·거래·투자 권유는 하지 않습니다. 예측판은 매매 기능이 없는 정보 사이트이고,
@@ -755,7 +756,7 @@ def build_og(a: dict) -> bool:
 
     # 하단
     d.line([(x, H - M - 62), (W - M, H - M - 62)], fill=(229, 232, 235), width=1)
-    d.text((x, H - M - 46), f"데이터 기준 {a.get('data_as_of', '')} · 출처 {hn.get('source', 'Kalshi·Polymarket')}",
+    d.text((x, H - M - 46), f"데이터 기준 {a.get('data_as_of', '')} · 출처 {SL.label()}",
            font=og_image.font("Medium", 20), fill=(139, 149, 161))
     site = "yecheukpan.kr"
     f_s = og_image.font("ExtraBold", 28)

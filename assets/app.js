@@ -229,22 +229,23 @@
       esc(CAT_LABEL[cat] || "기타") + '</span>';
   }
 
-  /* ---------- 출처 표기 (Kalshi / Polymarket) ---------- */
-  function sourceOf(it) { return (it && it.source) ? it.source : "Polymarket"; }
+  /* ---------- 출처 표기: 서비스 이름 대신 '해외 1분 / 해외 2시간' ---------- */
+  function sourceOf(it) { return (it && it.source) ? it.source : "polymarket"; }
+  function isStored(it) { return String(sourceOf(it)).toLowerCase().indexOf("kalshi") === 0; }
 
   function srcTag(it) {
-    var s = sourceOf(it);
-    var tip = s === "Kalshi"
-      ? "미국 CFTC 인가 Kalshi 공개 시장 · 2시간마다 갱신되는 저장 데이터"
-      : "글로벌 공개 시장 Polymarket · 1분마다 실시간 갱신";
-    return '<span class="src-tag ' + (s === "Kalshi" ? "kalshi" : "pm") + '" title="' + esc(tip) + '">' +
-      esc(s) + '</span>';
+    var k = isStored(it);
+    var tip = k
+      ? "해외 공개 예측 데이터 · 2시간마다 갱신되는 저장값"
+      : "해외 공개 예측 데이터 · 1분마다 실시간 갱신";
+    return '<span class="src-tag ' + (k ? "stored" : "live") + '" title="' + esc(tip) + '">' +
+      (k ? "해외 2시간" : "해외 1분") + '</span>';
   }
 
-  /* 카드·상세에 붙는 갱신 주기 — Kalshi(2시간 저장값)와 Polymarket(1분 실시간)을 섮지 않게 */
+  /* 카드·상세에 붙는 갱신 주기 — 실시간(1분)과 저장값(2시간)을 섞지 않는다 */
   function freshTag(it) {
-    var k = sourceOf(it) === "Kalshi";
-    return '<span class="fresh-tag ' + (k ? "kalshi" : "pm") + '">' +
+    var k = isStored(it);
+    return '<span class="fresh-tag ' + (k ? "stored" : "live") + '">' +
       (k ? "2시간마다 갱신" : "1분마다 실시간 갱신") + '</span>';
   }
 
@@ -256,7 +257,7 @@
     if (n >= 1e8) return (n / 1e8).toFixed(1).replace(/\.0$/, "") + "억계약";
     if (n >= 1e4) return (n / 1e4).toFixed(1).replace(/\.0$/, "") + "만계약";
     return Math.round(n).toLocaleString() + "계약";
-  }  function volTxt(n, it) { return sourceOf(it) === "Kalshi" ? contracts(n) : money(n); }
+  }  function volTxt(n, it) { return isStored(it) ? contracts(n) : money(n); }
   function heatOf(it) {
     return (Number(it.volume_24h) || 0) + 0.01 * (Number(it.open_interest) || 0);
   }
@@ -482,8 +483,8 @@
           '<a class="btn sm" href="/embed.html?id=' + esc(issueSlug(it.key)) + '" target="_blank" rel="noopener">카드만 열어 보기 ↗</a>' +
         '</div>' +
       '</div>' +
-      '<div class="dd-src">출처 · ' + esc(sourceOf(it)) + ' 공개 데이터 · ' +
-        (sourceOf(it) === "Kalshi" ? '2시간마다 갱신되는 저장값' : '1분마다 실시간 갱신') +
+      '<div class="dd-src">출처 · 해외 공개 예측 데이터 · ' +
+        (isStored(it) ? '2시간마다 갱신되는 저장값' : '1분마다 실시간 갱신') +
         (it.auto ? ' · 자동 선별 항목' : '') + '</div>' +
       '<div class="cmt-box" id="dd-cmt" data-cmt-box="' + esc(it.key) + '">' +
         '<div class="cmt-head">💬 이슈 댓글 <span class="n" data-cmt-count2="' + esc(it.key) + '">' + n + '</span></div>' +
@@ -933,7 +934,7 @@
   function liveRef(it) {
     // Kalshi 는 브라우저 교차 출처 요청을 받지 않는다(Origin 헤더가 붙으면 403).
     // 그래서 Kalshi 항목은 60초 실시간 조회 대상에서 빼고 data/markets.json 값을 유지한다.
-    if (it.source && it.source !== "Polymarket") return null;
+    if (it.source && String(it.source).toLowerCase().indexOf("polymarket") !== 0) return null;
     if (it.mid) return { key: "id", val: String(it.mid) };
     if (it.condition_id) return { key: "condition_ids", val: String(it.condition_id) };
     if (it.slug) return { key: "slug", val: String(it.slug) };

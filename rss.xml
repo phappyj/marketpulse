@@ -3,14 +3,22 @@
   <channel>
     <title>예측판 YECHEUKPAN — 확률 리포트</title>
     <link>https://yecheukpan.kr/articles/</link>
-    <description>폴리마켓·칼시가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
+    <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Mon, 07 Dec 2026 09:15:35 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 14:34:12 +0900</lastBuildDate>
     <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>2026년 50주차 — 한국 투표 vs 시장 확률</title>
+      <link>https://yecheukpan.kr/weekly/2026-w50.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/weekly/2026-w50.html</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+      <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
+      <category>주간 리포트</category>
+    </item>
     <item>
       <title>트럼프는 ‘대폭 인하’라 했고, 시장은 인하 확률을 0.3%로 찍었다</title>
       <link>https://yecheukpan.kr/articles/december-fomc-trump-rate-cut-demand-kospi-rebound-2026.html</link>
@@ -30,7 +38,7 @@
       <link>https://yecheukpan.kr/articles/bitcoin-40000-touch-vs-year-end-close-odds-2026.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-40000-touch-vs-year-end-close-odds-2026.html</guid>
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
-      <description>비트코인은 4만 달러 붕괴 직전인 4만810달러에서 4만6,534달러까지 반등했습니다. 예측시장은 연내 4만 달러 ‘터치’ 확률을 51.8%(폴리마켓)·49.5%(칼시)로, 연말 종가가 4만 달러 미만일 확률은 27.5%(칼시 구간 합)로 매기고 있습니다. 22%포인트 차이의 의미와 ETF 자금 흐름을 정리했습니다.</description>
+      <description>비트코인은 4만 달러 붕괴 직전인 4만810달러에서 4만6,534달러까지 반등했습니다. 예측시장은 연내 4만 달러 ‘터치’ 확률을 51.8%(해외 1분)·49.5%(해외 2시간)로, 연말 종가가 4만 달러 미만일 확률은 27.5%(해외 2시간 구간 합)로 매기고 있습니다. 22%포인트 차이의 의미와 ETF 자금 흐름을 정리했습니다.</description>
       <category>코인·금융</category>
       <category>비트코인 4만 달러</category>
       <category>비트코인 전망</category>
@@ -72,7 +80,7 @@
       <link>https://yecheukpan.kr/articles/bitcoin-rebound-46724-december-2026-40000-odds.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-rebound-46724-december-2026-40000-odds.html</guid>
       <pubDate>Sun, 06 Dec 2026 09:00:00 +0900</pubDate>
-      <description>12월 6일 밤 비트코인은 24시간 저점 4만787달러에서 4만6,724달러까지 14.5% 반등했습니다. 폴리마켓의 &#x27;연내 4만달러 이탈&#x27; 확률은 오전 69.3%에서 48.9%로 내려왔고, 칼시는 52%입니다. 기록적 투매 소진과 숏 청산, 오픈AI·앤트로픽의 공동 성명이 만든 반등의 성격과 12월 남은 관문을 정리했습니다.</description>
+      <description>12월 6일 밤 비트코인은 24시간 저점 4만787달러에서 4만6,724달러까지 14.5% 반등했습니다. 해외 1분의 &#x27;연내 4만달러 이탈&#x27; 확률은 오전 69.3%에서 48.9%로 내려왔고, 해외 2시간는 52%입니다. 기록적 투매 소진과 숏 청산, 오픈AI·앤트로픽의 공동 성명이 만든 반등의 성격과 12월 남은 관문을 정리했습니다.</description>
       <category>코인·금융</category>
       <category>비트코인 반등</category>
       <category>비트코인 시세</category>
@@ -91,9 +99,9 @@
       <category>비트코인 4만달러</category>
       <category>사토시 지갑</category>
       <category>아캄 라벨</category>
-      <category>폴리마켓</category>
-      <category>칼시</category>
       <category>예측시장 확률</category>
+      <category>비트코인 전망</category>
+      <category>양자내성암호</category>
     </item>
     <item>
       <title>엔비디아 -7.8%에 필반 -6.4% — 오픈AI 매출 정체가 다시 연 &#x27;AI 버블&#x27; 논쟁</title>
@@ -128,7 +136,7 @@
       <link>https://yecheukpan.kr/articles/bitcoin-45000-breakdown-december-2026-40000-odds.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-45000-breakdown-december-2026-40000-odds.html</guid>
       <pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate>
-      <description>12월 5일 비트코인은 4만5,100달러로 24시간 새 14% 급락하며 2024년 8월 이후 처음 5만 달러선을 내줬습니다. 장중 4만2,000달러까지 밀렸고 업비트 원화 가격은 6,259만원입니다. 폴리마켓의 &#x27;연내 4만 달러 아래&#x27; 확률은 57.7%로 하루 만에 40.9%p 뛰었습니다. 양자내성암호 공포와 ETF 자금 이탈, 반대편 시각까지 정리했습니다.</description>
+      <description>12월 5일 비트코인은 4만5,100달러로 24시간 새 14% 급락하며 2024년 8월 이후 처음 5만 달러선을 내줬습니다. 장중 4만2,000달러까지 밀렸고 업비트 원화 가격은 6,259만원입니다. 해외 공개 예측 데이터의 &#x27;연내 4만 달러 아래&#x27; 확률은 57.7%로 하루 만에 40.9%p 뛰었습니다. 양자내성암호 공포와 ETF 자금 이탈, 반대편 시각까지 정리했습니다.</description>
       <category>코인·금융</category>
       <category>비트코인 45000</category>
       <category>비트코인 전망</category>
@@ -142,7 +150,7 @@
       <link>https://yecheukpan.kr/articles/bitcoin-42000-three-year-low-40000-odds-december-2026.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-42000-three-year-low-40000-odds-december-2026.html</guid>
       <pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate>
-      <description>12월 5일 밤 비트코인은 4만1,900달러로 24시간 새 19.5% 급락하며 2024년 1월 이후 최저를 기록했습니다. 장중 4만1,666달러까지 밀렸고 시가총액은 1조 달러 아래로 내려왔습니다. 폴리마켓과 칼시 모두 &#x27;연말 4만 달러 아래&#x27; 확률을 79%로 매겼습니다. 청산 규모와 반대 시각, 국내 영향까지 정리했습니다.</description>
+      <description>12월 5일 밤 비트코인은 4만1,900달러로 24시간 새 19.5% 급락하며 2024년 1월 이후 최저를 기록했습니다. 장중 4만1,666달러까지 밀렸고 시가총액은 1조 달러 아래로 내려왔습니다. 해외 1분과 해외 2시간 모두 &#x27;연말 4만 달러 아래&#x27; 확률을 79%로 매겼습니다. 청산 규모와 반대 시각, 국내 영향까지 정리했습니다.</description>
       <category>코인·금융</category>
       <category>비트코인 42000</category>
       <category>비트코인 폭락</category>
@@ -156,7 +164,7 @@
       <link>https://yecheukpan.kr/articles/us-november-2026-jobs-report-scenarios-kospi-bitcoin.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/us-november-2026-jobs-report-scenarios-kospi-bitcoin.html</guid>
       <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
-      <description>미국 노동통계국이 12월 4일 오후 10시 30분(한국시간) 11월 고용보고서를 발표합니다. 시장 전망은 비농업 신규 고용 8만6,000~9만2,000명, 실업률 4.1% 유지입니다. Kalshi 예측시장은 9만 명 초과 62%, 10만 명 초과 54%를 매겼고, 실업률은 4.1%가 가장 유력합니다. 올해 마지막 FOMC를 나흘 앞둔 마지막 고용지표가 코스피·원/달러·비트코인에 오는 경로를 정리했습니다.</description>
+      <description>미국 노동통계국이 12월 4일 오후 10시 30분(한국시간) 11월 고용보고서를 발표합니다. 시장 전망은 비농업 신규 고용 8만6,000~9만2,000명, 실업률 4.1% 유지입니다. 해외 공개 예측 데이터 예측시장은 9만 명 초과 62%, 10만 명 초과 54%를 매겼고, 실업률은 4.1%가 가장 유력합니다. 올해 마지막 FOMC를 나흘 앞둔 마지막 고용지표가 코스피·원/달러·비트코인에 오는 경로를 정리했습니다.</description>
       <category>경제·금리</category>
       <category>미국 고용보고서</category>
       <category>11월 비농업고용</category>
@@ -282,7 +290,7 @@
       <link>https://yecheukpan.kr/articles/bitcoin-december-2026-55000-breakdown-odds-roundtrip.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-december-2026-55000-breakdown-odds-roundtrip.html</guid>
       <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
-      <description>비트코인이 12월 2일 다시 6만 달러 아래로 내려왔습니다. 연내 5만5,000달러 아래 확률은 폴리마켓 50.5%·칼시 48.5%로 동전던지기 구간입니다. 미국 현물 ETF는 10거래일 연속 순유출, 공포탐욕 지수는 12입니다. 5만 달러·10만 달러 시나리오와 12월 4일 고용보고서·9일 FOMC 일정을 정리했습니다.</description>
+      <description>비트코인이 12월 2일 다시 6만 달러 아래로 내려왔습니다. 연내 5만5,000달러 아래 확률은 해외 1분 50.5%·해외 2시간 48.5%로 동전던지기 구간입니다. 미국 현물 ETF는 10거래일 연속 순유출, 공포탐욕 지수는 12입니다. 5만 달러·10만 달러 시나리오와 12월 4일 고용보고서·9일 FOMC 일정을 정리했습니다.</description>
       <category>코인·금융</category>
       <category>비트코인 5만5천 달러</category>
       <category>비트코인 연말 전망</category>
@@ -436,7 +444,7 @@
       <link>https://yecheukpan.kr/articles/nvidia-ai-chip-bigtech-year-end-2026.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/nvidia-ai-chip-bigtech-year-end-2026.html</guid>
       <pubDate>Sun, 29 Nov 2026 09:00:00 +0900</pubDate>
-      <description>엔비디아 주가를 직접 묻는 마켓은 없습니다. 대신 시장은 연말 최고 AI 모델(구글 78.5%·Kalshi 78.7%), 최고 코딩 모델(앤트로픽 48.5%), B200 임대가 $9.00 초과(67.5%), 앤트로픽 2조 달러(8.5%), 애플 시총 1위(92.9%)로 AI 사이클의 온도를 잽니다.</description>
+      <description>엔비디아 주가를 직접 묻는 마켓은 없습니다. 대신 시장은 연말 최고 AI 모델(구글 78.5%·해외 2시간 78.7%), 최고 코딩 모델(앤트로픽 48.5%), B200 임대가 $9.00 초과(67.5%), 앤트로픽 2조 달러(8.5%), 애플 시총 1위(92.9%)로 AI 사이클의 온도를 잽니다.</description>
       <category>AI·테크</category>
       <category>엔비디아 전망</category>
       <category>AI 반도체</category>

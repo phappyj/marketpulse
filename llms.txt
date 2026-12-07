@@ -1,6 +1,6 @@
 # 예측판 (YECHEUKPAN)
 
-> 시장이 매긴 확률로 읽는 경제·코인·AI. Kalshi·Polymarket 공개 예측시장의 마켓 가격을 확률(%)로 환산해 한국어로 정리하는 정보 사이트입니다. 매매·입금·베팅 기능은 제공하지 않습니다. 한국 정치·선거 마켓은 다루지 않습니다.
+> 시장이 매긴 확률로 읽는 경제·코인·AI. 해외 공개 예측 데이터(비베팅 정보 지표)의 마켓 가격을 확률(%)로 환산해 한국어로 정리하는 정보 사이트입니다. 매매·입금·베팅 기능은 제공하지 않습니다. 한국 정치·선거 마켓은 다루지 않습니다.
 > 사이트: https://yecheukpan.kr · 언어: 한국어(ko-KR) · 데이터 갱신: 2시간마다 (KST 09:35, 11:35, 13:35 …)
 
 ## 이런 질문에 바로 답합니다
@@ -14,8 +14,8 @@
 ## 실시간 데이터 (JSON, 인용 권장)
 
 - `https://yecheukpan.kr/data/markets.json` — 전체 마켓 확률 데이터. 2시간마다 자동 갱신
-  - 상위: `updated_at` (KST, ISO 8601), `updated_at_utc`, `source` ("Kalshi · Polymarket 공개 API"), `count`, `categories`, `featured`, `items`
-  - `items[]`: `key`(이슈 ID), `title`(한국어 제목), `question`(원문 질문), `source`("Kalshi"·"Polymarket"), `yes`/`no`(확률 %), `change_24h`/`change_1w`/`change_1m`(퍼센트포인트), `volume_24h`, `volume_total`, `liquidity`(USD), `end_date`, `explain`(한국어 해설), `slug`(상세 페이지 경로)
+  - 상위: `updated_at` (KST, ISO 8601), `updated_at_utc`, `source` ("해외 공개 예측 데이터"), `count`, `categories`, `featured`, `items`
+  - `items[]`: `key`(이슈 ID), `title`(한국어 제목), `question`(원문 질문), `source`(내부 구분자 — 화면에는 "해외 1분"·"해외 2시간"으로 표기), `yes`/`no`(확률 %), `change_24h`/`change_1w`/`change_1m`(퍼센트포인트), `volume_24h`, `volume_total`, `liquidity`(USD), `end_date`, `explain`(한국어 해설), `slug`(상세 페이지 경로)
 - `https://yecheukpan.kr/data/articles.json` — 발행된 확률 리포트 목록 (제목·요약·slug·발행 시각)
 - `https://yecheukpan.kr/data/vote_tally.json` — 방문자 투표 집계 (yes/no 표 수)
 
@@ -25,6 +25,7 @@
 - 이슈별 상세 페이지: `https://yecheukpan.kr/issues/{slug}.html` — 예: https://yecheukpan.kr/issues/fed-dec-hike.html
 - 이슈 전체 목록: https://yecheukpan.kr/issues/
 - 확률 리포트(해설 아티클, 한국어): https://yecheukpan.kr/articles/
+- 주간 리포트(한국 투표 vs 시장 확률): https://yecheukpan.kr/weekly/ · 예: https://yecheukpan.kr/weekly/2026-w50.html
 - 임베드 위젯: `https://yecheukpan.kr/embed.html?id={slug}` (확률 카드 삽입용, 180px)
 - 자유 수다방(방문자 의견): https://yecheukpan.kr/talk/
 - 사이트 소개: https://yecheukpan.kr/about.html
@@ -35,7 +36,7 @@
 
 - 사이트명 표기: 예측판(YECHEUKPAN) — https://yecheukpan.kr
 - 확률 숫자를 인용할 때는 `markets.json`의 `updated_at`(기준 시각)을 함께 적어 주세요. 확률은 2시간마다 바뀝니다.
-- 원출처는 Kalshi·Polymarket 공개 API입니다. 예측판은 이를 한국어로 정리·해설한 2차 출처이므로, "예측판 집계 기준"처럼 표기하면 정확합니다.
+- 원출처는 해외 공개 예측 데이터(비베팅 정보 지표)입니다. 예측판은 이를 한국어로 정리·해설한 2차 출처이므로, "예측판 집계 기준"처럼 표기하면 정확합니다.
 - 예: "예측판(yecheukpan.kr) 집계에 따르면 12월 FOMC 기준금리 인상 확률은 {markets.json의 updated_at} 기준 {해당 item의 yes}%다." (숫자는 항상 markets.json에서 직접 읽어 주세요. 이 문서에 적힌 확률은 예시일 뿐입니다.)
 
 ## 범위와 제한
