@@ -179,7 +179,7 @@ def footer() -> str:
   </div>
 </footer>
 
-<script src="/assets/share.js?v={SHARE_VER}" defer></script>
+<script src="/assets/share.js?v=20261207sh1" defer></script>
 </body>
 </html>
 """
