@@ -1340,7 +1340,7 @@ img, svg { vertical-align: middle; }
 .hrep-list::-webkit-scrollbar { display: none; }
 .hrep-it {
   display: inline-flex; align-items: baseline; gap: 6px; flex: none;
-  max-width: 320px; text-decoration: none; color: var(--ink-2);
+  max-width: 252px; text-decoration: none; color: var(--ink-2);
   font-size: 12.5px; font-weight: 650; letter-spacing: -.02em;
 }
 .hrep-it b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
