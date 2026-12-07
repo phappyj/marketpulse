@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Mon, 07 Dec 2026 14:47:59 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 21:40:23 +0900</lastBuildDate>
     <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -18,6 +18,20 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>코스피 5,223.94 마감 — 아침 +1.9%를 다 토해낸 하루, 213p 급변동</title>
+      <link>https://yecheukpan.kr/articles/kospi-5223-december-7-2026-intraday-reversal.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5223-december-7-2026-intraday-reversal.html</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 7일 코스피는 5,223.94로 0.34% 내렸습니다. 1.90% 오른 5,341.38로 출발해 장중 5,128.12까지 밀리며 하루 213포인트를 오갔습니다. 외국인·기관 순매도와 기타법인 8,917억원 순매수, 엔비디아 보고서 지연과 동시만기·FOMC·CPI 일정을 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 마감</category>
+      <category>코스피 5223</category>
+      <category>코스닥</category>
+      <category>12월 7일 증시</category>
+      <category>삼성전자</category>
+      <category>SK하이닉스</category>
     </item>
     <item>
       <title>트럼프는 ‘대폭 인하’라 했고, 시장은 인하 확률을 0.3%로 찍었다</title>
@@ -46,6 +60,20 @@
       <category>비트코인 ETF</category>
       <category>김치 프리미엄</category>
       <category>비트코인 반등</category>
+    </item>
+    <item>
+      <title>비트코인 4만 달러 확률 51%→38% — 하루 만에 13%p 빠진 이유</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-40000-odds-drop-51-to-38-december-2026.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-40000-odds-drop-51-to-38-december-2026.html</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 7일 비트코인은 4만8,132달러까지 반등한 뒤 4만7,126달러로 돌아왔습니다. 해외 공개 예측 데이터에서 &#x27;연내 4만 달러 아래&#x27; 확률은 38%로 오전 9시 49.5%에서 11.5%포인트 내렸습니다. 양자내성암호 공포가 진정된 배경, 숏 청산, ETF 자금 흐름과 12월 10일 FOMC·CPI 관전 포인트를 정리했습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 4만달러</category>
+      <category>비트코인 확률</category>
+      <category>비트코인 반등</category>
+      <category>비트코인 전망</category>
+      <category>양자내성암호</category>
+      <category>비트코인 청산</category>
     </item>
     <item>
       <title>푸자이라 유조선 이틀 연속 피격 — 호르무즈 정상화 11%, 유가보다 먼저 움직이는 비용</title>
