@@ -126,11 +126,17 @@
   }
 
   /* ---------------- post view ---------------- */
-  /* 공유(퍼가기) — 제목 + 본문 첫부분 + 글 주소. 실제 복사·공유는 assets/share.js */
+  /* 공유(퍼가기) — 제목 + 본문 도입부 + 글 주소. 실제 복사·공유는 assets/share.js */
   function shareText(body) {
     var s = String(body || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
-    if (s.length > 110) s = s.slice(0, 108).replace(/[\s,·]$/, "") + "…";
-    return s;
+    if (!s || s.length <= 120) return s;
+    var cut = s.slice(0, 120);
+    var re = /[.!?。！？][\"'”\)]?(?=\s)/g, m, last = -1;
+    while ((m = re.exec(cut))) {
+      if (m.index >= 40) last = m.index + m[0].length;
+    }
+    if (last > 0) return cut.slice(0, last);
+    return cut.replace(/[\s,·]$/, "") + "…";
   }
 
   function shareBarHTML(p) {
