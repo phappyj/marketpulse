@@ -103,7 +103,7 @@ def head(title: str, description: str, canonical: str, keywords: str = "",
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261202ref2">
+<link rel="stylesheet" href="/assets/style.css?v=20261207w2">
 <link rel="stylesheet" href="/assets/articles.css?v={CSS_VER}">
 <link rel="stylesheet" href="/assets/share.css?v={SHARE_VER}">
 <!-- Google AdSense -->
