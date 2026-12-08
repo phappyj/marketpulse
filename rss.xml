@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Tue, 08 Dec 2026 09:08:46 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 21:39:35 +0900</lastBuildDate>
     <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -18,6 +18,20 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>코스피 5,328 반등 마감 — 기관·SK하이닉스 자사주가 만든 하루</title>
+      <link>https://yecheukpan.kr/articles/kospi-5328-rebound-december-2026-institution-buyback.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5328-rebound-december-2026-institution-buyback.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 8일 코스피는 5,113.64로 2.11% 하락 출발한 뒤 기관과 기타법인 매수에 힘입어 2.00% 오른 5,328.41로 마감했습니다. SK하이닉스 자사주 매입 확대, 외국인 1조원 순매도, 코스닥 +3.15%, 12월 FOMC와 엔비디아 10-Q 일정을 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 반등</category>
+      <category>코스피 5328</category>
+      <category>코스닥 729</category>
+      <category>12월 8일 증시</category>
+      <category>SK하이닉스 자사주</category>
+      <category>삼성전자 187000</category>
     </item>
     <item>
       <title>코스피 5,150선 하락 출발 — 필라델피아 반도체 이틀 -10%, 메모리 정점 논쟁</title>
@@ -32,6 +46,20 @@
       <category>12월 8일 증시</category>
       <category>삼성전자</category>
       <category>SK하이닉스</category>
+    </item>
+    <item>
+      <title>비트코인 ETF 3거래일 만에 순유입 2억1,400만 달러 — 이더리움은 15일째 유출</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-etf-inflow-214-million-eth-outflow-december-2026.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-etf-inflow-214-million-eth-outflow-december-2026.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 7일 미국 현물 비트코인 ETF에 2억1,400만 달러가 순유입되며 3거래일 만에 흐름이 바뀌었습니다. 피델리티 FBTC에 3억4,040만 달러가 들어온 반면 블랙록 IBIT에서는 1억1,960만 달러가 빠졌습니다. 이더리움 ETF는 15거래일 연속 순유출로 누적 9억9,100만 달러를 기록했습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 ETF 순유입</category>
+      <category>비트코인 현물 ETF</category>
+      <category>FBTC</category>
+      <category>IBIT</category>
+      <category>이더리움 ETF 순유출</category>
+      <category>비트코인 4만7천달러</category>
     </item>
     <item>
       <title>비트코인 4만7,450달러 반등 — &#x27;4만 달러 아래&#x27; 확률 50%→37%</title>
