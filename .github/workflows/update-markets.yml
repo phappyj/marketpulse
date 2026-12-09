@@ -28,17 +28,14 @@ jobs:
       - name: Polymarket 공개 API에서 마켓 생성
         run: python3 scripts/fetch_markets.py
 
-      - name: AI 에이전트용 요약 피드 생성 (api/today.json)
-        run: python3 scripts/build_api_feed.py
-
       - name: 변경이 있으면 커밋 · 푸시
         run: |
           git config user.name  "marketpulse-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data/markets.json api/today.json; then
+          if git diff --quiet -- data/markets.json; then
             echo "변경 없음 — 커밋하지 않습니다."
             exit 0
           fi
-          git add data/markets.json api/today.json
+          git add data/markets.json
           git commit -m "chore(data): 마켓 데이터 자동 갱신 $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push
