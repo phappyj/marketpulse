@@ -146,8 +146,35 @@ def header(active: str = "articles") -> str:
 """
 
 
-def footer() -> str:
-    return """
+def subscribe_bar(source: str = "article") -> str:
+    """아침·저녁 확률 브리핑 구독 바 — footer() 앞에 붙는다."""
+    return f"""
+<div class="wrap">
+<section class="subbar" id="subscribe" data-yp-subscribe data-source="{source}" aria-labelledby="subbar-t">
+  <div class="subbar-in">
+    <div class="subbar-lead">
+      <span class="subbar-lb">무료 구독</span>
+      <b id="subbar-t">아침·저녁 확률 브리핑</b>
+      <span class="subbar-sub">하루 두 번, 시장이 매긴 확률이 어떻게 움직였는지 메일 한 통으로 정리합니다.</span>
+    </div>
+    <form class="subbar-form" novalidate>
+      <label class="sr-only" for="subbar-email">이메일 주소</label>
+      <input class="subbar-input" id="subbar-email" type="email" name="email" inputmode="email"
+             autocomplete="email" placeholder="이메일 주소" required>
+      <input class="subbar-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="subbar-btn" type="submit">무료로 받기</button>
+    </form>
+  </div>
+  <p class="subbar-msg" role="status" aria-live="polite" hidden></p>
+  <p class="subbar-fine">광고·홍보 메일은 보내지 않습니다. 이메일 주소만 브리핑 발송 목적으로 저장하며, 요청하면 바로 삭제합니다.
+    <a href="/privacy.html">개인정보처리방침</a></p>
+</section>
+</div>
+"""
+
+
+def footer(source: str = "article") -> str:
+    return subscribe_bar(source) + """
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-top">
@@ -181,6 +208,8 @@ def footer() -> str:
 </footer>
 
 <script src="/assets/share.js?v=20261207sh1" defer></script>
+<script src="/assets/config.js?v=20261128emb"></script>
+<script src="/assets/subscribe.js?v=20261209sub" defer></script>
 </body>
 </html>
 """
@@ -529,7 +558,7 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
     </div>
   </article>
 </main>
-""" + footer())
+""" + footer("article"))
 
 
 # ---------------------------------------------------------------------------
@@ -715,7 +744,7 @@ def render_index(items: list, doc: dict, idx: dict) -> str:
   }}
 }})();
 </script>
-""" + footer())
+""" + footer("article-index"))
 
 
 # ---------------------------------------------------------------------------
@@ -856,6 +885,14 @@ def main() -> int:
     if not args.no_sitemap:
         sync_sitemap()
         sync_rss()
+
+    # AI 에이전트용 요약 피드(api/today.json)도 최신 아티클 목록을 반영해 다시 만든다.
+    try:
+        import build_api_feed  # 같은 scripts/ 폴더
+        if build_api_feed.write() == 0:
+            print("  → api/today.json 갱신")
+    except Exception as exc:  # 피드 실패가 아티클 배포를 막지는 않는다
+        print(f"  ! api/today.json 갱신 실패: {exc}", file=sys.stderr)
 
     print("  → articles/ 생성 완료")
     return 0

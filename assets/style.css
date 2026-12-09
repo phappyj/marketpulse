@@ -1415,3 +1415,55 @@ img, svg { vertical-align: middle; }
   .hreads-list b { font-size: 13.5px; }
   .hreads-dek { font-size: 11.5px; -webkit-line-clamp: 2; }
 }
+
+/* ==========================================================================
+   아침·저녁 확률 브리핑 구독 바 (홈·아티클 하단)
+   ========================================================================== */
+.subbar {
+  margin: 16px 0 4px;
+  padding: 14px 16px 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.subbar-in { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.subbar-lead { flex: 1 1 260px; min-width: 220px; display: flex; flex-direction: column; gap: 3px; }
+.subbar-lb {
+  align-self: flex-start;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--navy-soft);
+  color: var(--navy);
+  font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
+}
+.subbar-lead b { font-size: 15px; letter-spacing: -.02em; color: var(--ink); }
+.subbar-sub { font-size: 11.5px; color: var(--muted); }
+.subbar-form { display: flex; gap: 8px; flex: 1 1 320px; min-width: 240px; }
+.subbar-input {
+  flex: 1; min-width: 0; height: 38px; padding: 0 12px;
+  border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+  background: #fff; color: var(--ink); font: inherit; font-size: 13px;
+}
+.subbar-input::placeholder { color: var(--meta); }
+.subbar-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
+.subbar-btn {
+  flex: none; height: 38px; padding: 0 16px;
+  border: 0; border-radius: var(--radius-sm);
+  background: var(--navy); color: #fff;
+  font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.subbar-btn:hover { background: #16307A; }
+.subbar-btn:disabled { opacity: .55; cursor: default; }
+.subbar-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.subbar-msg { margin: 10px 0 0; font-size: 12px; line-height: 1.5; }
+.subbar-msg.ok { color: #0B7A55; }
+.subbar-msg.err { color: var(--yes); }
+.subbar-fine { margin: 8px 0 0; font-size: 11px; color: var(--meta); }
+.subbar-fine a { color: var(--muted); text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .subbar { padding: 12px 12px 11px; }
+  .subbar-in { gap: 10px; }
+  .subbar-form { flex: 1 1 100%; }
+  .subbar-lead b { font-size: 14px; }
+}

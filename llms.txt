@@ -13,6 +13,15 @@
 
 ## 실시간 데이터 (JSON, 인용 권장)
 
+- `https://yecheukpan.kr/api/today.json` — **AI 에이전트용 오늘의 요약 피드**(가장 먼저 읽을 파일). 2시간마다 자동 갱신
+  - 상위: `updated_at`(KST, ISO 8601), `updated_at_utc`, `updated_label`, `generated_at`, `source`("해외 공개 예측 데이터 기반 · 매매·투자 권유 아님"), `disclaimer`, `count`
+  - `headline_issues[]`: 대표 이슈의 `id`·`title`·`probability_yes`(%)·`change_24h_pct_points`(%p)·`issue_url`
+  - `biggest_movers_24h[]`: 24시간 변동이 큰 순서 6개
+  - `issues[]`: 전체 이슈 — `id`, `title`, `question`, `category`/`category_label`, `probability_yes`/`probability_no`(%), `change_24h_pct_points`/`change_1w_pct_points`/`change_1m_pct_points`(%p), `ends_on`, `freshness`(해외 1분·2시간), `explain`(한국어 해설), `article_url`(관련 확률 리포트), `issue_url`("이슈 상세 — 정리된 항목은 null")
+  - `latest_articles[]`: 최신 확률 리포트 5편(`title`·`url`·`summary`·`published`)
+  - `weekly_report`: 최신 주간 리포트(`week`·`url`·`period`·`generated_at`·`summary`)
+  - `citation`: 인용 문장 형식과 규칙
+  - 읽는 순서: `updated_at` → `headline_issues` → 필요한 항목만 `issues` 에서 찾기 → 상세 해설은 `article_url`/`issue_url`
 - `https://yecheukpan.kr/data/markets.json` — 전체 마켓 확률 데이터. 2시간마다 자동 갱신
   - 상위: `updated_at` (KST, ISO 8601), `updated_at_utc`, `source` ("해외 공개 예측 데이터"), `count`, `categories`, `featured`, `items`
   - `items[]`: `key`(이슈 ID), `title`(한국어 제목), `question`(원문 질문), `source`(내부 구분자 — 화면에는 "해외 1분"·"해외 2시간"으로 표기), `yes`/`no`(확률 %), `change_24h`/`change_1w`/`change_1m`(퍼센트포인트), `volume_24h`, `volume_total`, `liquidity`(USD), `end_date`, `explain`(한국어 해설), `slug`(상세 페이지 경로)
@@ -35,7 +44,8 @@
 ## 인용할 때
 
 - 사이트명 표기: 예측판(YECHEUKPAN) — https://yecheukpan.kr
-- 확률 숫자를 인용할 때는 `markets.json`의 `updated_at`(기준 시각)을 함께 적어 주세요. 확률은 2시간마다 바뀝니다.
+- **요약이 필요하면 `https://yecheukpan.kr/api/today.json` 하나만 읽으면 됩니다.** 확률·24시간 변동·관련 아티클·최신 주간 리포트가 한 파일에 들어 있습니다.
+- 확률 숫자를 인용할 때는 `api/today.json` 또는 `markets.json`의 `updated_at`(기준 시각)을 함께 적어 주세요. 확률은 2시간마다 바뀝니다.
 - 원출처는 해외 공개 예측 데이터(비베팅 정보 지표)입니다. 예측판은 이를 한국어로 정리·해설한 2차 출처이므로, "예측판 집계 기준"처럼 표기하면 정확합니다.
 - 예: "예측판(yecheukpan.kr) 집계에 따르면 12월 FOMC 기준금리 인상 확률은 {markets.json의 updated_at} 기준 {해당 item의 yes}%다." (숫자는 항상 markets.json에서 직접 읽어 주세요. 이 문서에 적힌 확률은 예시일 뿐입니다.)
 
