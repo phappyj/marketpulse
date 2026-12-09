@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Wed, 09 Dec 2026 10:36:51 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 21:40:36 +0900</lastBuildDate>
     <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -18,6 +18,20 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>코스피 5,260 — 외국인 나흘 3.5조 순매도, 반도체가 &#x27;슈퍼 목요일&#x27;을 기다린다</title>
+      <link>https://yecheukpan.kr/articles/kospi-5260-december-2026-foreign-selling-super-thursday.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5260-december-2026-foreign-selling-super-thursday.html</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 9일 코스피는 1.27% 내린 5,260.88로 마감했습니다. 외국인과 기관이 1조3,000억 가까이 순매도했고 거래대금은 12조680억 원으로 연중 최저였습니다. 12월 10일은 FOMC 결과(04:00), 브로드컴 실적(06:00), 선물옵션 동시만기(15:30), 미 11월 CPI(22:30)가 한날에 몰려 있습니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 마감</category>
+      <category>코스피 5260</category>
+      <category>코스닥 724</category>
+      <category>12월 9일 증시</category>
+      <category>외국인 순매도</category>
+      <category>기관 순매도</category>
     </item>
     <item>
       <title>코스피 5,249 — 하루 만에 되돌린 +2.0%, 관문은 12월 10일 하루에 네 개</title>
@@ -32,6 +46,20 @@
       <category>코스닥</category>
       <category>삼성전자</category>
       <category>SK하이닉스</category>
+    </item>
+    <item>
+      <title>비트코인 4만9,381달러 — 9주 연속 하락 끝 반등, ETF 이틀 6억3,200만 달러</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-49381-december-2026-nine-week-slump-etf-inflow.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-49381-december-2026-nine-week-slump-etf-inflow.html</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 9일 비트코인은 4만9,381달러로 24시간 4% 넘게 올랐습니다. 주말 저점 4만780달러에서 21% 반등했고, 미국 현물 ETF에는 이틀 연속 6억3,200만 달러가 들어왔습니다. &#x27;12월 5만2,500달러 도달&#x27; 확률은 65.5%로 10%포인트 급등했고, &#x27;연내 4만 달러 아래&#x27;는 28%로 내렸습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 시세</category>
+      <category>비트코인 4만9천달러</category>
+      <category>비트코인 5만달러</category>
+      <category>비트코인 반등</category>
+      <category>비트코인 현물 ETF</category>
+      <category>FBTC</category>
     </item>
     <item>
       <title>비트코인 4만7,384달러 — 공포지수 5인데 &#x27;4만 달러 아래&#x27; 확률은 36%로 후퇴</title>
