@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Tue, 08 Dec 2026 21:39:35 +0900</lastBuildDate>
-    <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Wed, 09 Dec 2026 09:15:24 +0900</lastBuildDate>
+    <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -18,6 +18,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>코스피 5,249 — 하루 만에 되돌린 +2.0%, 관문은 12월 10일 하루에 네 개</title>
+      <link>https://yecheukpan.kr/articles/kospi-5249-december-9-2026-fomc-gate.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5249-december-9-2026-fomc-gate.html</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 9일 코스피는 5,249.13으로 1.49% 내리며 출발했습니다. 전날 2.00% 급등분을 되돌리는 차익 실현과 반도체 약세가 겹쳤습니다. 간밤 미국 3대 지수는 반등했지만 필라델피아 반도체는 0.65% 하락했고, 12월 FOMC 25bp 인상 확률은 98.0%입니다. 12월 10일에 몰린 네 개의 관문을 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 하락</category>
+      <category>코스피 5249</category>
+      <category>12월 9일 증시</category>
+      <category>코스닥</category>
+      <category>삼성전자</category>
+      <category>SK하이닉스</category>
+    </item>
+    <item>
+      <title>비트코인 4만7,384달러 — 공포지수 5인데 &#x27;4만 달러 아래&#x27; 확률은 36%로 후퇴</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-47384-december-9-2026-fear-5-etf-inflow.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-47384-december-9-2026-fear-5-etf-inflow.html</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 9일 비트코인은 4만7,384달러로 보합권에 머물렀습니다. 24시간 범위는 4만6,198~4만8,075달러로 좁았고 공포·탐욕 지수는 5까지 내렸습니다. 그런데 &#x27;연내 4만 달러 아래&#x27; 확률은 6.5%포인트 내린 35.9%, 미국 현물 ETF에는 2억1,400만 달러가 순유입됐습니다. 가격·심리·확률이 서로 다른 방향을 가리킨 이유를 정리했습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 시세</category>
+      <category>비트코인 4만7천달러</category>
+      <category>비트코인 4만달러</category>
+      <category>공포탐욕지수</category>
+      <category>비트코인 ETF 순유입</category>
+      <category>김치프리미엄</category>
     </item>
     <item>
       <title>코스피 5,328 반등 마감 — 기관·SK하이닉스 자사주가 만든 하루</title>
@@ -66,7 +94,7 @@
       <link>https://yecheukpan.kr/articles/bitcoin-47450-rebound-40000-odds-37-december-2026.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-47450-rebound-40000-odds-37-december-2026.html</guid>
       <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
-      <description>12월 8일 비트코인은 4만7,450달러로 주말 저점(4만780달러)에서 16% 올랐습니다. 해외 공개 예측 데이터에서 &#x27;연내 4만 달러 아래&#x27; 확률은 37.0%로 24시간 전보다 13%포인트 내렸습니다. 그런데 같은 날 미국 현물 ETF에서는 7억6,751만 달러가 빠졌습니다. 가격·확률·자금이 엇갈린 이유와 12월 10일 FOMC 관전 포인트를 정리했습니다.</description>
+      <description>12월 8일 비트코인은 4만7,450달러로 주말 저점(4만780달러)에서 16% 올랐습니다. 해외 공개 예측 데이터에서 &#x27;연내 4만 달러 아래&#x27; 확률은 37.0%로 24시간 전보다 13%포인트 내렸습니다. 같은 날 미국 현물 ETF에는 2억1,400만 달러가 순유입돼 사흘 연속 유출이 멈췄습니다(12월 9일 정정). 가격·확률·자금 흐름과 12월 10일 FOMC 관전 포인트를 정리했습니다.</description>
       <category>코인·금융</category>
       <category>비트코인 반등</category>
       <category>비트코인 4만 달러</category>
