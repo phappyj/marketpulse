@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Wed, 09 Dec 2026 21:40:36 +0900</lastBuildDate>
-    <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Thu, 10 Dec 2026 09:08:16 +0900</lastBuildDate>
+    <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -18,6 +18,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>12월 FOMC 25bp 인상·점도표 4.6% — 한미 금리차 1%p, 코스피 5,400 반등</title>
+      <link>https://yecheukpan.kr/articles/fomc-december-2026-hike-dotplot-kospi-5400.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/fomc-december-2026-hike-dotplot-kospi-5400.html</guid>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+      <description>미 연준이 12월 FOMC에서 기준금리를 4.00~4.25%로 0.25%p 인상했습니다. 점도표는 2027년 말 4.6%로 내년 두 차례 추가 인상을 시사했고, 한미 금리차는 1.00%p로 벌어졌습니다. 그런데 코스피는 3.2% 올랐습니다. 브로드컴 실적과 삼성전자 19조 원 M&amp;A가 만든 반도체 반등, 그리고 오늘 남은 CPI·동시만기를 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>12월 FOMC</category>
+      <category>기준금리 인상</category>
+      <category>점도표</category>
+      <category>케빈 워시</category>
+      <category>한미 금리차</category>
+      <category>코스피 5400</category>
+    </item>
+    <item>
+      <title>비트코인 5만 달러 회복 — 12월 5만2,500달러 확률 75.5%, 4만 달러 아래 22.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-50000-recovery-52500-odds-75-december-2026.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-50000-recovery-52500-odds-75-december-2026.html</guid>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 10일 비트코인은 5만249달러로 24시간 6.2% 올라 닷새 만에 5만 달러를 회복했습니다. &#x27;12월 5만2,500달러 도달&#x27; 확률은 22%포인트 오른 75.5%, &#x27;연내 4만 달러 아래&#x27;는 22.5%로 내렸습니다. 양자 우려 완화와 ETF 순유입, 그리고 여전히 5인 공포탐욕지수를 함께 봤습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 시세</category>
+      <category>비트코인 5만달러</category>
+      <category>비트코인 5만249달러</category>
+      <category>비트코인 반등</category>
+      <category>비트코인 52500달러</category>
+      <category>비트코인 4만달러 확률</category>
     </item>
     <item>
       <title>코스피 5,260 — 외국인 나흘 3.5조 순매도, 반도체가 &#x27;슈퍼 목요일&#x27;을 기다린다</title>
