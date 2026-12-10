@@ -8,7 +8,7 @@
   "updated_at": "2026-12-10T08:35:21+09:00",
   "updated_at_utc": "2026-12-09T23:35:21+00:00",
   "updated_label": "2026년 12월 10일 08:35 (KST)",
-  "generated_at": "2026-12-10T09:53:37+09:00",
+  "generated_at": "2026-12-10T21:35:35+09:00",
   "source": "해외 공개 예측 데이터 기반 · 매매·투자 권유 아님",
   "source_note": "해외 공개 예측 데이터(비베팅 정보 지표)를 한국어로 정리했습니다. 베팅·거래 기능은 제공하지 않습니다.",
   "disclaimer": "확률은 예측시장 참여자들이 매긴 가격이지 예측판의 전망이 아닙니다. 정보 제공 전용이며 투자·베팅 권유가 아닙니다.",
@@ -180,8 +180,8 @@
       "explain": "미 연준(FOMC)이 이번 회의에서 기준금리를 어느 폭으로 움직일지를 두고 시장 참가자들이 매긴 확률입니다. 금리·달러·주가 기대가 한 줄로 모이는 해외 공개 예측 데이터입니다.",
       "issue_url": null,
       "issue_path": null,
-      "article_url": null,
-      "article_title": null
+      "article_url": "https://yecheukpan.kr/articles/us-november-2026-cpi-preview-37-percent-fed-hike-december-10.html",
+      "article_title": "미 11월 CPI 오늘 밤 22:30 — 시장은 헤드라인 3.7%·근원 0.2%에 걸었다"
     },
     {
       "id": "kxcpiyoy-26dec-t3.4",
