@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Fri, 11 Dec 2026 14:02:28 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 21:37:38 +0900</lastBuildDate>
     <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -32,6 +32,34 @@
       <category>미 11월 CPI</category>
       <category>근원 CPI 2.9</category>
       <category>엔스케일 데이터센터</category>
+    </item>
+    <item>
+      <title>코스피 5,064 마감 — 종가가 저가였다, &#x27;AI 버블 붕괴&#x27; 확률은 하루 만에 두 배</title>
+      <link>https://yecheukpan.kr/articles/kospi-5064-december-11-2026-close-at-low-ai-bubble-odds-64.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5064-december-11-2026-close-at-low-ai-bubble-odds-64.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>코스피가 12월 11일 5.36% 내린 5,064.32로 마감했습니다. 장중 5,192.66까지 반등했지만 종가는 그날 저가와 0.24포인트 차이였습니다. 외국인은 2조6,909억 원을 팔아 7거래일 연속 순매도를 이어갔고 삼성전자 -5.89%, SK하이닉스 -8.12%로 반도체가 지수를 끌어내렸습니다. 같은 날 &#x27;AI 버블 붕괴&#x27; 확률은 28%대에서 64%로 뛰었습니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 5064</category>
+      <category>코스피 마감</category>
+      <category>코스피 급락 이유</category>
+      <category>외국인 순매도</category>
+      <category>AI 버블</category>
+      <category>AI 자금조달</category>
+    </item>
+    <item>
+      <title>브렌트 85달러 — 8월 이후 최저, &#x27;전쟁 프리미엄&#x27;이 하루에 5% 빠졌다</title>
+      <link>https://yecheukpan.kr/articles/brent-85-december-11-2026-eisenkot-iran-war-resolution-oil-premium.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/brent-85-december-11-2026-eisenkot-iran-war-resolution-oil-premium.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <description>국제유가가 12월 11일 5% 넘게 급락해 브렌트유가 배럴당 85달러대, WTI가 77달러대로 8월 27일 이후 최저를 기록했습니다. 미국 하원이 이란 군사행동 중단 결의안을 213대 208로 통과시키고 이스라엘에서 아이젠코트 신임 총리 정부가 출범하면서 전쟁 위험 프리미엄이 걷혔습니다. &#x27;연말 유가 사상 최고&#x27; 확률은 0.55%로 내려앉았습니다.</description>
+      <category>글로벌</category>
+      <category>브렌트유 85달러</category>
+      <category>국제유가 급락</category>
+      <category>유가 하락 이유</category>
+      <category>네타냐후 실각</category>
+      <category>아이젠코트</category>
+      <category>이란 전쟁</category>
     </item>
     <item>
       <title>비트코인 4만6,857달러 — &#x27;5만2,500달러 도달&#x27; 확률 하루 만에 76%→48%</title>
