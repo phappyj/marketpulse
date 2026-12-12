@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sat, 12 Dec 2026 09:14:02 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 21:38:44 +0900</lastBuildDate>
     <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -34,6 +34,20 @@
       <category>AI 버블 붕괴 확률</category>
     </item>
     <item>
+      <title>AI 칩 임대료 한 달 −23% — &#x27;AI 버블&#x27; 확률은 하루 만에 13p 내렸다</title>
+      <link>https://yecheukpan.kr/articles/h200-rental-price-drop-december-2026-ai-bubble-odds-50.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/h200-rental-price-drop-december-2026-ai-bubble-odds-50.html</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+      <description>엔비디아 H200 임대료 지수가 12월 11일 GPU·시간당 5.97달러로 정산됐습니다. 하루 8.9%, 한 달 23.0% 하락입니다. 12월 평균은 6.26달러로 6.00달러선을 사이에 두고 있습니다. 해외 공개 예측 데이터에서 &#x27;12월 평균 6.00달러 초과&#x27; 확률은 하루 만에 81%에서 56%로, &#x27;2026년 AI 버블&#x27; 확률은 63%에서 49.8%로 내렸습니다.</description>
+      <category>AI·테크</category>
+      <category>H200 임대료</category>
+      <category>GPU 임대료</category>
+      <category>AI 버블</category>
+      <category>컴퓨트 가격</category>
+      <category>엔비디아</category>
+      <category>H100 임대료</category>
+    </item>
+    <item>
       <title>1월 FOMC 인상 확률 74.5% — 연준 인사들이 &#x27;두세 번 더&#x27;라고 말한 날</title>
       <link>https://yecheukpan.kr/articles/fed-january-2027-hike-odds-74-december-12-2026.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/fed-january-2027-hike-odds-74-december-12-2026.html</guid>
@@ -46,6 +60,20 @@
       <category>쿠크 이사</category>
       <category>월러 이사</category>
       <category>점도표</category>
+    </item>
+    <item>
+      <title>비트코인 4만7,700달러 회복 — &#x27;4만 달러 아래&#x27; 확률은 27%로 내려왔다</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-47700-december-12-2026-40000-odds-miner-hashprice.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-47700-december-12-2026-40000-odds-miner-hashprice.html</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 12일 토요일 비트코인은 4만7,700달러로 전일보다 1.9% 올랐습니다. 업비트 원화 가격은 6,453만 원, 김치 프리미엄은 2.1%입니다. 12월 안에 4만 달러 아래로 갈 확률은 27.3%로 일주일 전 76%에서 내려왔습니다. 반면 채굴 수익은 사상 최저이고 11월 미국 현물 ETF는 62억 달러 순유출이었습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 4만 달러</category>
+      <category>비트코인 전망</category>
+      <category>비트코인 시세</category>
+      <category>채굴 수익</category>
+      <category>해시프라이스</category>
+      <category>비트코인 ETF</category>
     </item>
     <item>
       <title>코스피 5,134선 급락 — CPI는 예상대로였는데 4% 빠진 세 가지 이유</title>
