@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sun, 13 Dec 2026 09:12:27 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 21:41:35 +0900</lastBuildDate>
     <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -34,6 +34,20 @@
       <category>H100 임대료</category>
     </item>
     <item>
+      <title>이란 영공 폐쇄 확률 37% — 일주일 전 2.7%에서 64%까지 갔다가 되돌아온 이유</title>
+      <link>https://yecheukpan.kr/articles/iran-airspace-closure-odds-37-december-13-2026-hormuz-oil.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/iran-airspace-closure-odds-37-december-13-2026-hormuz-oil.html</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이란 영공 전면 폐쇄 확률이 12월 13일 37.3%로 내려왔습니다. 일주일 전 2.7%였던 확률은 12월 12일 장중 64%까지 치솟았다가, 레이더 정비 공지와 전면 폐쇄 &#x27;명령&#x27;의 차이, 정산 기준 분쟁으로 되돌아왔습니다. 같은 기간 브렌트유는 6% 급락해 유가와 확률이 반대로 움직였습니다.</description>
+      <category>글로벌</category>
+      <category>이란 영공 폐쇄</category>
+      <category>이란 영공</category>
+      <category>호르무즈 해협</category>
+      <category>이란 이스라엘</category>
+      <category>브렌트유</category>
+      <category>국제유가 전망</category>
+    </item>
+    <item>
       <title>1월 금리 인상 확률 74.5%, 3월까지 연속은 38.5% — 시장은 &#x27;1월이 끝&#x27;에 걸었다</title>
       <link>https://yecheukpan.kr/articles/fed-january-2027-hike-odds-74-march-38-december-13-2026.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/fed-january-2027-hike-odds-74-march-38-december-13-2026.html</guid>
@@ -46,6 +60,20 @@
       <category>연준</category>
       <category>미국 PPI</category>
       <category>소매판매</category>
+    </item>
+    <item>
+      <title>비트코인 4만7,600달러 — 연말 &#x27;4만 달러 아래&#x27; 확률이 일주일 만에 반토막 났다</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-47663-december-13-2026-year-end-40000-odds-halved.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-47663-december-13-2026-year-end-40000-odds-halved.html</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 13일 비트코인은 4만7,600달러대에서 주말을 마쳤습니다. 미국 현물 ETF가 6주 만에 주간 순유입으로 돌아서고 반도체가 반등하면서 &#x27;연말 4만 달러 아래&#x27; 확률은 일주일 만에 50.7%에서 27.1%로 내려왔습니다. 다만 20일선은 여전히 가격보다 8.7% 위에 있습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 4만 달러</category>
+      <category>비트코인 47663</category>
+      <category>연말 비트코인 전망</category>
+      <category>비트코인 ETF 순유입</category>
+      <category>비트코인 현물 ETF</category>
+      <category>공포탐욕지수</category>
     </item>
     <item>
       <title>필반 +4.24% — 하루 만에 90%를 되돌렸다, &#x27;AI 버블&#x27; 확률은 67%에서 51%로</title>
