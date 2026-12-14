@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 09:11:23 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 21:39:45 +0900</lastBuildDate>
     <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -42,6 +42,20 @@
       <category>삼성전자</category>
     </item>
     <item>
+      <title>코스피 5,131 반등 — 외국인 9,652억을 받아낸 건 자사주 9,382억이었다</title>
+      <link>https://yecheukpan.kr/articles/kospi-5131-december-14-2026-buyback-9382-foreign-selling.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5131-december-14-2026-buyback-9382-foreign-selling.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 14일 코스피가 1.32% 오른 5,131.24로 마감했습니다. 외국인은 7거래일 연속 9,652억원을 순매도했지만 기타법인 9,382억원과 기관 4,185억원이 정확히 그만큼을 받아냈습니다. 문제는 SK하이닉스 20조원 자사주 매입이 이르면 15일 끝난다는 점입니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 반등</category>
+      <category>외국인 순매도</category>
+      <category>자사주 매입</category>
+      <category>기타법인 순매수</category>
+      <category>SK하이닉스 자사주</category>
+      <category>코스닥 급등</category>
+    </item>
+    <item>
       <title>1월 FOMC 인상 확률 77.5% — 3월까지 연속 인상은 33.5%로 내렸다</title>
       <link>https://yecheukpan.kr/articles/fed-january-hike-odds-775-march-33-december-14-2026.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/fed-january-hike-odds-775-march-33-december-14-2026.html</guid>
@@ -54,6 +68,20 @@
       <category>금리 인상 전망</category>
       <category>미국 PPI</category>
       <category>연준 점도표</category>
+    </item>
+    <item>
+      <title>비트코인 4만7천 달러선 붕괴 — 4만8천 달러 위 확률 하루 만에 36%p 사라졌다</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-46768-december-14-2026-48000-odds-36-points-etf-inflow.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-46768-december-14-2026-48000-odds-36-points-etf-inflow.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>비트코인이 12월 14일 46,768달러로 밀리며 주말 내내 지키던 4만7,400~4만8,300달러 박스를 벗어났습니다. 12월 14일 4만8천 달러 위 확률은 8.5%로 하루 만에 36.0%포인트 빠졌고, 연말 4만5천 달러 아래 확률은 74.5%로 올랐습니다. 그런데 미국 현물 ETF에는 6주 만에 5억7,089만 달러가 들어왔습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 하락</category>
+      <category>비트코인 4만8천 달러</category>
+      <category>비트코인 ETF 순유입</category>
+      <category>비트코인 연말 전망</category>
+      <category>공포탐욕지수</category>
+      <category>이더리움 시세</category>
     </item>
     <item>
       <title>오라클 실적이 12월 15일 새벽에 나온다 — AI 자금줄을 검사하는 첫 관문</title>
