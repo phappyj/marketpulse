@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 08:34:12 +0900</lastBuildDate>
-    <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Mon, 14 Dec 2026 09:11:23 +0900</lastBuildDate>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -26,6 +26,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>코스피 5,165 반등 — 5.36% 급락 다음 날, 오전 수급이 가를 세 가지</title>
+      <link>https://yecheukpan.kr/articles/kospi-rebound-december-14-2026-536-crash-recovery-oracle-ppi.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-rebound-december-14-2026-536-crash-recovery-oracle-ppi.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>코스피가 12월 14일 오전 5,165.73으로 전 거래일보다 2.00% 올랐습니다. 5.36% 급락으로 5,064.32까지 밀린 뒤 첫 거래일입니다. 미국 필라델피아 반도체지수 4.24% 반등과 국제유가 6% 하락이 배경입니다. 외국인 수급과 오라클 실적 대기가 오후 방향을 가릅니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 반등</category>
+      <category>코스피 12월 14일</category>
+      <category>코스피 급락</category>
+      <category>외국인 순매도</category>
+      <category>SK하이닉스</category>
+      <category>삼성전자</category>
+    </item>
+    <item>
+      <title>1월 FOMC 인상 확률 77.5% — 3월까지 연속 인상은 33.5%로 내렸다</title>
+      <link>https://yecheukpan.kr/articles/fed-january-hike-odds-775-march-33-december-14-2026.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/fed-january-hike-odds-775-march-33-december-14-2026.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+      <description>1월 FOMC에서 기준금리를 0.25%포인트 더 올릴 확률이 77.5%로 한 주 만에 24.0%포인트 올랐습니다. 반대로 12월·1월·3월 연속 인상 확률은 33.5%로 5.0%포인트 내렸습니다. 1월 인상을 전제로 계산하면 3월 추가 인상 확률은 약 43%입니다. 이번 주 미국 생산자물가와 오라클 실적, G20이 다음 갈림길입니다.</description>
+      <category>경제·금리</category>
+      <category>1월 FOMC</category>
+      <category>연준 금리 인상</category>
+      <category>FOMC 인상 확률</category>
+      <category>금리 인상 전망</category>
+      <category>미국 PPI</category>
+      <category>연준 점도표</category>
     </item>
     <item>
       <title>오라클 실적이 12월 15일 새벽에 나온다 — AI 자금줄을 검사하는 첫 관문</title>
