@@ -3,11 +3,19 @@
   "yes": 1,
   "no": 0
  },
+ "auto-7277651": {
+  "yes": 0,
+  "no": 1
+ },
  "auto-7581272": {
   "yes": 0,
   "no": 1
  },
  "auto-1339767": {
+  "yes": 0,
+  "no": 1
+ },
+ "auto-7807928": {
   "yes": 0,
   "no": 1
  },
@@ -23,8 +31,12 @@
   "yes": 0,
   "no": 1
  },
- "kalshi-kxfeddecision-27jan-h25": {
+ "spacex-ipo": {
   "yes": 1,
+  "no": 0
+ },
+ "kalshi-kxfeddecision-27jan-h25": {
+  "yes": 2,
   "no": 0
  },
  "kalshi-kxbtcminy-27jan01-55000.00": {
@@ -43,6 +55,10 @@
   "yes": 1,
   "no": 0
  },
+ "auto-7488574": {
+  "yes": 1,
+  "no": 0
+ },
  "kalshi-kxethy-27jan0100-b1375": {
   "yes": 0,
   "no": 2
@@ -57,6 +73,10 @@
  },
  "lepen-france": {
   "yes": 4,
+  "no": 1
+ },
+ "kalshi-kxopenshare-26dec21-18.5": {
+  "yes": 0,
   "no": 1
  },
  "auto-4418549": {
@@ -77,7 +97,7 @@
  },
  "auto-7278027": {
   "yes": 1,
-  "no": 0
+  "no": 1
  },
  "kalshi-kxopenshare-26dec07-17.3": {
   "yes": 0,
@@ -96,7 +116,7 @@
   "no": 0
  },
  "fed-cuts-2026-zero": {
-  "yes": 2,
+  "yes": 3,
   "no": 0
  },
  "kalshi-kxgovtshutdown-26dec12": {
@@ -235,6 +255,10 @@
   "yes": 1,
   "no": 1
  },
+ "auto-7638677": {
+  "yes": 1,
+  "no": 0
+ },
  "fed-hike-hike-hike": {
   "yes": 1,
   "no": 1
@@ -243,9 +267,17 @@
   "yes": 3,
   "no": 0
  },
+ "kalshi-kxcpiyoy-26dec-t3.3": {
+  "yes": 0,
+  "no": 1
+ },
  "auto-7411764": {
   "yes": 0,
   "no": 1
+ },
+ "auto-7704666": {
+  "yes": 1,
+  "no": 0
  },
  "fed-another-hike": {
   "yes": 1,
@@ -270,6 +302,10 @@
  "kalshi-kxfed-27jan-t4.25": {
   "yes": 3,
   "no": 0
+ },
+ "kalshi-kxusairanagreement-27-27oct": {
+  "yes": 0,
+  "no": 1
  },
  "kalshi-kxpayrolls-26nov-t100000": {
   "yes": 1,
