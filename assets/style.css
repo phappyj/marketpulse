@@ -1131,6 +1131,24 @@ img, svg { vertical-align: middle; }
 }
 .ip-summary strong { color: var(--ink); font-weight: 800; }
 
+/* 이슈 상세 1클릭 투표 (assets/issue-vote.js) — 검색·SNS 유입이 홈으로 가지 않고 바로 투표 */
+.ip-vote {
+  margin: 14px 0 0; padding: 12px 14px 10px; background: #fff;
+  border: 1px solid var(--line); border-radius: 8px;
+}
+.ip-vote h2.src-lb { margin: 0; font-size: 12px; white-space: normal; }
+.ip-vote .vbtn { height: 46px; font-size: 14.5px; }
+.ip-vote .ip-small { margin: 8px 0 0; }
+
+/* 홈 이슈 목록 — JS 가 그리기 전·크롤러가 읽는 초기 HTML (scripts/build_issue_pages.py) */
+.pgrid-static { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pgrid-static li a {
+  display: flex; justify-content: space-between; gap: 10px; padding: 11px 13px;
+  background: #fff; border: 1px solid var(--line); border-radius: 8px;
+  color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 700;
+}
+.pgrid-static li b { flex: none; color: var(--yes); font-variant-numeric: tabular-nums; }
+
 .ip-facts { margin-top: 14px; }
 .ip-facts caption {
   text-align: left; font-size: 11px; color: var(--meta); padding-bottom: 4px;

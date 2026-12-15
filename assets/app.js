@@ -630,6 +630,9 @@
         state.tally[key] = { yes: Number(r.yes || 0), no: Number(r.no || 0) };
         state.mine[key] = r.my || choice;
         paintVote(key, true);
+        if (!prev && typeof window.gtag === "function") {
+          window.gtag("event", "vote_cast", { issue_key: key, choice: choice, page_type: "home" });
+        }
         if (prev && prev !== choice) toast("이미 참여한 투표입니다 · " + (prev === "yes" ? "YES" : "NO") + "로 집계됩니다", true);
       })
       .catch(function (e) {
