@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Tue, 15 Dec 2026 09:13:45 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 21:38:23 +0900</lastBuildDate>
     <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -40,6 +40,34 @@
       <category>외국인 순매도</category>
       <category>반도체 대형주</category>
       <category>코스피 5000</category>
+    </item>
+    <item>
+      <title>코스피 5,010.04 — 5,000선을 받치던 세 기둥이 같은 날 얇아졌다</title>
+      <link>https://yecheukpan.kr/articles/kospi-5010-december-15-2026-three-pillars-supply.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5010-december-15-2026-three-pillars-supply.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 15일 코스피가 2.36% 내린 5,010.04로 마감했습니다. 장중 4,899.99까지 밀려 11월 27일 이후 12거래일 만에 5,000선이 깨졌습니다. 외국인 2조8,034억 원 순매도(8거래일 연속)와 SK하이닉스 자사주 매입 종료, 개인 예탁금 감소가 같은 날 겹쳤습니다. 밤 22시 30분 미국 11월 PPI가 다음 관문입니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 5010</category>
+      <category>코스피 5000선</category>
+      <category>외국인 순매도 8거래일</category>
+      <category>SK하이닉스 자사주 종료</category>
+      <category>기타법인 순매수</category>
+      <category>투자자예탁금</category>
+    </item>
+    <item>
+      <title>비트코인 45,914달러 — 달러지수 106이 남은 16일의 바닥을 다시 계산했다</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-45914-december-15-2026-42500-odds-dollar-index.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-45914-december-15-2026-42500-odds-dollar-index.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>비트코인이 12월 15일 장중 43,600달러대까지 밀렸다가 45,914달러로 되돌아왔습니다. 달러지수가 2025년 3월 이후 처음 106을 넘고 중국 경기지표가 부진했습니다. 12월을 42,500달러 아래에서 마감할 확률은 58.4%(전일 대비 +11.3%p), 연말 40,000달러 아래는 35.4%로 집계됩니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 45914</category>
+      <category>비트코인 42000달러</category>
+      <category>비트코인 연말 40000달러</category>
+      <category>달러지수 106</category>
+      <category>김치프리미엄</category>
+      <category>이더리움 1250달러</category>
     </item>
     <item>
       <title>비트코인 45,706달러 — 연말 4만5천 달러 터치 88.5%, 좋은 뉴스는 고점이었다</title>
