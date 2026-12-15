@@ -1456,11 +1456,29 @@ def build_static_pages() -> None:
     except OSError as e:
         print(f"  ! 이슈 페이지 생성 실패: {e}", file=sys.stderr)
         return
+    # AI 에이전트용 요약 피드(api/today.json)와 RSS 도 같은 2시간 주기로 다시 만든다.
+    # 전에는 아티클을 발행할 때만 갱신돼 피드의 확률이 최대 반나절 늦었다.
+    # (llms.txt 는 today.json 을 '2시간마다 자동 갱신'이라고 안내한다.)
+    # 피드 빌더가 금칙어 검사 등으로 실패하면 기존 파일을 그대로 두고 계속한다.
+    extra = []
+    for name, out in (("build_api_feed.py", "api/today.json"), ("build_rss.py", "rss.xml")):
+        sp = Path(__file__).resolve().parent / name
+        if not sp.exists():
+            continue
+        try:
+            r = subprocess.run([sys.executable, str(sp)], cwd=str(ROOT), timeout=180)
+            if r.returncode == 0:
+                extra.append(out)
+            else:
+                print(f"  ! {name} 실패(코드 {r.returncode}) — 기존 {out} 유지", file=sys.stderr)
+        except (OSError, subprocess.SubprocessError) as e:
+            print(f"  ! {name} 실패: {e} — 기존 {out} 유지", file=sys.stderr)
+
     if os.environ.get("GITHUB_ACTIONS") == "true":
         try:
             # data/markets.json 은 일부러 스테이징하지 않는다. 워크플로우가 그 파일의
             # 변경 여부로 커밋 여부를 판단하므로, 미리 stage 하면 '변경 없음'으로 조기 종료된다.
-            paths = ["issues", "og", "sitemap.xml", "index.html"]
+            paths = ["issues", "og", "sitemap.xml", "index.html"] + extra
             if (ROOT / "data" / "vote_tally.json").exists():
                 paths.append("data/vote_tally.json")
             subprocess.run(["git", "add", "-A"] + paths, cwd=str(ROOT), check=True)

@@ -65,6 +65,7 @@ FRESH_TXT = {"Kalshi": SL.fresh("Kalshi"), "Polymarket": SL.fresh("Polymarket")}
 GA_ID = "G-D0QGKN71ZE"
 ADSENSE = "ca-pub-3318185141094112"
 SHARE_VER = "20261207sh1"          # assets/share.css · assets/share.js
+VOTE_VER = "20261216v1"            # assets/issue-vote.js (이슈 페이지 1클릭 투표)
 
 CAT_ICON = {"economy": "📉", "crypto": "🪙", "ai": "🤖", "global": "🌍"}
 CAT_LABEL = {"economy": "경제·금리", "crypto": "코인·금융", "ai": "AI·테크", "global": "글로벌"}
@@ -265,7 +266,7 @@ def render_redirect_stub(target: str, label: str) -> str:
 <meta http-equiv="refresh" content="0; url={href}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=20261207w2">
+<link rel="stylesheet" href="/assets/style.css?v=20261216v1">
 <!-- Google tag (gtag.js) — GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -369,11 +370,13 @@ def head(title: str, desc: str, canonical: str, og_type: str = "article",
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261207w2">
+<link rel="stylesheet" href="/assets/style.css?v=20261216v1">
 <link rel="stylesheet" href="/assets/share.css?v={SHARE_VER}">
 <script src="/assets/share.js?v={SHARE_VER}" defer></script>
 <script src="/assets/embed.js?v=20261128emb" defer></script>
 <script src="/assets/issue-live.js?v=20261203live2" defer></script>
+<script src="/assets/config.js?v=20261128emb" defer></script>
+<script src="/assets/issue-vote.js?v={VOTE_VER}" defer></script>
 <script type="application/ld+json">
 {extra_ld}
 </script>
@@ -763,6 +766,18 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
 
       <p class="ip-summary">{summary_line(it)}</p>
 
+      <section class="ip-vote" data-yp-vote="{E(str(it["key"]))}" aria-labelledby="ip-vote-t">
+        <div class="vote-hd">
+          <h2 id="ip-vote-t" class="src-lb user">🇰🇷 예측판 유저 투표 — 당신의 판단은?</h2>
+          <span class="st" data-yp-vote-st><span class="emp">불러오는 중…</span></span>
+        </div>
+        <div class="vote-row" role="group" aria-label="예측판 유저 투표">
+          <button type="button" class="vbtn yes" data-choice="yes" aria-pressed="false">👍 YES 간다</button>
+          <button type="button" class="vbtn no" data-choice="no" aria-pressed="false">👎 NO 꺾인다</button>
+        </div>
+        <p class="ip-small" data-yp-vote-msg>가입 없이 한 번 누르면 끝입니다. 위 시장 확률과 별개로 한국 방문자 의견만 따로 모읍니다.</p>
+      </section>
+
 {sh_bar}
 
       <table class="ip-facts">
@@ -834,7 +849,7 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
       </div>
 
       <p class="ip-actions">
-        <a class="btn primary" href="/#/live">홈에서 이 확률에 투표하기 👍👎</a>
+        <a class="btn primary" href="/#/live">홈에서 다른 이슈 보기</a>
         <a class="btn" href="/articles/">확률 리포트 전체</a>
         <a class="btn ghost" href="/issues/">이슈 전체 목록</a>
       </p>
@@ -1119,7 +1134,31 @@ def issue_report_map(items: list) -> str:
             '<!-- ISSUE_REPORTS_JSON_END -->')
 
 
-def sync_index_home(items: list) -> None:
+def home_grid_static(items: list, slug_map: dict, data: dict) -> str:
+    """홈 이슈 목록의 초기 HTML — JS 가 그리기 전, 그리고 JS 를 돌리지 않는 검색·AI 크롤러용.
+
+    assets/app.js 가 데이터를 받으면 #grid 안을 통째로 카드로 바꾸므로 화면에는 잠깐만 보인다.
+    이 블록이 없으면 크롤러가 읽는 홈에는 확률이 하나도 없고 '불러오는 중…'만 남는다.
+    """
+    rows = []
+    for it in items:
+        slug = slug_map.get(it["key"])
+        if not slug:
+            continue
+        rows.append(
+            f'<li><a href="issues/{E(slug)}.html"><span>{E(pretty_title(it.get("title", "")))}</span>'
+            f'<b>YES {num1(float(it.get("yes") or 0))}%</b></a></li>'
+        )
+    label = data.get("updated_label") or ""
+    return (
+        '<!-- HOME_GRID_START -->'
+        f'<p class="ip-small">시장 확률 기준 {E(label)} · 이슈 {len(rows)}개</p>'
+        '<ul class="pgrid-static">' + "".join(rows) + '</ul>'
+        '<!-- HOME_GRID_END -->'
+    )
+
+
+def sync_index_home(items: list, slug_map: dict | None = None, data: dict | None = None) -> None:
     """index.html 의 홈 안쪽 블록(리포트 띠·목록·모달 JSON)을 지금 데이터로 다시 쓴다.
 
     홈은 손으로 관리하는 파일이지만, 2시간마다 도는 이 스크립트가 마커 사이만
@@ -1134,7 +1173,9 @@ def sync_index_home(items: list) -> None:
         ("<!-- HOME_REPORTS_START -->", "<!-- HOME_REPORTS_END -->", home_reports_strip(items), "리포트 띠"),
         ("<!-- HOME_READS_START -->", "<!-- HOME_READS_END -->", home_reads_block(items, len(items)), "리포트 블록"),
         ("<!-- ISSUE_REPORTS_JSON_START -->", "<!-- ISSUE_REPORTS_JSON_END -->", issue_report_map(items), "모달 JSON"),
-    ):
+    ) + ((("<!-- HOME_GRID_START -->", "<!-- HOME_GRID_END -->",
+           home_grid_static(items, slug_map, data), "이슈 목록 초기 HTML"),)
+         if slug_map is not None and data is not None else ()):
         new_doc, ok = _replace_block(doc, start, end, new)
         if not ok:
             print(f"  ! index.html 마커를 찾지 못했습니다 — {name}", file=sys.stderr)
@@ -1142,6 +1183,13 @@ def sync_index_home(items: list) -> None:
         if new_doc != doc:
             changed.append(name)
         doc = new_doc
+    # 첫 화면 '갱신' 시각 — JS 가 바로 덮어쓰지만, 크롤러가 읽는 초기 HTML 에도 기준 시각을 남긴다.
+    if data is not None and data.get("updated_label"):
+        new_doc, n = re.subn(r'(<b id="updated-at">)[^<]*(</b>)',
+                             lambda m: m.group(1) + E(data["updated_label"]) + m.group(2), doc, count=1)
+        if n and new_doc != doc:
+            changed.append("갱신 시각")
+            doc = new_doc
     if changed:
         INDEX_PATH.write_text(doc, encoding="utf-8")
         print(f"  · index.html 갱신 — {', '.join(changed)}")
@@ -1290,7 +1338,7 @@ def main() -> int:
     # 이슈별 OG 이미지 + index.html 초기 문구의 이슈 수 동기화
     build_og_images(items, slug_map, data)
     sync_index_count(len(items))
-    sync_index_home(items)
+    sync_index_home(items, slug_map, data)
 
     # 사라진 이슈 페이지 정리 — 지우지 않고 "새 주소로 이동" 안내 페이지로 바꾼다.
     # (검색엔진·블로그·X에 남은 구 주소가 404가 되지 않도록)
