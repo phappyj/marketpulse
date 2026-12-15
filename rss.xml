@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 21:39:45 +0900</lastBuildDate>
-    <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Tue, 15 Dec 2026 09:13:45 +0900</lastBuildDate>
+    <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -26,6 +26,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>SK하이닉스 20조 자사주 매입 오늘 종료 — 하루 8,000억이 사라지는 코스피</title>
+      <link>https://yecheukpan.kr/articles/sk-hynix-buyback-end-december-15-2026-kospi-supply-gap.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/sk-hynix-buyback-end-december-15-2026-kospi-supply-gap.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>SK하이닉스가 12월 15일로 20조 원 규모 자사주 매입을 마칩니다. 1,480만주·18조2,723억 원으로 계획 물량의 99.2%를 채웠고, 하루 8,000억 원대 확정 매수가 사라집니다. 12월 기타법인 순매수 9조2,000억 원의 95%가 이 종목이었습니다. 코스피는 15일 오전 5,078.11(−1.04%)로 출발했습니다.</description>
+      <category>경제·금리</category>
+      <category>SK하이닉스 자사주</category>
+      <category>코스피 수급</category>
+      <category>기타법인 순매수</category>
+      <category>외국인 순매도</category>
+      <category>반도체 대형주</category>
+      <category>코스피 5000</category>
+    </item>
+    <item>
+      <title>비트코인 45,706달러 — 연말 4만5천 달러 터치 88.5%, 좋은 뉴스는 고점이었다</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-45706-december-15-2026-45000-touch-905-long-liquidation.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-45706-december-15-2026-45000-touch-905-long-liquidation.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+      <description>비트코인이 12월 15일 45,706달러로 24시간 전보다 4% 가까이 밀렸습니다. 11월 소비자물가가 5개월 만에 하락한 12월 10일의 50,425달러가 이번 달 고점이었고, 이후 5일 동안 9.4% 빠졌습니다. 연말까지 4만5,000달러를 터치할 확률은 하루 만에 24.1%포인트 오른 88.5%, 24시간 롱 청산은 2억6,200만 달러로 전체의 92.7%입니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 하락</category>
+      <category>비트코인 4만5천 달러</category>
+      <category>롱 청산</category>
+      <category>비트코인 연말 전망</category>
+      <category>OCC 스테이블코인</category>
+      <category>공포탐욕지수</category>
     </item>
     <item>
       <title>코스피 5,165 반등 — 5.36% 급락 다음 날, 오전 수급이 가를 세 가지</title>
