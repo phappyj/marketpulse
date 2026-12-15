@@ -641,7 +641,10 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
     title = pretty_title(it.get("title", ""))
     yes, no = float(it.get("yes") or 0), float(it.get("no") or 0)
     canonical = f"{SITE}/issues/{slug}.html"
-    og_url = f"{SITE}/og/{slug}.png"
+    # OG 이미지는 확률·기준 시각이 바뀌면 내용도 바뀐다. URL 끝에 버전을 붙여 두면
+    # SNS가 같은 URL의 옛 이미지를 캐시해 본문과 다른 숫자를 보여 주는 일이 없다.
+    og_stamp = re.sub(r"[^0-9]", "", data.get("updated_at") or "")[:12]
+    og_url = f"{SITE}/og/{slug}.png?v={og_stamp or num1(yes)}"
     updated_day = (data.get("updated_at") or "")[:10]
 
     page_title = f"{title} — 시장 확률 {num1(yes)}% | 예측판"
