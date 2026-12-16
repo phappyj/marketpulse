@@ -43,6 +43,7 @@ try:  # 주제별 참고 자산(코인·국내주·미국주) 표
 except Exception:  # noqa: BLE001
     asset_refs = None
 import issue_history  # noqa: E402  (data/issue_history.json — 이슈별 하루 한 점 확률 기록)
+import issue_families as FAM  # noqa: E402  (같은 주제 이슈 묶음 · 이슈별 고유 문장)
 DATA_PATH = ROOT / "data" / "markets.json"
 ISSUES_DIR = ROOT / "issues"
 OG_DIR = ROOT / "og"
@@ -267,7 +268,7 @@ def render_redirect_stub(target: str, label: str) -> str:
 <meta http-equiv="refresh" content="0; url={href}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=20261216h1">
+<link rel="stylesheet" href="/assets/style.css?v=20261216h2">
 <!-- Google tag (gtag.js) — GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -371,7 +372,7 @@ def head(title: str, desc: str, canonical: str, og_type: str = "article",
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261216h1">
+<link rel="stylesheet" href="/assets/style.css?v=20261216h2">
 <link rel="stylesheet" href="/assets/share.css?v={SHARE_VER}">
 <script src="/assets/share.js?v={SHARE_VER}" defer></script>
 <script src="/assets/embed.js?v=20261128emb" defer></script>
@@ -514,7 +515,6 @@ def flow_section(it: dict, pts: list) -> str:
     val_row = "".join(f"<td>{num1(v) + '%' if v is not None else '—'}</td>" for _, v in cells)
     dl = days_left(it.get("end_date", ""))
     deadline = f"마감은 {E(end_kr(it.get('end_date', '')))}" + (f"({E(dl)})" if dl else "") + "입니다."
-    vol = (f"24시간 거래량 {vol_txt(it.get('volume_24h'), it)}, 누적 {vol_txt(it.get('volume_total'), it)}.")
     sent = history_sentence(pts)
     rec = ""
     if len(pts) >= 2:
@@ -532,9 +532,8 @@ def flow_section(it: dict, pts: list) -> str:
           <thead><tr>{head_row}</tr></thead>
           <tbody><tr>{val_row}</tr></tbody>
         </table>
-        <p>{E(sent) + ' ' if sent else ''}{deadline} {E(vol)}</p>{rec}
-        <p class="ip-small">이전 시점 값은 지금 확률에서 해당 기간 변동폭을 뺀 값입니다. 숫자를 읽는 법은
-          <a href="/about.html">서비스 소개</a>에 정리해 두었습니다.</p>
+        <p>{E(sent) + ' ' if sent else ''}{deadline}</p>{rec}
+        <p class="ip-small"><a href="/about.html">숫자 읽는 법</a></p>
       </section>
 """
 
@@ -621,13 +620,26 @@ def embed_section(it: dict, slug: str) -> str:
 """
 
 
-def related_pick(items: list, cur: dict, same_cat: int = 4, other_cat: int = 4):
-    """같은 카테고리 우선 + 다른 카테고리에서 거래량 순으로 내부 링크 후보를 고른다."""
-    rest = [x for x in items if x.get("key") != cur.get("key")]
+def _rotate(lst: list, key: str, pool: int = 8) -> list:
+    """거래량 상위 pool개 안에서 이슈 key 로 시작점을 돌린다(형제 페이지끼리 목록이 똑같지 않게)."""
+    top, rest = lst[:pool], lst[pool:]
+    if not top:
+        return lst
+    off = sum(ord(c) for c in str(key)) % len(top)
+    return top[off:] + top[:off] + rest
+
+
+def related_pick(items: list, cur: dict, same_cat: int = 3, other_cat: int = 3,
+                 exclude: set | None = None):
+    """같은 카테고리 우선 + 다른 카테고리에서 거래량 순으로 내부 링크 후보를 고른다.
+    exclude(같은 묶음 이슈)는 묶음 문단·묶음 페이지에서 이미 이어지므로 뺀다."""
+    exclude = exclude or set()
+    rest = [x for x in items if x.get("key") != cur.get("key") and x.get("key") not in exclude]
     same = [x for x in rest if x.get("category") == cur.get("category")]
     same.sort(key=lambda x: -(float(x.get("volume_24h") or 0)))
     others = [x for x in rest if x.get("category") != cur.get("category")]
     others.sort(key=lambda x: -(float(x.get("volume_24h") or 0)))
+    same, others = _rotate(same, cur.get("key")), _rotate(others, cur.get("key"))
     picked, seen = [], set()
     for group, limit in ((same, same_cat), (others, other_cat)):
         n = 0
@@ -646,7 +658,8 @@ def related_pick(items: list, cur: dict, same_cat: int = 4, other_cat: int = 4):
 # ---------------------------------------------------------------------------
 # 이슈 상세 페이지
 # ---------------------------------------------------------------------------
-def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict | None = None) -> str:
+def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict | None = None,
+                 fam_groups: dict | None = None) -> str:
     slug = slug_map[it["key"]]
     cat = it.get("category", "")
     cat_label = CAT_LABEL.get(cat, "기타")
@@ -693,7 +706,10 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
         ],
     }
 
-    same, others = related_pick(items, it)
+    fam = FAM.family_of(it)
+    members = (fam_groups or {}).get(fam) or []
+    fam_keys = {m["key"] for m in members}
+    same, others = related_pick(items, it, exclude=fam_keys)
     same_html = "\n        ".join(
         issue_card_row(x, slug_map[x["key"]]) for x in same if x["key"] in slug_map
     ) or "<li>해당 카테고리에 다른 이슈가 없습니다.</li>"
@@ -712,20 +728,51 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
                 live_attr = (f' data-live-src="live" data-live-{attr}="{E(str(value))}"')
                 break
 
-    auto_note = (
-        '<p class="ip-small">이 항목은 공개 마켓 중 거래량이 큰 이슈를 자동으로 골라 실은 것입니다. '
-        '해설은 자동으로 생성되며, 원문 질문을 함께 확인하시길 권합니다.</p>'
-        if it.get("auto") else ""
-    )
+    pts = issue_history.points(hist or {}, it["key"])
+    src = source_of(it)
+
+    # 이슈 배경 · 관전 포인트 — 큐레이션 문장이 없으면 이 이슈 숫자로 쓴다
+    #   (자동 선정 이슈마다 같은 안내문이 붙어 페이지끼리 거의 같아지는 것을 막는다)
+    explain = it.get("explain") or ""
+    if FAM.is_generic(explain, FAM.GENERIC_EXPLAIN):
+        explain = FAM.data_background(it, SL.label(src))
+    watch = it.get("watch") or ""
+    if FAM.is_generic(watch, FAM.GENERIC_WATCH):
+        watch = FAM.data_watch(it, pts)
+    watch_sec = (f"""
+      <section class="ip-sec">
+        <h2>관전 포인트</h2>
+        <p>{E(watch)}</p>
+      </section>""" if watch else "")
+    kind_label, kind_text = FAM.question_kind(it)
+    auto_tag = '<span>자동 선정 이슈</span>' if it.get("auto") else ""
+
+    # 같은 묶음(가족) 문단 — 이 질문이 묶음 안에서 어디쯤인지 이 이슈 숫자로
+    fam_sec = ""
+    if members:
+        fid = fam
+        fam_sec = f"""
+      <section class="ip-sec" id="family">
+        <h2>같은 주제의 다른 질문과 비교</h2>
+        <p>{E(FAM.compare_sentence(it, members))}</p>
+        <p><a href="/issues/{FAM.group_slug(fid)}.html">{E(FAM.FAMILY_BY_ID[fid][2])} — 질문 {len(members)}개를 한 표로 보기 →</a></p>
+      </section>"""
 
     # 주제와 같이 움직이는 참고 자산(코인·국내주·미국주) — 투자 권유 아님 표
+    #   같은 묶음 이슈는 묶음 페이지에 표를 한 번만 싣고, 여기서는 한 줄로 잇는다.
     ref_section = ""
-    if asset_refs is not None:
+    if members:
+        ref_section = f"""
+      <section class="ip-sec" id="ref-assets">
+        <h2>참고 자산 <span class="ref-badge">투자 권유 아님</span></h2>
+        <p>같은 뉴스에 함께 반응하는 코인·국내주·미국주 표는
+          <a href="/issues/{FAM.group_slug(fam)}.html#ref-assets">{E(FAM.FAMILY_BY_ID[fam][2])}</a>에 모아 두었습니다.</p>
+      </section>"""
+    elif asset_refs is not None:
         ref_text = " ".join(str(it.get(k) or "") for k in
                             ("title", "question", "event_title", "explain", "watch"))
         ref_section = asset_refs.render(ref_text, cat, title=title)
 
-    src = source_of(it)
     fresh = FRESH_TXT.get(src, SL.fresh(src))
     fresh_cls = SL.cls(src)
     reports_sec = reports_section(it)
@@ -754,6 +801,7 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
           <span>마감 <b>{E(end_kr(it.get("end_date", "")))}</b>{f' · {E(dl)}' if dl else ''}</span>
           <span>데이터 기준 <b data-live-basis>{E(data.get("updated_label") or "")}</b></span>
           <span>출처 <b>{E(SL.label(src))}</b> · {E(fresh)}</span>
+          {auto_tag}
         </p>
       </header>
 
@@ -790,20 +838,14 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
 
 {sh_bar}
 
-{flow_section(it, issue_history.points(hist or {}, it['key']))}
+{flow_section(it, pts)}
 
       <section class="ip-sec">
         <h2>이슈 배경</h2>
-        <p>{E(it.get("explain") or "공개 마켓 데이터를 바탕으로 정리한 이슈입니다.")}</p>
+        <p>{E(explain or "공개 마켓 데이터를 바탕으로 정리한 이슈입니다.")}</p>
       </section>
-
-      <section class="ip-sec">
-        <h2>관전 포인트</h2>
-        <p>{E(it.get("watch") or "확률 변화 폭과 거래량을 함께 보면 시장 참가자들의 기대가 얼마나 빠르게 바뀌는지 가늠할 수 있습니다.")}</p>
-        {auto_note}
-      </section>
-
-{ref_section}
+{watch_sec}
+{fam_sec}
 
       <section class="ip-sec">
         <h2>원문 질문 · 판정 기준</h2>
@@ -811,7 +853,10 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
           <p lang="en">{E(it.get("question") or "")}</p>
           {f'<p class="ip-opt">선택지 · {E(it.get("option"))}</p>' if it.get("option") else ''}
         </blockquote>
+        {f'<p><b>판정 방식 · {E(kind_label)}</b> — {E(kind_text)}</p>' if kind_label else ''}
       </section>
+
+{ref_section}
 
 {reports_sec}
 
@@ -981,6 +1026,165 @@ def render_ended(key: str, slug: str, ent: dict, items: list, slug_map: dict, da
 
 
 # ---------------------------------------------------------------------------
+# 같은 주제 묶음 페이지(/issues/group-*.html) — 비슷한 질문을 한 표로
+# ---------------------------------------------------------------------------
+def group_observations(members: list) -> list:
+    """묶음 전체를 보고 이 묶음 숫자로만 쓴 관찰 문장 몇 개."""
+    out = []
+    ranked = sorted(members, key=lambda m: -(float(m.get("yes") or 0)))
+    hi, lo = ranked[0], ranked[-1]
+    out.append(f"YES 확률이 가장 높은 질문은 '{pretty_title(hi.get('title', '')).rstrip('?')}' {num1(hi.get('yes'))}%, "
+               f"가장 낮은 질문은 '{pretty_title(lo.get('title', '')).rstrip('?')}' {num1(lo.get('yes'))}%입니다.")
+    movers = [m for m in members if m.get("change_24h") is not None]
+    if movers:
+        mv = max(movers, key=lambda m: abs(float(m.get("change_24h") or 0)))
+        if abs(float(mv.get("change_24h") or 0)) >= 1:
+            out.append(f"최근 24시간 동안 가장 크게 움직인 질문은 '{pretty_title(mv.get('title', '')).rstrip('?')}'로 "
+                       f"{delta_txt(mv.get('change_24h'))}입니다.")
+    # 같은 기준선을 두 출처가 함께 다루는 경우 — 출처 간 차이
+    seen = set()
+    for a in members:
+        for b in members:
+            if a["key"] >= b["key"] or (a["key"], b["key"]) in seen:
+                continue
+            ta, tb = FAM.threshold(a), FAM.threshold(b)
+            if ta is None or tb is None or abs(ta - tb) > 1e-6 or FAM.asset_of(a) != FAM.asset_of(b):
+                continue
+            if source_of(a) == source_of(b) or str(a.get("end_date"))[:7] != str(b.get("end_date"))[:7]:
+                continue
+            seen.add((a["key"], b["key"]))
+            gap = abs(float(a.get("yes") or 0) - float(b.get("yes") or 0))
+            out.append(f"'{pretty_title(a.get('title', '')).rstrip('?')}'와 '{pretty_title(b.get('title', '')).rstrip('?')}'는 "
+                       f"거의 같은 질문인데 출처에 따라 {num1(gap)}%p 차이가 납니다.")
+    # 같은 자산·같은 방향(도달형)의 기준선 사다리
+    touch = [m for m in members if FAM.question_kind(m)[0] == "도달형" and FAM.threshold(m) is not None]
+    by_asset: dict = {}
+    for m in touch:
+        by_asset.setdefault(FAM.asset_of(m) or "기타", []).append(m)
+    for asset, ms in by_asset.items():
+        if len(ms) < 2:
+            continue
+        ms.sort(key=lambda m: -float(FAM.threshold(m) or 0))
+        steps = " → ".join(f"${FAM.threshold(m):,.0f} {num1(m.get('yes'))}%" for m in ms)
+        out.append(f"{'비트코인' if asset == 'BTC' else '이더리움' if asset == 'ETH' else asset} 도달형 질문을 기준선 순으로 놓으면 "
+                   f"{steps}입니다. 기간이 서로 달라 기준선이 낮다고 확률이 꼭 낮지는 않습니다.")
+    ends = sorted(members, key=lambda m: str(m.get("end_date") or "9999"))
+    out.append(f"가장 먼저 마감하는 질문은 '{pretty_title(ends[0].get('title', '')).rstrip('?')}'"
+               f"({end_kr(ends[0].get('end_date', ''))})입니다.")
+    return out
+
+
+def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
+    _, name, page_h1, intro = FAM.FAMILY_BY_ID[fid]
+    slug = FAM.group_slug(fid)
+    canonical = f"{SITE}/issues/{slug}.html"
+    page_title = f"{page_h1} — 시장 확률 {len(members)}개 | 예측판"
+    desc = (f"{name} 관련 시장 확률 질문 {len(members)}개를 한 표로 모았습니다. "
+            "기준선·마감·판정 방식별 YES 확률과 24시간 변동을 비교합니다.")
+    ms = sorted(members, key=lambda m: -(float(m.get("yes") or 0)))
+    rows = []
+    for m in ms:
+        kl, _ = FAM.question_kind(m)
+        rows.append(
+            f'<tr><th><a href="/issues/{slug_map[m["key"]]}.html">{E(pretty_title(m.get("title", "")))}</a></th>'
+            f'<td>{num1(m.get("yes"))}%</td><td>{E(delta_txt(m.get("change_24h")))}</td>'
+            f'<td>{E(short_date(m.get("end_date", "")))}</td><td>{E(kl or "—")}</td>'
+            f'<td>{E(SL.tag(source_of(m)))}</td></tr>')
+    obs = "".join(f"<li>{E(x)}</li>" for x in group_observations(members))
+    kinds = []
+    for kl in dict.fromkeys(FAM.question_kind(m)[0] for m in members):
+        if kl:
+            kinds.append(f"<li><b>{E(kl)}</b> — {E(FAM.KIND_TEXT[kl])}</li>")
+    ref_section = ""
+    if asset_refs is not None:
+        txt = " ".join(" ".join(str(m.get(k) or "") for k in ("title", "question", "event_title")) for m in members)
+        ref_section = asset_refs.render(txt, members[0].get("category", ""), title=page_h1)
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage", "@id": canonical, "url": canonical, "name": page_title,
+        "headline": page_h1, "description": desc, "inLanguage": "ko-KR",
+        "dateModified": data.get("updated_at") or "",
+        "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE + "/"},
+        "mainEntity": {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/issues/{slug_map[m['key']]}.html",
+             "name": pretty_title(m.get("title", ""))} for i, m in enumerate(ms)]},
+    }
+    body = f"""
+<main class="wrap">
+  <nav class="ip-crumb" aria-label="페이지 위치">
+    <a href="/">예측판 홈</a><span aria-hidden="true">›</span><a href="/issues/">이슈 전체</a>
+    <span aria-hidden="true">›</span><em>주제 모아보기</em>
+  </nav>
+
+  <article class="page ip-page">
+    <div class="page-in">
+      <header class="ip-head">
+        <h1>{E(page_h1)}</h1>
+        <p class="ip-meta-line">
+          <span>질문 <b>{len(members)}개</b></span>
+          <span>데이터 기준 <b>{E(data.get("updated_label") or "")}</b></span>
+        </p>
+      </header>
+
+      <p>{E(intro)}</p>
+
+      <section class="ip-sec">
+        <h2>질문별 확률 한눈에 보기</h2>
+        <div class="ref-wrap">
+        <table class="ip-hist ip-group">
+          <caption>{E(name)} 질문 — YES 확률 높은 순</caption>
+          <thead><tr><th>질문</th><th>YES</th><th>24시간</th><th>마감</th><th>판정 방식</th><th>출처</th></tr></thead>
+          <tbody>{"".join(rows)}</tbody>
+        </table>
+        </div>
+      </section>
+
+      <section class="ip-sec">
+        <h2>이 묶음에서 읽히는 것</h2>
+        <ul class="ip-list">{obs}</ul>
+      </section>
+
+      <section class="ip-sec">
+        <h2>판정 방식 차이</h2>
+        <p>비슷해 보여도 질문마다 YES를 판정하는 방식이 다릅니다. 숫자를 비교하기 전에 아래 차이를 먼저 보세요.</p>
+        <ul class="ip-list">{"".join(kinds)}</ul>
+      </section>
+
+{ref_section}
+
+      <div class="ip-note">
+        <p>정보 제공용 페이지이며 베팅·거래 기능이나 외부 시장 링크는 없습니다. 본문 수치는
+          {E(data.get("updated_label") or "")} 기준입니다. <a href="/disclaimer.html">면책 고지</a></p>
+      </div>
+
+      <p class="ip-actions">
+        <a class="btn primary" href="/issues/">이슈 전체 목록</a>
+        <a class="btn" href="/#/live">홈에서 실시간 확률 보기</a>
+      </p>
+    </div>
+  </article>
+</main>
+"""
+    return head(page_title, desc, canonical, "website", json.dumps(ld, ensure_ascii=False, indent=2)) + body + FOOT
+
+
+def groups_hub_block(fam_groups: dict) -> str:
+    if not fam_groups:
+        return ""
+    rows = "\n        ".join(
+        f'<li><a href="/issues/{FAM.group_slug(fid)}.html"><span class="ip-r-t">{E(FAM.FAMILY_BY_ID[fid][2])}</span>'
+        f'<span class="ip-r-v">질문 {len(ms)}개</span></a></li>'
+        for fid, ms in fam_groups.items())
+    return f"""
+      <section class="ip-sec">
+        <h2>주제별 모아보기 <span class="ip-cnt">{len(fam_groups)}개</span></h2>
+        <ul class="ip-related">
+        {rows}
+        </ul>
+      </section>"""
+
+
+# ---------------------------------------------------------------------------
 # 이슈 허브(/issues/)
 # ---------------------------------------------------------------------------
 def ended_hub_block(ended: list) -> str:
@@ -999,7 +1203,8 @@ def ended_hub_block(ended: list) -> str:
       </section>"""
 
 
-def render_hub(items: list, data: dict, slug_map: dict, ended: list | None = None) -> str:
+def render_hub(items: list, data: dict, slug_map: dict, ended: list | None = None,
+               fam_groups: dict | None = None) -> str:
     canonical = f"{SITE}/issues/"
     title = "이슈 전체 — 금리·코인·AI·글로벌 시장 확률 목록 | 예측판"
     desc = (
@@ -1049,8 +1254,9 @@ def render_hub(items: list, data: dict, slug_map: dict, ended: list | None = Non
       </header>
 
       <p>금리·코인·AI·글로벌 이슈마다 해외 공개 예측 데이터(글로벌 예측시장 참가자들이 매긴 값)의 YES 확률과 24시간 변동을 정리했습니다.
-        이슈를 누르면 배경 해설, 1주·1개월 변화, 거래량·마감일, 원문 질문까지 담은 상세 페이지로 이동합니다.
+        이슈를 누르면 배경 해설, 1주·1개월 변화, 마감일, 원문 질문까지 담은 상세 페이지로 이동합니다.
         홈(<a href="/">yecheukpan.kr</a>)에서는 같은 이슈를 1분 단위 실시간 확률과 한줄 투표로 볼 수 있습니다.</p>
+      {groups_hub_block(fam_groups or {})}
       {"".join(blocks)}
       {ended_hub_block(ended or [])}
 
@@ -1398,7 +1604,8 @@ def sync_index_count(count: int) -> None:
 # ---------------------------------------------------------------------------
 # sitemap.xml
 # ---------------------------------------------------------------------------
-def render_sitemap(items: list, data: dict, slug_map: dict, ended: list | None = None) -> str:
+def render_sitemap(items: list, data: dict, slug_map: dict, ended: list | None = None,
+                   fam_groups: dict | None = None) -> str:
     last = (data.get("updated_at") or "")[:10] or date.today().isoformat()
     urls = [
         (SITE + "/", "hourly", "1.0", last),
@@ -1411,6 +1618,8 @@ def render_sitemap(items: list, data: dict, slug_map: dict, ended: list | None =
     ]
     for x in items:
         urls.append((f"{SITE}/issues/{slug_map[x['key']]}.html", "hourly", "0.8", last))
+    for fid in fam_groups or {}:
+        urls.append((f"{SITE}/issues/{FAM.group_slug(fid)}.html", "hourly", "0.7", last))
     for _, slug, ent in ended or []:
         urls.append((f"{SITE}/issues/{slug}.html", "monthly", "0.5", (ent["points"][-1][0] or "")[:10]))
 
@@ -1494,24 +1703,29 @@ def main() -> int:
     # 이슈별 하루 기록 — 지금 값을 더하고(드라이런이 아니면 저장), 마감된 이슈를 고른다.
     hist = issue_history.record(issue_history.load(), data, slug_map)
     ended = ended_issues(hist, {it["key"] for it in items}, set(slug_map.values()))
+    fam_groups = {f: [m for m in ms if m["key"] in slug_map] for f, ms in FAM.groups(items).items()}
 
     if args.sitemap_only:
-        sitemap = render_sitemap(items, data, slug_map, ended)
+        sitemap = render_sitemap(items, data, slug_map, ended, fam_groups)
         if args.dry_run:
             print("(dry-run: sitemap.xml 을 쓰지 않았습니다)")
             return 0
         SITEMAP_PATH.write_text(sitemap, encoding="utf-8")
         n_art = len(articles_lib.sitemap_entries()) if articles_lib is not None else 0
-        print(f"  → sitemap.xml ({len(items) + len(ended) + 6 + n_art}개 URL, 아티클 {n_art}개 포함)")
+        print(f"  → sitemap.xml ({len(items) + len(ended) + len(fam_groups) + 6 + n_art}개 URL, 아티클 {n_art}개 포함)")
         return 0
 
-    pages = {f"{slug_map[it['key']]}.html": render_issue(it, items, data, slug_map, hist) for it in items}
+    pages = {f"{slug_map[it['key']]}.html": render_issue(it, items, data, slug_map, hist, fam_groups)
+             for it in items}
     for key, slug, ent in ended:
         pages[f"{slug}.html"] = render_ended(key, slug, ent, items, slug_map, data)
-    pages["index.html"] = render_hub(items, data, slug_map, ended)
-    sitemap = render_sitemap(items, data, slug_map, ended)
+    for fid, ms in fam_groups.items():
+        pages[f"{FAM.group_slug(fid)}.html"] = render_group(fid, ms, data, slug_map)
+    pages["index.html"] = render_hub(items, data, slug_map, ended, fam_groups)
+    sitemap = render_sitemap(items, data, slug_map, ended, fam_groups)
 
-    print(f"이슈 {len(items)}개 + 마감 기록 {len(ended)}개 → 페이지 {len(pages)}개 (+ sitemap.xml)")
+    print(f"이슈 {len(items)}개 + 마감 기록 {len(ended)}개 + 주제 묶음 {len(fam_groups)}개 "
+          f"→ 페이지 {len(pages)}개 (+ sitemap.xml)")
     for it in items:
         print(f"  - issues/{slug_map[it['key']]}.html  ← {it.get('title')}")
 
@@ -1579,7 +1793,7 @@ def main() -> int:
 
     SITEMAP_PATH.write_text(sitemap, encoding="utf-8")
     n_art = len(articles_lib.sitemap_entries()) if articles_lib is not None else 0
-    print(f"  → sitemap.xml ({len(items) + len(ended) + 6 + n_art}개 URL, 아티클 {n_art}개 포함)")
+    print(f"  → sitemap.xml ({len(items) + len(ended) + len(fam_groups) + 6 + n_art}개 URL, 아티클 {n_art}개 포함)")
     return 0
 
 

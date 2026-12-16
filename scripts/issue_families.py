@@ -1,0 +1,276 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+예측판 — 같은 주제의 이슈 묶음(가족)과 이슈별 고유 문장
+=====================================================
+
+자동으로 고른 이슈는 같은 주제(비트코인 가격 기준선, GPU 임대 시세 등)가 여러 개
+동시에 올라오기 쉽다. 페이지마다 같은 안내문이 붙으면 서로 거의 같은 페이지가 되므로
+이 모듈은 다음을 만든다.
+
+- family_of(it)        : 이슈가 속한 묶음 id (없으면 None)
+- groups(items)        : 진행 중 이슈가 2개 이상인 묶음만 {id: [이슈…]}
+- question_kind(it)    : 판정 방식(도달형·평균형·마감가형·유지형·시점형) 한 줄
+- compare_sentence(..) : 같은 묶음 안에서 이 이슈의 위치를 이 이슈 숫자로 쓴 문장
+- data_watch(it, pts)  : 큐레이션 해설이 없는 이슈의 '관전 포인트'를 이 이슈 데이터로
+- data_background(it)  : 큐레이션 배경이 없는 이슈의 '이슈 배경'을 이 이슈 데이터로
+
+표준 라이브러리만 쓴다. 숫자는 markets.json·issue_history.json 값만 쓴다.
+"""
+
+from __future__ import annotations
+
+import re
+from datetime import date
+
+# id, 이름(문장 안에 들어갈 말), 묶음 페이지 제목, 소개 문단
+FAMILIES = [
+    ("coin-price", "코인 가격 기준선",
+     "비트코인·이더리움 가격 기준선 질문 모아보기",
+     "비트코인과 이더리움이 정해진 기간 안에 특정 가격에 닿는지, 또는 특정 시점에 어느 구간에 "
+     "있는지를 묻는 질문들입니다. 기준선과 기간이 조금씩 달라서 확률을 나란히 놓으면 시장이 보는 "
+     "가격 범위를 한눈에 읽을 수 있습니다."),
+    ("gpu-rental", "GPU 임대 시세",
+     "GPU 임대 시세 질문 모아보기",
+     "엔비디아 GPU(B300·H100 등)를 시간당 빌리는 평균 가격이 정해진 달에 기준선을 넘는지를 묻는 "
+     "질문들입니다. AI 학습·추론 수요가 GPU 임대료로 어떻게 드러나는지 보여 주는 지표입니다."),
+    ("fed-rates", "미국 기준금리",
+     "미국 기준금리(FOMC) 질문 모아보기",
+     "미국 연준(FOMC)의 다음 결정과 연간 금리 경로를 묻는 질문들입니다. 같은 회의를 두고도 "
+     "출처와 질문 방식이 달라 확률이 조금씩 다를 수 있습니다."),
+    ("conflict", "분쟁·휴전",
+     "분쟁·휴전·중동 질문 모아보기",
+     "휴전 유지, 핵 합의, 해협 통항처럼 전쟁과 외교 결과를 묻는 질문들입니다. 같은 지역의 "
+     "질문끼리는 한 뉴스에 함께 움직이는 일이 많습니다."),
+]
+FAMILY_BY_ID = {f[0]: f for f in FAMILIES}
+GROUP_MIN = 2
+
+
+def group_slug(fid: str) -> str:
+    return f"group-{fid}"
+
+
+def _text(it: dict) -> str:
+    return " ".join(str(it.get(k) or "") for k in ("title", "question", "event_title", "option")).lower()
+
+
+def family_of(it: dict) -> str | None:
+    t = _text(it)
+    if "rental price" in t or "임대 시세" in t:
+        return "gpu-rental"
+    if re.search(r"bitcoin|ethereum|비트코인|이더리움", t) and "satoshi" not in t and "사토시" not in t:
+        if re.search(r"\$|price|가격|dip|reach|hit|how low|how high", t):
+            return "coin-price"
+    if re.search(r"\bfed\b|fomc|연준|federal reserve|fed funds", t):
+        return "fed-rates"
+    if re.search(r"ceasefire|휴전|iran|이란|hormuz|호르무즈|ukraine|우크라이나|israel|이스라엘", t):
+        return "conflict"
+    return None
+
+
+def groups(items: list) -> dict:
+    out: dict[str, list] = {}
+    for it in items:
+        f = family_of(it)
+        if f:
+            out.setdefault(f, []).append(it)
+    return {f: v for f, v in out.items() if len(v) >= GROUP_MIN}
+
+
+# ---------------------------------------------------------------------------
+def _n1(v) -> str:
+    try:
+        return "%.1f" % float(v)
+    except (TypeError, ValueError):
+        return "—"
+
+
+def _f(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _title(it: dict) -> str:
+    return re.sub(r"\s+", " ", str(it.get("title") or "")).strip().rstrip("?").strip()
+
+
+def threshold(it: dict) -> float | None:
+    """선택지에서 기준선 숫자 하나(40,000 / 12.00 / 4.25 / 25bps). 구간형은 아래쪽 값.
+    날짜만 있는 선택지(December 31 등)는 기준선이 없다고 본다."""
+    opt = str(it.get("option") or "")
+    if not re.search(r"[$%↓↑]|bps|above|below|\d,\d{3}|\d\s+to\s+\d", opt, re.I):
+        return None
+    m = re.search(r"([\d]{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)([kKmMtT])?(?![A-Za-z])", opt)
+    if not m:
+        return None
+    v = float(m.group(1).replace(",", ""))
+    mult = {"k": 1e3, "m": 1e6, "t": 1e12}.get((m.group(2) or "").lower())
+    return v * mult if mult else v
+
+
+def asset_of(it: dict) -> str:
+    t = _text(it)
+    if re.search(r"bitcoin|btc|비트코인", t):
+        return "BTC"
+    if re.search(r"ethereum|\beth\b|이더리움", t):
+        return "ETH"
+    m = re.search(r"\b([bh]\d{3})\b", t)
+    return m.group(1).upper() if m else ""
+
+
+KIND_TEXT = {
+    "평균형": "판정은 그달 한 달 평균값으로 합니다. 하루 시세가 잠깐 기준선을 넘는 것만으로는 YES가 되지 않습니다.",
+    "회의 결정": "해당 FOMC 회의에서 발표되는 결정으로 판정합니다. 회의 전까지는 물가·고용 지표와 연준 인사 발언에 따라 확률이 움직입니다.",
+    "발표치형": "정부 기관이 발표하는 공식 수치로 판정합니다. 발표일 전에는 시장 예상치가, 발표 당일에는 실제 수치가 확률을 움직입니다.",
+    "마감가형": "정해진 시점의 가격이 구간 안에 있는지로 판정합니다. 중간에 구간을 벗어났다가 돌아와도 그 시점 값만 봅니다.",
+    "시점 상태": "정해진 시점(마감일)의 순위나 상태로 판정합니다. 그 전에 잠깐 앞서거나 뒤처진 것은 판정에 들어가지 않습니다.",
+    "도달형": "기간 안에 값이 한 번이라도 기준선에 닿으면 YES로 판정합니다. 마감 시점의 값과는 상관이 없습니다.",
+    "유지형": "정해진 날짜까지 상태가 끊기지 않고 이어져야 YES입니다. 중간에 한 번이라도 깨지면 NO로 판정됩니다.",
+    "집계형": "기간 동안 쌓인 숫자가 기준을 넘는지로 판정합니다. 기간이 지날수록 남은 여유가 줄어 확률이 한쪽으로 쏠리기 쉽습니다.",
+    "선거 결과": "공식 선거 결과로 판정합니다. 여론조사와 후보 등록 같은 일정이 확률을 움직입니다.",
+    "시점형": "정해진 날짜 전에 일이 일어나면 YES입니다. 아무 일 없이 날짜가 다가오면 확률이 내려가는 경향이 있습니다.",
+}
+
+
+def question_kind(it: dict) -> tuple[str, str]:
+    """(짧은 이름, 쉬운 말 한 문장). 모르면 ("", "")."""
+    q = str(it.get("question") or "").lower()
+    opt = str(it.get("option") or "")
+    k = ""
+    if "average" in q and "rental" in q:
+        k = "평균형"
+    elif re.search(r"\bfed\b|federal reserve|fomc", q) and re.search(r"meeting|decisions?\b", q):
+        k = "회의 결정"
+    elif re.search(r"\bcpi\b|inflation|unemployment|payroll", q):
+        k = "발표치형"
+    elif re.search(r"price on|price at|between \$", q) or re.search(r"\d\s+to\s+\d", opt):
+        k = "마감가형"
+    elif re.search(r"at the end of|end of (?:the )?year", q):
+        k = "시점 상태"
+    elif re.search(r"\bdip\b|how low|how high|\bhit\b|\breach\b|be below .* by|be above .* by", q) or "↓" in opt or "↑" in opt:
+        k = "도달형"
+    elif re.search(r"continues? through", q):
+        k = "유지형"
+    elif re.search(r"how many|this week|this month", q) or re.match(r"(above|below)\s+\d", opt, re.I):
+        k = "집계형"
+    elif "election" in q:
+        k = "선거 결과"
+    elif re.search(r"\bbefore\b|\bby\b", q):
+        k = "시점형"
+    return (k, KIND_TEXT.get(k, ""))
+
+
+# ---------------------------------------------------------------------------
+def compare_sentence(it: dict, members: list) -> str:
+    """같은 묶음 안에서 이 질문의 위치. 같은 기준선을 다른 출처가 다루면 그 차이부터."""
+    others = [m for m in members if m.get("key") != it.get("key")]
+    if not others:
+        return ""
+    yes = _f(it.get("yes")) or 0.0
+    th = threshold(it)
+    parts = []
+    # 1) 같은 기준선 · 비슷한 마감 · 다른 출처 = 사실상 같은 질문
+    for m in others:
+        mt = threshold(m)
+        if th is None or mt is None or abs(mt - th) > 1e-6:
+            continue
+        if asset_of(m) != asset_of(it):
+            continue
+        if (m.get("source") or "Polymarket") == (it.get("source") or "Polymarket"):
+            continue
+        try:
+            gap = abs((date.fromisoformat(str(m.get("end_date"))[:10]) -
+                       date.fromisoformat(str(it.get("end_date"))[:10])).days)
+        except ValueError:
+            gap = 99
+        if gap <= 7:
+            d = (_f(m.get("yes")) or 0) - yes
+            way = "같은 수준으로" if abs(d) < 0.5 else f"{_n1(abs(d))}%p {'높게' if d > 0 else '낮게'}"
+            parts.append(f"거의 같은 질문인 '{_title(m)}'는 다른 출처에서 {_n1(m.get('yes'))}%로, "
+                         f"이 페이지보다 {way} 봅니다.")
+            break
+    # 2) 묶음 안 순위와 바로 위·아래 질문
+    ranked = sorted(members, key=lambda m: -(_f(m.get("yes")) or 0))
+    r = next(i for i, m in enumerate(ranked) if m.get("key") == it.get("key"))
+    name = FAMILY_BY_ID[family_of(it)][1]
+    if r == 0:
+        pos = "가장 높습니다"
+    elif r == len(ranked) - 1:
+        pos = "가장 낮습니다"
+    else:
+        pos = f"{r + 1}번째로 높습니다"
+    s = f"같은 {name} 질문 {len(members)}개 가운데 이 질문의 YES 확률이 {pos}."
+    near = []
+    if r > 0:
+        up = ranked[r - 1]
+        near.append(f"바로 위는 '{_title(up)}' {_n1(up.get('yes'))}%")
+    if r < len(ranked) - 1:
+        dn = ranked[r + 1]
+        near.append(f"바로 아래는 '{_title(dn)}' {_n1(dn.get('yes'))}%")
+    if near:
+        s += " " + ", ".join(near) + "입니다."
+    parts.append(s)
+    # 3) 마감이 가장 빠르거나 늦은 질문이면 한마디
+    ends = sorted(members, key=lambda m: str(m.get("end_date") or "9999"))
+    if ends[0].get("key") == it.get("key") and len(members) >= 3:
+        parts.append("이 묶음에서 마감이 가장 빠른 질문이라 결과가 먼저 나옵니다.")
+    elif ends[-1].get("key") == it.get("key") and len(members) >= 3:
+        parts.append("이 묶음에서 마감이 가장 늦은 질문이라 다른 질문의 결과가 먼저 나온 뒤에도 남습니다.")
+    return " ".join(parts)
+
+
+# ---------------------------------------------------------------------------
+GENERIC_WATCH = (
+    "큐레이션 해설이 아직 붙지 않은 마켓입니다",
+    "확률 변화 폭과 거래량을 함께 보면",
+)
+GENERIC_EXPLAIN = (
+    "분야의 글로벌 예측시장 마켓으로",
+    "분야의 글로벌 공개 시장 마켓입니다",
+)
+
+
+def is_generic(text: str, marks: tuple) -> bool:
+    t = str(text or "")
+    return not t.strip() or any(m in t for m in marks)
+
+
+def data_watch(it: dict, pts: list) -> str:
+    """이 이슈 숫자로만 쓴 관전 포인트 2~3문장."""
+    out = []
+    d1w, d24 = _f(it.get("change_1w")), _f(it.get("change_24h"))
+    if d1w is not None and abs(d1w) >= 3:
+        out.append(f"지난 1주 사이 YES 확률이 {_n1(abs(d1w))}%p {'올랐습니다' if d1w > 0 else '내렸습니다'}"
+                   + (f"(24시간 {('+' if d24 > 0 else '−') + _n1(abs(d24))}%p)." if d24 not in (None, 0) and abs(d24) >= 0.5 else "."))
+    elif d24 is not None and abs(d24) >= 2:
+        out.append(f"최근 24시간 사이 {_n1(abs(d24))}%p {'올라' if d24 > 0 else '내려'} 하루 움직임이 큰 편입니다.")
+    v24, vt = _f(it.get("volume_24h")), _f(it.get("volume_total"))
+    if v24 and vt and vt > 0:
+        ratio = 100 * v24 / vt
+        if ratio >= 10:
+            out.append(f"지금까지 전체 거래의 {_n1(ratio)}%가 최근 하루에 몰렸을 만큼 관심이 쏠려 있습니다.")
+        elif 0.1 <= ratio < 2:
+            out.append("최근 하루에는 거래가 조용한 편이라, 확률이 크게 바뀌려면 새 소식이 필요해 보입니다.")
+    if len(pts) >= 4:
+        swings = [abs(pts[i][1] - pts[i - 1][1]) for i in range(1, len(pts))]
+        big = max(swings)
+        if big >= 10:
+            i = swings.index(big) + 1
+            out.append(f"기록 중 하루에 가장 크게 움직인 날은 {int(pts[i][0][5:7])}월 {int(pts[i][0][8:10])}일로 "
+                       f"{_n1(big)}%p였습니다.")
+    yes = _f(it.get("yes")) or 0
+    if 40 <= yes <= 60:
+        out.append("확률이 50% 가까이에 있어 다음 뉴스 하나에 방향이 갈릴 수 있습니다.")
+    return " ".join(out[:3])
+
+
+def data_background(it: dict, src_label: str) -> str:
+    t = _title(it)
+    fam = family_of(it)
+    lead = f"'{t}'를 묻는 {src_label} 마켓입니다."
+    if fam:
+        lead += f" 예측판은 이 질문을 {FAMILY_BY_ID[fam][1]} 묶음으로 함께 보여 줍니다."
+    return lead

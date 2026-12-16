@@ -370,7 +370,9 @@ def _template_titles(base: str) -> list[str]:
                  rf"(?P<year>\d{{4}})? ?be (above|at least) \$(?P<v>[\d,.]+[KMB]?)$", b, re.I)
     if m:
         when = _mon_year(m) if m.group("year") else f"{MONTH_KO[m.group('mon').lower()]}월"
-        add(f"{_subject(m.group('s'))} 임대 시세, {when} ${m.group('v')} 이상?")
+        # 'Ornn'은 임대 시세 지수를 내는 회사 이름이다. 제목에서는 빼고 GPU 이름만 남긴다.
+        gpu = re.sub(r"^ornn\s+", "", m.group("s").strip(), flags=re.I)
+        add(f"{_subject(gpu)} GPU 평균 임대 시세, {when} ${m.group('v')} 이상?")
 
     m = re.match(rf"^(?:will )?(?P<s>.+?) dip to \$(?P<v>[\d,.]+[KMB]?) "
                  rf"(?:(?:by|in|on) )?(?P<d>.+)$", b, re.I)
@@ -540,8 +542,8 @@ _LEGACY_LABEL_RULES = [
      "{s} 가격, {d} ${a}~${b} 구간?"),
     (r"^the price of (?P<s>.+?)\s*,?\s*(?P<d>\d{1,2}월[^$]*?)\s*\$(?P<v>[\d,.]+[KMB]?) 이상$",
      "{s} 가격, {d} ${v} 이상?"),
-    (r"^the average (?P<s>.+?) rental price in (?P<d>.+?) be above \$(?P<v>[\d,.]+[KMB]?)$",
-     "{s} 임대 시세, {d} ${v} 이상?"),
+    (r"^the average (?:ornn |오른 )?(?P<s>.+?) rental price in (?P<d>.+?) be above \$(?P<v>[\d,.]+[KMB]?)$",
+     "{s} GPU 평균 임대 시세, {d} ${v} 이상?"),
     (r"^(?P<s>.+?) dip to \$(?P<v>[\d,.]+[KMB]?)\s+(?P<d>.+)$",
      "{s}, {d} ${v} 아래로?"),
     (r"^(?P<s>.+?) reach \$(?P<v>[\d,.]+[KMB]?)\s+(?P<d>.+)$",

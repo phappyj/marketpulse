@@ -532,13 +532,20 @@ def brier_block(b: dict) -> str:
     </div>"""
 
 
+def tally_txt(s: dict) -> str:
+    """'판정 N개 · 표본 부족 M개' — 판정이 0개면 빈 결과처럼 보이므로 아예 숨긴다."""
+    if not s.get("judged"):
+        return ""
+    return f"판정 {s['judged']}개 · 표본 부족 {s.get('insufficient', 0)}개"
+
+
 def render_week(rec: dict, weeks: list[dict]) -> str:
     rows = rec["questions"]
     b = rec["brier"]
     title = f"{rec['week_label']} 한국 투표 vs 시장 확률 — 예측판 주간 리포트"
     desc = (f"{rec['period']['start']}~{rec['period']['end']} 예측판 방문자 투표 {rec['summary']['votes_total']}표와 "
-            f"해외 공개 예측 데이터 {rec['summary']['questions']}개 질문을 같은 기준으로 비교했습니다. "
-            f"판정 {rec['summary']['judged']}개 · 표본 부족 {rec['summary']['insufficient']}개.")
+            f"해외 공개 예측 데이터 {rec['summary']['questions']}개 질문을 같은 기준으로 비교했습니다."
+            + (f" {tally_txt(rec['summary'])}." if tally_txt(rec['summary']) else ""))
     canonical = f"{SITE}/weekly/{rec['week']}.html"
     body = f"""
 <main class="wrap">
@@ -632,8 +639,8 @@ def render_archive(weeks: list[dict]) -> str:
             f'<li><a href="/weekly/{E(w["week"])}.html">'
             f'<span class="wk a-wk">{E(w.get("week_label") or w["week"])}</span>'
             f'<b>{E(w.get("headline") or "한국 투표 vs 시장 확률")}</b>'
-            f'<span class="a-meta">질문 {s.get("questions", 0)}개 · 판정 {s.get("judged", 0)}개 · '
-            f'표본 부족 {s.get("insufficient", 0)}개</span></a></li>')
+            f'<span class="a-meta">질문 {s.get("questions", 0)}개'
+            + (f' · {tally_txt(s)}' if tally_txt(s) else '') + '</span></a></li>')
     title = "주간 리포트 — 한국 투표 vs 시장 확률 | 예측판"
     desc = "매주 예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교해 차이와 표본오차를 정리합니다."
     body = f"""
@@ -663,14 +670,13 @@ def render_archive(weeks: list[dict]) -> str:
 
 def banner(rec: dict) -> str:
     s = rec["summary"]
-    # 판정이 0개인 주에는 '판정 0개'를 앞세우지 않는다(첫 화면에서 빈 결과처럼 보인다).
-    tally = (f"판정 {s['judged']}개 · 표본 부족 {s['insufficient']}개" if s.get("judged")
-             else "한국 투표 모으는 중")
+    # 판정이 0개인 주에는 판정 숫자를 아예 숨긴다(첫 화면에서 빈 결과처럼 보인다).
+    tally = tally_txt(s)
     return f"""<!-- WEEKLY_BANNER_START -->
         <a class="wk-banner" href="/weekly/{E(rec['week'])}.html">
           <span class="lb">이번 주 리포트</span>
           <b>한국 투표 vs 시장 확률 — {E(rec['week_label'])}</b>
-          <span class="sub">질문 {s['questions']}개 · {tally}
+          <span class="sub">질문 {s['questions']}개{(' · ' + tally) if tally else ''}
             · 시장 1주 변동 최대 {E(rec['max_move_txt'])}</span>
           <span class="go">읽기 →</span>
         </a>

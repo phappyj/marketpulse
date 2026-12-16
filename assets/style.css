@@ -1494,3 +1494,10 @@ img, svg { vertical-align: middle; }
 .ip-flow td:first-child { font-weight: 800; }
 .ip-hist { max-width: 420px; }
 a.topline-it, .hot-t a.ti { color: inherit; text-decoration: none; }
+
+/* 주제 묶음 페이지(/issues/group-*.html) · 관찰 목록 */
+.ip-list{margin:.4rem 0 0;padding-left:1.1rem}
+.ip-list li{margin:.35rem 0;line-height:1.6}
+.ip-group th a{font-weight:600}
+.ip-group td,.ip-group th{white-space:normal}
+.ip-hist.ip-group{max-width:none}
