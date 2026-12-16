@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Wed, 16 Dec 2026 08:35:28 +0900</lastBuildDate>
-    <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Wed, 16 Dec 2026 09:08:29 +0900</lastBuildDate>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -26,6 +26,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>코스피 4,875.73 — 5,000선을 밀어낸 건 매도가 아니라 &#x27;분배금 현금&#x27;이었다</title>
+      <link>https://yecheukpan.kr/articles/kospi-4875-december-16-2026-ewy-distribution-5000-breakdown.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-4875-december-16-2026-ewy-distribution-5000-breakdown.html</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 16일 오전 9시 코스피가 2.68% 내린 4,875.73으로 5,000선 아래에서 출발했습니다. 미국 상장 MSCI 한국 ETF(EWY)의 연말 분배금이 주당 16.08달러로 운용자산의 11.5%에 달하고 원화 현금은 지급액의 28%뿐이라, 결제일을 앞두고 주식 매도가 나왔습니다. SK하이닉스 자사주 매입 종료와 엔비디아 52주 최저도 겹쳤습니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 4875</category>
+      <category>코스피 5000선 붕괴</category>
+      <category>EWY 분배금 16.08달러</category>
+      <category>MSCI 한국 ETF</category>
+      <category>SK하이닉스 자사주 매입 종료</category>
+      <category>외국인 순매도 8거래일</category>
+    </item>
+    <item>
+      <title>근원 PPI +0.4% — 물가를 다시 밀어올린 건 AI 부품값이었다</title>
+      <link>https://yecheukpan.kr/articles/core-ppi-04-december-16-2026-ai-inflation-nvidia-44000.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/core-ppi-04-december-16-2026-ai-inflation-nvidia-44000.html</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+      <description>미국 11월 생산자물가는 전월 대비 0.1% 하락해 예상에 부합했지만 근원 PPI는 0.4%로 예상(0.2%)의 두 배였습니다. 인쇄회로기판·모듈·모뎀 가격이 31.2% 급등한 점이 눈에 띕니다. 뉴욕 증시는 다우 −1.62%, 엔비디아는 52주 최저로 밀렸고 비트코인은 44,339달러, 연내 40,000달러 아래 확률은 49.5%로 올랐습니다.</description>
+      <category>경제·금리</category>
+      <category>미국 11월 PPI</category>
+      <category>근원 PPI 0.4%</category>
+      <category>인쇄회로기판 가격</category>
+      <category>AI 인플레이션</category>
+      <category>엔비디아 52주 최저</category>
+      <category>1월 FOMC 인상 확률</category>
     </item>
     <item>
       <title>SK하이닉스 20조 자사주 매입 오늘 종료 — 하루 8,000억이 사라지는 코스피</title>
