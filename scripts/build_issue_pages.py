@@ -1028,7 +1028,7 @@ def render_ended(key: str, slug: str, ent: dict, items: list, slug_map: dict, da
 # ---------------------------------------------------------------------------
 # 같은 주제 묶음 페이지(/issues/group-*.html) — 비슷한 질문을 한 표로
 # ---------------------------------------------------------------------------
-def group_observations(members: list) -> list:
+def group_observations(members: list, today: str = "") -> list:
     """묶음 전체를 보고 이 묶음 숫자로만 쓴 관찰 문장 몇 개."""
     out = []
     ranked = sorted(members, key=lambda m: -(float(m.get("yes") or 0)))
@@ -1039,7 +1039,8 @@ def group_observations(members: list) -> list:
     if movers:
         mv = max(movers, key=lambda m: abs(float(m.get("change_24h") or 0)))
         if abs(float(mv.get("change_24h") or 0)) >= 1:
-            out.append(f"최근 24시간 동안 가장 크게 움직인 질문은 '{pretty_title(mv.get('title', '')).rstrip('?')}'로 "
+            t = pretty_title(mv.get('title', '')).rstrip('?')
+            out.append(f"최근 24시간 동안 가장 크게 움직인 질문은 '{t}'{FAM.josa(t, '으로', '로')} "
                        f"{delta_txt(mv.get('change_24h'))}입니다.")
     # 같은 기준선을 두 출처가 함께 다루는 경우 — 출처 간 차이
     seen = set()
@@ -1054,7 +1055,8 @@ def group_observations(members: list) -> list:
                 continue
             seen.add((a["key"], b["key"]))
             gap = abs(float(a.get("yes") or 0) - float(b.get("yes") or 0))
-            out.append(f"'{pretty_title(a.get('title', '')).rstrip('?')}'와 '{pretty_title(b.get('title', '')).rstrip('?')}'는 "
+            ta_, tb_ = pretty_title(a.get('title', '')).rstrip('?'), pretty_title(b.get('title', '')).rstrip('?')
+            out.append(f"'{ta_}'{FAM.josa(ta_, '과', '와')} '{tb_}'{FAM.josa(tb_, '은', '는')} "
                        f"거의 같은 질문인데 출처에 따라 {num1(gap)}%p 차이가 납니다.")
     # 같은 자산·같은 방향(도달형)의 기준선 사다리
     touch = [m for m in members if FAM.question_kind(m)[0] == "도달형" and FAM.threshold(m) is not None]
@@ -1068,10 +1070,31 @@ def group_observations(members: list) -> list:
         steps = " → ".join(f"${FAM.threshold(m):,.0f} {num1(m.get('yes'))}%" for m in ms)
         out.append(f"{'비트코인' if asset == 'BTC' else '이더리움' if asset == 'ETH' else asset} 도달형 질문을 기준선 순으로 놓으면 "
                    f"{steps}입니다. 기간이 서로 달라 기준선이 낮다고 확률이 꼭 낮지는 않습니다.")
-    ends = sorted(members, key=lambda m: str(m.get("end_date") or "9999"))
-    out.append(f"가장 먼저 마감하는 질문은 '{pretty_title(ends[0].get('title', '')).rstrip('?')}'"
-               f"({end_kr(ends[0].get('end_date', ''))})입니다.")
+    day = lambda m: str(m.get("end_date") or "9999")[:10]
+    past = [m for m in members if today and day(m) < today]
+    for m in past:
+        t = pretty_title(m.get('title', '')).rstrip('?')
+        out.append(f"'{t}'{FAM.josa(t, '은', '는')} 마감일({end_kr(m.get('end_date', ''))})이 지나 결과 판정을 기다리고 있습니다.")
+    future = sorted((m for m in members if m not in past), key=day)
+    if len(future) >= 2 and day(future[0]) != day(future[1]):
+        t = pretty_title(future[0].get('title', '')).rstrip('?')
+        out.append(f"{'남은 질문 가운데 ' if past else ''}가장 먼저 마감하는 질문은 '{t}'"
+                   f"({end_kr(future[0].get('end_date', ''))})입니다.")
+    elif len(future) >= 2 and all(day(m) == day(future[0]) for m in future):
+        out.append(f"{'남은 질문은' if past else '이 묶음 질문은'} 모두 {end_kr(future[0].get('end_date', ''))}에 함께 마감합니다.")
     return out
+
+
+def group_end(day: str, today: str) -> str:
+    """묶음 표의 마감 칸: 올해가 아니면 연도까지, 마감일이 지났으면 판정 대기 표시."""
+    try:
+        d = date.fromisoformat(day[:10])
+    except ValueError:
+        return day or "—"
+    txt = f"{d.month}월 {d.day}일" if today[:4] == str(d.year) else f"{d.year}년 {d.month}월 {d.day}일"
+    if today and day[:10] < today:
+        txt += " (판정 대기)"
+    return txt
 
 
 def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
@@ -1081,6 +1104,7 @@ def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
     page_title = f"{page_h1} — 시장 확률 {len(members)}개 | 예측판"
     desc = (f"{name} 관련 시장 확률 질문 {len(members)}개를 한 표로 모았습니다. "
             "기준선·마감·판정 방식별 YES 확률과 24시간 변동을 비교합니다.")
+    today = str(data.get("updated_at") or "")[:10]
     ms = sorted(members, key=lambda m: -(float(m.get("yes") or 0)))
     rows = []
     for m in ms:
@@ -1088,13 +1112,19 @@ def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
         rows.append(
             f'<tr><th><a href="/issues/{slug_map[m["key"]]}.html">{E(pretty_title(m.get("title", "")))}</a></th>'
             f'<td>{num1(m.get("yes"))}%</td><td>{E(delta_txt(m.get("change_24h")))}</td>'
-            f'<td>{E(short_date(m.get("end_date", "")))}</td><td>{E(kl or "—")}</td>'
+            f'<td>{E(group_end(m.get("end_date", ""), today))}</td><td>{E(kl or "—")}</td>'
             f'<td>{E(SL.tag(source_of(m)))}</td></tr>')
-    obs = "".join(f"<li>{E(x)}</li>" for x in group_observations(members))
+    obs = "".join(f"<li>{E(x)}</li>" for x in group_observations(members, today))
     kinds = []
     for kl in dict.fromkeys(FAM.question_kind(m)[0] for m in members):
         if kl:
             kinds.append(f"<li><b>{E(kl)}</b> — {E(FAM.KIND_TEXT[kl])}</li>")
+    if len(kinds) >= 2:
+        kinds_intro = "비슷해 보여도 질문마다 YES를 판정하는 방식이 다릅니다. 숫자를 비교하기 전에 아래 차이를 먼저 보세요."
+        kinds_h2 = "판정 방식 차이"
+    else:
+        kinds_intro = "이 묶음 질문은 같은 방식으로 판정합니다. 기준선과 마감일만 다르게 놓고 비교하면 됩니다."
+        kinds_h2 = "판정 방식"
     ref_section = ""
     if asset_refs is not None:
         txt = " ".join(" ".join(str(m.get(k) or "") for k in ("title", "question", "event_title")) for m in members)
@@ -1145,8 +1175,8 @@ def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
       </section>
 
       <section class="ip-sec">
-        <h2>판정 방식 차이</h2>
-        <p>비슷해 보여도 질문마다 YES를 판정하는 방식이 다릅니다. 숫자를 비교하기 전에 아래 차이를 먼저 보세요.</p>
+        <h2>{kinds_h2}</h2>
+        <p>{kinds_intro}</p>
         <ul class="ip-list">{"".join(kinds)}</ul>
       </section>
 

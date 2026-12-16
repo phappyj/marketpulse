@@ -129,18 +129,38 @@ KIND_TEXT = {
     "시점 상태": "정해진 시점(마감일)의 순위나 상태로 판정합니다. 그 전에 잠깐 앞서거나 뒤처진 것은 판정에 들어가지 않습니다.",
     "도달형": "기간 안에 값이 한 번이라도 기준선에 닿으면 YES로 판정합니다. 마감 시점의 값과는 상관이 없습니다.",
     "유지형": "정해진 날짜까지 상태가 끊기지 않고 이어져야 YES입니다. 중간에 한 번이라도 깨지면 NO로 판정됩니다.",
+    "연간 횟수": "그해 연준이 금리를 몇 번 바꾸는지 연말에 세어 판정합니다. 회의 하나의 결정만으로는 정해지지 않습니다.",
     "집계형": "기간 동안 쌓인 숫자가 기준을 넘는지로 판정합니다. 기간이 지날수록 남은 여유가 줄어 확률이 한쪽으로 쏠리기 쉽습니다.",
     "선거 결과": "공식 선거 결과로 판정합니다. 여론조사와 후보 등록 같은 일정이 확률을 움직입니다.",
     "시점형": "정해진 날짜 전에 일이 일어나면 YES입니다. 아무 일 없이 날짜가 다가오면 확률이 내려가는 경향이 있습니다.",
 }
 
 
+def josa(word: str, with_batchim: str, without: str) -> str:
+    """앞말 마지막 글자 받침에 맞는 조사. 따옴표·물음표는 건너뛴다. ('으로/로'는 ㄹ받침이면 '로')"""
+    w = re.sub(r"[\s'\"?!.)\]%]+$", "", word or "")
+    if not w:
+        return without
+    ch = w[-1]
+    if "가" <= ch <= "힣":
+        jong = (ord(ch) - 0xAC00) % 28
+        if with_batchim == "으로" and jong == 8:
+            return without
+        return with_batchim if jong else without
+    if ch.isdigit():
+        return with_batchim if ch in "013678" else without
+    return without
+
+
 def question_kind(it: dict) -> tuple[str, str]:
     """(짧은 이름, 쉬운 말 한 문장). 모르면 ("", "")."""
     q = str(it.get("question") or "").lower()
     opt = str(it.get("option") or "")
+    ev = str(it.get("event_title") or "").lower()
     k = ""
-    if "average" in q and "rental" in q:
+    if re.search(r"rate (?:cuts?|hikes?) (?:happen )?in \d{4}|how many fed rate", q + " " + ev):
+        k = "연간 횟수"
+    elif "average" in q and "rental" in q:
         k = "평균형"
     elif re.search(r"\bfed\b|federal reserve|fomc", q) and re.search(r"meeting|decisions?\b", q):
         k = "회의 결정"
@@ -215,9 +235,14 @@ def compare_sentence(it: dict, members: list) -> str:
     parts.append(s)
     # 3) 마감이 가장 빠르거나 늦은 질문이면 한마디
     ends = sorted(members, key=lambda m: str(m.get("end_date") or "9999"))
-    if ends[0].get("key") == it.get("key") and len(members) >= 3:
+    first_day = str(ends[0].get("end_date") or "")[:10]
+    last_day = str(ends[-1].get("end_date") or "")[:10]
+    mine = str(it.get("end_date") or "")[:10]
+    if first_day == last_day or len(members) < 3:
+        pass
+    elif mine == first_day and sum(1 for m in members if str(m.get("end_date") or "")[:10] == first_day) == 1:
         parts.append("이 묶음에서 마감이 가장 빠른 질문이라 결과가 먼저 나옵니다.")
-    elif ends[-1].get("key") == it.get("key") and len(members) >= 3:
+    elif mine == last_day and sum(1 for m in members if str(m.get("end_date") or "")[:10] == last_day) == 1:
         parts.append("이 묶음에서 마감이 가장 늦은 질문이라 다른 질문의 결과가 먼저 나온 뒤에도 남습니다.")
     return " ".join(parts)
 
