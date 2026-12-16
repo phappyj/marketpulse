@@ -663,11 +663,14 @@ def render_archive(weeks: list[dict]) -> str:
 
 def banner(rec: dict) -> str:
     s = rec["summary"]
+    # 판정이 0개인 주에는 '판정 0개'를 앞세우지 않는다(첫 화면에서 빈 결과처럼 보인다).
+    tally = (f"판정 {s['judged']}개 · 표본 부족 {s['insufficient']}개" if s.get("judged")
+             else "한국 투표 모으는 중")
     return f"""<!-- WEEKLY_BANNER_START -->
         <a class="wk-banner" href="/weekly/{E(rec['week'])}.html">
           <span class="lb">이번 주 리포트</span>
           <b>한국 투표 vs 시장 확률 — {E(rec['week_label'])}</b>
-          <span class="sub">질문 {s['questions']}개 · 판정 {s['judged']}개 · 표본 부족 {s['insufficient']}개
+          <span class="sub">질문 {s['questions']}개 · {tally}
             · 시장 1주 변동 최대 {E(rec['max_move_txt'])}</span>
           <span class="go">읽기 →</span>
         </a>

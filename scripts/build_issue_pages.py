@@ -42,6 +42,7 @@ try:  # 주제별 참고 자산(코인·국내주·미국주) 표
     import asset_refs  # noqa: E402
 except Exception:  # noqa: BLE001
     asset_refs = None
+import issue_history  # noqa: E402  (data/issue_history.json — 이슈별 하루 한 점 확률 기록)
 DATA_PATH = ROOT / "data" / "markets.json"
 ISSUES_DIR = ROOT / "issues"
 OG_DIR = ROOT / "og"
@@ -266,7 +267,7 @@ def render_redirect_stub(target: str, label: str) -> str:
 <meta http-equiv="refresh" content="0; url={href}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=20261216v1">
+<link rel="stylesheet" href="/assets/style.css?v=20261216h1">
 <!-- Google tag (gtag.js) — GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
@@ -370,7 +371,7 @@ def head(title: str, desc: str, canonical: str, og_type: str = "article",
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/style.css?v=20261216v1">
+<link rel="stylesheet" href="/assets/style.css?v=20261216h1">
 <link rel="stylesheet" href="/assets/share.css?v={SHARE_VER}">
 <script src="/assets/share.js?v={SHARE_VER}" defer></script>
 <script src="/assets/embed.js?v=20261128emb" defer></script>
@@ -453,75 +454,89 @@ FOOT = """
 # ---------------------------------------------------------------------------
 # 본문 조각
 # ---------------------------------------------------------------------------
-def reading_blocks(it: dict) -> str:
-    """숫자를 문장으로 푸는 해설 문단(템플릿 + 실제 수치)."""
+def short_date(day: str) -> str:
+    """2026-12-09 → 12월 9일"""
+    try:
+        d = date.fromisoformat(day[:10])
+    except ValueError:
+        return day
+    return f"{d.month}월 {d.day}일"
+
+
+def prob_before(it: dict, key: str):
+    """지금 확률에서 변동폭을 빼 그 시점 확률을 되짚는다(데이터 없으면 None)."""
+    try:
+        v = float(it.get("yes")) - float(it.get(key))
+    except (TypeError, ValueError):
+        return None
+    return max(0.0, min(100.0, v))
+
+
+def history_sentence(pts: list) -> str:
+    """기록된 날들의 최고·최저·처음 값을 이 이슈 숫자로 한 문장에 담는다."""
+    if len(pts) < 2:
+        return ""
+    hi = max(pts, key=lambda p: p[1])
+    lo = min(pts, key=lambda p: p[1])
+    first, last = pts[0], pts[-1]
+    move = last[1] - first[1]
+    if abs(move) < 0.05:
+        way = "처음 기록과 같은 수준입니다"
+    else:
+        way = f"처음 기록보다 {num1(abs(move))}%p {'높습니다' if move > 0 else '낮습니다'}"
+    if abs(hi[1] - lo[1]) < 0.05:
+        return (f"{short_date(first[0])}부터 {len(pts)}일 동안 기록한 값이 모두 {num1(hi[1])}%로, "
+                "기록 기간 내내 움직이지 않았습니다.")
+    return (f"{short_date(first[0])}부터 {len(pts)}일 동안 가장 높았던 날은 {short_date(hi[0])} {num1(hi[1])}%, "
+            f"가장 낮았던 날은 {short_date(lo[0])} {num1(lo[1])}%였고, 마지막 기록은 {way}.")
+
+
+def history_rows(pts: list, limit: int = 10) -> str:
+    """최근 기록을 최신순 표 행으로. 전날 대비 변화도 글자로 붙인다."""
+    rows = []
+    recent = pts[-(limit + 1):]
+    for i in range(len(recent) - 1, -1, -1):
+        day, v = recent[i]
+        if i == 0 and len(recent) > limit:
+            break
+        diff = "" if i == 0 else delta_txt(v - recent[i - 1][1])
+        rows.append(f"<tr><th>{E(short_date(day))}</th><td>{num1(v)}%</td><td>{E(diff) or '—'}</td></tr>")
+    return "".join(rows)
+
+
+def flow_section(it: dict, pts: list) -> str:
+    """'확률 흐름' — 지금·24시간 전·1주 전·1달 전 + 예측판이 남긴 하루 기록."""
     yes = float(it.get("yes") or 0)
-    d24, d1w, d1m = it.get("change_24h"), it.get("change_1w"), it.get("change_1m")
-    v24 = float(it.get("volume_24h") or 0)
-    vtot = float(it.get("volume_total") or 0)
-    liq = float(it.get("liquidity") or 0)
-    claim = pretty_title(it.get("title", "")).rstrip("?")
-
-    out = []
-    out.append(
-        f'<p>YES <span data-live-pct>{num1(yes)}%</span>는 시장 참가자들이 <strong>“{E(claim)}”</strong> 쪽에 지금 매기고 있는 '
-        f'기대값입니다. 100명 중 {int(round(yes))}명이 그렇게 생각한다는 뜻이 아니라, 이 확률에 값을 매긴 '
-        '사람들의 평균적인 기대가 그 정도라는 의미에 가깝습니다. 그래서 이 숫자는 여론조사보다 '
-        '<strong>가격</strong>처럼 움직입니다.</p>'
-    )
-
-    # 변동 해석
-    if d1m is not None and abs(float(d1m)) >= 3:
-        one_month = (f'한 달 전과 비교하면 {delta_txt(d1m)} 움직였습니다. '
-                     '한 달 단위 변화는 이 이슈를 둘러싼 전제 자체가 바뀌었는지 보여 주는 지표로 읽으면 좋습니다.')
-    elif d1m is not None:
-        one_month = f'한 달 전과 비교한 변화는 {delta_txt(d1m)}로, 큰 흐름의 전환 없이 비슷한 수준을 유지하고 있습니다.'
-    else:
-        one_month = '한 달 단위 변화는 제공되는 데이터가 없어 24시간·1주 흐름으로 판단해야 합니다.'
-
-    if abs(float(d24 or 0)) >= 5:
-        short = (f'최근 24시간 변동이 {delta_txt(d24)}로 짧은 기간에 크게 움직였습니다. '
-                 '이런 경우에는 뉴스나 발표 하나에 반응한 것일 수 있으므로, 하루치 숫자만으로 추세를 단정하기는 이릅니다.')
-    elif abs(float(d24 or 0)) >= 1:
-        short = (f'최근 24시간 변동은 {delta_txt(d24)}, 1주 변동은 {delta_txt(d1w)}입니다. '
-                 '완만한 방향성이라면 기존 기대가 조금씩 조정되는 구간으로 볼 수 있습니다.')
-    else:
-        short = (f'최근 24시간 변동은 {delta_txt(d24)}, 1주 변동은 {delta_txt(d1w)}로 거의 제자리입니다. '
-                 '확률이 굳어져 있다는 뜻이며, 이 상태에서는 새로운 재료가 나올 때 방향이 한 번에 틀어질 수 있습니다.')
-    out.append(f'<p>{short} {one_month}</p>')
-
-    # 거래량 해석
-    if v24 >= 1_000_000:
-        vol = (f'24시간 거래량 {vol_txt(v24, it)}·누적 {vol_txt(vtot, it)}은 이 이슈에 시장의 관심과 자금이 '
-               '상당히 실려 있다는 뜻입니다. 참여자가 많을수록 확률이 한두 사람의 움직임에 흔들릴 여지는 줄어듭니다.')
-    elif v24 >= 100_000:
-        vol = (f'24시간 거래량은 {vol_txt(v24, it)}, 누적 거래량은 {vol_txt(vtot, it)}입니다. '
-               '활발한 편이지만 큰 이슈에 비하면 얇은 시장이므로, 확률 1~2%p 차이를 과도하게 해석할 필요는 없습니다.')
-    else:
-        vol = (f'24시간 거래량은 {vol_txt(v24, it)} 수준으로 적은 편입니다. 거래량이 얇은 마켓은 소수 참가자의 주문만으로도 '
-               '확률이 크게 출렁이므로, 숫자의 절대값보다 방향과 흐름 위주로 보시길 권합니다.')
-    if liq:
-        vol += f' 현재 호가 유동성은 {money(liq)} 수준입니다.'
-    out.append(f'<p>{vol}</p>')
-
-    # 마감 해석
+    cells = [("지금", yes)]
+    for lab, k in (("24시간 전", "change_24h"), ("1주 전", "change_1w"), ("1달 전", "change_1m")):
+        cells.append((lab, prob_before(it, k)))
+    head_row = "".join(f"<th>{E(lab)}</th>" for lab, _ in cells)
+    val_row = "".join(f"<td>{num1(v) + '%' if v is not None else '—'}</td>" for _, v in cells)
     dl = days_left(it.get("end_date", ""))
-    if dl.startswith("D-") and dl[2:].isdigit() and int(dl[2:]) <= 14:
-        out.append(
-            f'<p>마감은 <strong>{E(end_kr(it.get("end_date", "")))}</strong>({E(dl)})로 임박했습니다. '
-            '마감이 가까워질수록 확률은 실제 결과에 가까운 값으로 수렴하는 경향이 있지만, '
-            '판정 기준(종가인지 장중 터치인지, 어떤 발표를 근거로 하는지)에 따라 같은 사건도 확률이 달라질 수 있습니다. '
-            '아래 <strong>원문 질문</strong>을 함께 확인하세요.</p>'
-        )
-    else:
-        out.append(
-            f'<p>마감은 <strong>{E(end_kr(it.get("end_date", "")))}</strong>'
-            + (f'({E(dl)})' if dl else "") +
-            '입니다. 남은 기간이 길수록 새 정보에 따라 확률이 크게 바뀔 수 있으므로, '
-            '하루치 변동보다 1주·1개월 흐름을 함께 보는 편이 안정적입니다.</p>'
-        )
-
-    return "\n      ".join(out)
+    deadline = f"마감은 {E(end_kr(it.get('end_date', '')))}" + (f"({E(dl)})" if dl else "") + "입니다."
+    vol = (f"24시간 거래량 {vol_txt(it.get('volume_24h'), it)}, 누적 {vol_txt(it.get('volume_total'), it)}.")
+    sent = history_sentence(pts)
+    rec = ""
+    if len(pts) >= 2:
+        rec = f"""
+        <table class="ip-hist">
+          <caption>예측판 하루 기록 (그날 마지막 값, 최근 {min(len(pts), 10)}일)</caption>
+          <thead><tr><th>날짜</th><th>YES</th><th>전날 대비</th></tr></thead>
+          <tbody>{history_rows(pts)}</tbody>
+        </table>"""
+    return f"""
+      <section class="ip-sec" id="flow">
+        <h2>확률 흐름</h2>
+        <table class="ip-flow">
+          <caption>YES 확률 — 지금과 이전 시점</caption>
+          <thead><tr>{head_row}</tr></thead>
+          <tbody><tr>{val_row}</tr></tbody>
+        </table>
+        <p>{E(sent) + ' ' if sent else ''}{deadline} {E(vol)}</p>{rec}
+        <p class="ip-small">이전 시점 값은 지금 확률에서 해당 기간 변동폭을 뺀 값입니다. 숫자를 읽는 법은
+          <a href="/about.html">서비스 소개</a>에 정리해 두었습니다.</p>
+      </section>
+"""
 
 
 def summary_line(it: dict) -> str:
@@ -595,17 +610,12 @@ def embed_section(it: dict, slug: str) -> str:
             <iframe src="/embed.html?id={E(slug)}" width="100%" height="180"
                     title="퍼가기 카드 미리보기" loading="lazy" scrolling="no"></iframe>
           </div>
-          <p class="emb-desc">블로그·카페·노션처럼 HTML을 붙일 수 있는 곳에 아래 코드를 넣으면
-            이 이슈의 YES 확률과 24시간 변동이 담긴 카드가 표시됩니다. 카드를 누르면 예측판의 이 이슈 페이지로 이동합니다.</p>
+          <p class="emb-desc">아래 코드를 블로그에 붙이면 이 확률 카드가 보입니다.</p>
           <pre class="emb-code" id="{E(cid)}">{html.escape(code)}</pre>
           <p class="emb-actions">
             <button class="btn primary sm" type="button" data-copy-embed="{E(cid)}">임베드 코드 복사</button>
             <a class="btn sm" href="/embed.html?id={E(slug)}" target="_blank" rel="noopener">카드만 열어 보기 ↗</a>
           </p>
-          <p class="emb-small">가로는 넣는 곳 너비에 맞춰 늘어나고 세로는 180px 고정입니다.
-            카드 숫자는 예측판 홈처럼 실시간 항목은 1분마다 갱신되고,
-            저장값 항목은 예측판이 2시간마다 모아 둔 값을 씁니다.
-            카드에는 광고·추적 스크립트를 넣지 않습니다.</p>
         </div>
       </section>
 """
@@ -636,7 +646,7 @@ def related_pick(items: list, cur: dict, same_cat: int = 4, other_cat: int = 4):
 # ---------------------------------------------------------------------------
 # 이슈 상세 페이지
 # ---------------------------------------------------------------------------
-def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
+def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict | None = None) -> str:
     slug = slug_map[it["key"]]
     cat = it.get("category", "")
     cat_label = CAT_LABEL.get(cat, "기타")
@@ -780,16 +790,7 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
 
 {sh_bar}
 
-      <table class="ip-facts">
-        <caption>거래·마감 정보</caption>
-        <tbody>
-          <tr><th>24시간 거래량</th><td>{vol_txt(it.get("volume_24h"), it)}</td>
-              <th>누적 거래량</th><td>{vol_txt(it.get("volume_total"), it)}</td></tr>
-          <tr><th>{'미결제 약정' if SL.feed_key(source_of(it)) == 'kalshi' else '호가 유동성'}</th>
-              <td>{f"{int(it.get('open_interest') or 0):,}계약" if source_of(it) == 'Kalshi' else money(it.get("liquidity"))}</td>
-              <th>마감일</th><td>{E(end_kr(it.get("end_date", "")))} <span class="ip-mut">(미국 동부시간 기준)</span></td></tr>
-        </tbody>
-      </table>
+{flow_section(it, issue_history.points(hist or {}, it['key']))}
 
       <section class="ip-sec">
         <h2>이슈 배경</h2>
@@ -802,11 +803,6 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
         {auto_note}
       </section>
 
-      <section class="ip-sec">
-        <h2>이 확률을 읽는 법</h2>
-        {reading_blocks(it)}
-      </section>
-
 {ref_section}
 
       <section class="ip-sec">
@@ -815,8 +811,6 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
           <p lang="en">{E(it.get("question") or "")}</p>
           {f'<p class="ip-opt">선택지 · {E(it.get("option"))}</p>' if it.get("option") else ''}
         </blockquote>
-        <p class="ip-small">마켓의 판정 기준(종가 기준인지 장중 터치 기준인지, 어떤 기관 발표를 근거로 하는지)에 따라
-          같은 사건도 확률이 달라질 수 있습니다. 숫자를 비교할 때는 원문 질문과 마감일을 함께 확인하세요.</p>
       </section>
 
 {reports_sec}
@@ -838,14 +832,8 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
       </section>
 
       <div class="ip-note">
-        <p><strong>안내</strong> · 예측판은 글로벌 공개 시장의 확률을 한국어로 정리하는 정보 사이트입니다.
-          회원가입·입금·베팅·거래 기능이 없고, 예측시장이나 관련 사이트로 연결되는 링크도 제공하지 않습니다.
-          확률은 결과를 보장하지 않으며 투자 판단의 근거가 될 수 없습니다. 자세한 내용은
-          <a href="/disclaimer.html">면책 고지</a>를 참고하세요.</p>
-        <p class="ip-small">위 YES 확률과 24시간 변동은 이 페이지를 열어 둔 동안 실시간 항목(1분 갱신)은
-          브라우저에서 새로 받아 갱신되고, 아래 해설 문단의 수치는 {E(data.get("updated_label") or "")} 기준 저장 데이터입니다.
-          페이지는 2시간마다 자동으로 새로 만들어집니다.
-          {'이 항목은 저장값(2시간 갱신)을 그대로 표시하므로, 1분마다 갱신되는 실시간 항목과 숫자가 다를 수 있습니다.' if SL.feed_key(it.get('source')) == 'kalshi' else ''}</p>
+        <p>정보 제공용 페이지이며 베팅·거래 기능이나 외부 시장 링크는 없습니다. 본문 수치는
+          {E(data.get("updated_label") or "")} 기준입니다. <a href="/disclaimer.html">면책 고지</a></p>
       </div>
 
       <p class="ip-actions">
@@ -864,9 +852,154 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict) -> str:
 
 
 # ---------------------------------------------------------------------------
+# 마감된 이슈 — 목록에서 빠진 뒤에도 기록이 남은 이슈는 '마감 기록' 페이지로 남긴다
+# ---------------------------------------------------------------------------
+ENDED_MIN_POINTS = 5      # 하루 기록이 이만큼 쌓인 이슈만 페이지로 만든다(얇은 페이지 방지)
+
+
+def ended_issues(hist: dict, live_keys: set, taken: set) -> list:
+    """(key, slug, entry) 목록 — 목록에 없고, 마감일이 지났고, 자동 선정이 아니며, 기록이 충분한 이슈."""
+    today = date.today().isoformat()
+    out = []
+    for key, ent in (hist.get("items") or {}).items():
+        meta = ent.get("meta") or {}
+        if key in live_keys or meta.get("auto"):
+            continue
+        end = (meta.get("end_date") or "")[:10]
+        if not end or end >= today:
+            continue
+        if len(ent.get("points") or []) < ENDED_MIN_POINTS:
+            continue
+        if blocked_reason(meta.get("title", ""), meta.get("question", ""), ""):
+            continue
+        slug = ent.get("slug") or slug_of({"key": key})
+        if slug in taken:
+            continue
+        taken.add(slug)
+        out.append((key, slug, ent))
+    out.sort(key=lambda r: ((r[2].get("meta") or {}).get("end_date") or ""), reverse=True)
+    return out
+
+
+def last_price_note(v: float) -> str:
+    """마지막 기록 값을 글로 — 판정이 아니라 마감 직전 시장 가격이라는 점을 분명히 한다."""
+    if v >= 95:
+        return "마지막 기록에서 시장은 YES 쪽을 거의 확실하게 보고 있었습니다"
+    if v <= 5:
+        return "마지막 기록에서 시장은 NO 쪽을 거의 확실하게 보고 있었습니다"
+    return "마지막 기록 시점까지도 시장의 판단이 한쪽으로 정해지지 않았습니다"
+
+
+def render_ended(key: str, slug: str, ent: dict, items: list, slug_map: dict, data: dict) -> str:
+    meta = ent.get("meta") or {}
+    it = dict(meta, key=key)
+    pts = ent.get("points") or []
+    title = pretty_title(meta.get("title", "")) or "마감된 이슈"
+    cat = meta.get("category", "")
+    cat_label = CAT_LABEL.get(cat, "기타")
+    canonical = f"{SITE}/issues/{slug}.html"
+    first, last = pts[0], pts[-1]
+    page_title = f"{title} — 마감 기록 | 예측판"
+    desc = (f"{title.rstrip('?').strip()} 이슈는 {end_kr(meta.get('end_date', ''))}에 마감됐습니다. "
+            f"예측판이 {short_date(first[0])}부터 {len(pts)}일 동안 기록한 시장 확률 흐름을 정리했습니다.")
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "WebPage", "@id": canonical, "url": canonical, "name": page_title,
+        "headline": title, "description": desc, "inLanguage": "ko-KR",
+        "dateModified": data.get("updated_at") or "",
+        "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE + "/"},
+    }
+    same = [x for x in items if x.get("category") == cat and x["key"] in slug_map][:6]
+    same_html = "\n        ".join(issue_card_row(x, slug_map[x["key"]]) for x in same) \
+        or "<li>같은 분야의 진행 중인 이슈가 없습니다.</li>"
+    body = f"""
+<main class="wrap">
+  <nav class="ip-crumb" aria-label="페이지 위치">
+    <a href="/">예측판 홈</a><span aria-hidden="true">›</span><a href="/issues/">이슈 전체</a>
+    <span aria-hidden="true">›</span><em>마감 기록</em>
+  </nav>
+
+  <article class="page ip-page">
+    <div class="page-in">
+      <header class="ip-head">
+        <span class="ctag {E(cat)}">{CAT_ICON.get(cat, "")} {E(cat_label)}</span>
+        <span class="src-tag">마감</span>
+        <h1>{E(title)}</h1>
+        <p class="ip-meta-line">
+          <span>마감 <b>{E(end_kr(meta.get("end_date", "")))}</b></span>
+          <span>기록 <b>{E(short_date(first[0]))} ~ {E(short_date(last[0]))} · {len(pts)}일</b></span>
+        </p>
+      </header>
+
+      <p class="ip-summary">마지막 기록({E(short_date(last[0]))})의 YES 확률은 <strong>{num1(last[1])}%</strong>였습니다.
+        {E(last_price_note(float(last[1])))}. 실제 결과는 원문 시장의 판정을 따르며, 예측판은 결과를 판정하지 않습니다.</p>
+
+      <section class="ip-sec">
+        <h2>확률 기록</h2>
+        <p>{E(history_sentence(pts))}</p>
+        <table class="ip-hist">
+          <caption>예측판 하루 기록 (그날 마지막 값, 최근 {min(len(pts), 10)}일)</caption>
+          <thead><tr><th>날짜</th><th>YES</th><th>전날 대비</th></tr></thead>
+          <tbody>{history_rows(pts)}</tbody>
+        </table>
+      </section>
+
+      <section class="ip-sec">
+        <h2>이슈 배경</h2>
+        <p>{E(meta.get("explain") or "공개 마켓 데이터를 바탕으로 정리한 이슈입니다.")}</p>
+        {f'<p>{E(meta.get("watch"))}</p>' if meta.get("watch") else ''}
+      </section>
+
+      <section class="ip-sec">
+        <h2>원문 질문</h2>
+        <blockquote class="ip-quote">
+          <p lang="en">{E(meta.get("question") or "")}</p>
+          {f'<p class="ip-opt">선택지 · {E(meta.get("option"))}</p>' if meta.get("option") else ''}
+        </blockquote>
+      </section>
+
+      <section class="ip-sec">
+        <h2>{E(cat_label)} 진행 중인 이슈</h2>
+        <ul class="ip-related">
+        {same_html}
+        </ul>
+      </section>
+
+      <div class="ip-note">
+        <p>정보 제공용 기록이며 베팅·거래 기능이나 외부 시장 링크는 없습니다. <a href="/disclaimer.html">면책 고지</a></p>
+      </div>
+
+      <p class="ip-actions">
+        <a class="btn primary" href="/issues/">이슈 전체 목록</a>
+        <a class="btn" href="/#/live">홈에서 진행 중인 확률 보기</a>
+      </p>
+    </div>
+  </article>
+</main>
+"""
+    return head(page_title, desc, canonical, "article", json.dumps(ld, ensure_ascii=False, indent=2)) + body + FOOT
+
+
+# ---------------------------------------------------------------------------
 # 이슈 허브(/issues/)
 # ---------------------------------------------------------------------------
-def render_hub(items: list, data: dict, slug_map: dict) -> str:
+def ended_hub_block(ended: list) -> str:
+    if not ended:
+        return ""
+    rows = "\n        ".join(
+        f'<li><a href="/issues/{E(slug)}.html"><span class="ip-r-t">{E(pretty_title((ent.get("meta") or {}).get("title", "")))}</span>'
+        f'<span class="ip-r-v">마감 {E(short_date((ent.get("meta") or {}).get("end_date", "")))} · 마지막 {num1(ent["points"][-1][1])}%</span></a></li>'
+        for _, slug, ent in ended)
+    return f"""
+      <section class="ip-sec">
+        <h2>마감된 이슈 <span class="ip-cnt">{len(ended)}개</span></h2>
+        <ul class="ip-related">
+        {rows}
+        </ul>
+      </section>"""
+
+
+def render_hub(items: list, data: dict, slug_map: dict, ended: list | None = None) -> str:
     canonical = f"{SITE}/issues/"
     title = "이슈 전체 — 금리·코인·AI·글로벌 시장 확률 목록 | 예측판"
     desc = (
@@ -919,6 +1052,7 @@ def render_hub(items: list, data: dict, slug_map: dict) -> str:
         이슈를 누르면 배경 해설, 1주·1개월 변화, 거래량·마감일, 원문 질문까지 담은 상세 페이지로 이동합니다.
         홈(<a href="/">yecheukpan.kr</a>)에서는 같은 이슈를 1분 단위 실시간 확률과 한줄 투표로 볼 수 있습니다.</p>
       {"".join(blocks)}
+      {ended_hub_block(ended or [])}
 
       <div class="ip-note">
         <p><strong>안내</strong> · 예측판은 글로벌 공개 시장의 확률을 한국어로 정리하는 정보 사이트입니다.
@@ -1158,6 +1292,37 @@ def home_grid_static(items: list, slug_map: dict, data: dict) -> str:
     )
 
 
+def home_featured_static(items: list, slug_map: dict) -> str:
+    """TOP 3 초기 HTML — app.js 가 데이터를 받으면 같은 자리를 버튼으로 바꾼다."""
+    feat = sorted((x for x in items if x.get("featured") and x["key"] in slug_map),
+                  key=lambda x: x.get("featured_rank") or 9)[:3]
+    if not feat:
+        feat = [x for x in items if x["key"] in slug_map][:3]
+    return "<!-- HOME_FEATURED_START -->" + "".join(
+        f'<a class="topline-it" href="issues/{E(slug_map[x["key"]])}.html">'
+        f'<span class="rk">{i}</span><span class="t">{E(pretty_title(x.get("title", "")))}</span>'
+        f'<span class="p">{num1(x.get("yes"))}%</span></a>'
+        for i, x in enumerate(feat, 1)) + "<!-- HOME_FEATURED_END -->"
+
+
+def home_hot_static(items: list, slug_map: dict) -> str:
+    """인기 이슈 TOP 5 초기 HTML — 주요 이슈 먼저, 그다음 24시간 거래량 순."""
+    pool = [x for x in items if x["key"] in slug_map]
+    pool.sort(key=lambda x: (0 if x.get("featured") else 1, -(float(x.get("volume_24h") or 0))))
+    return "<!-- HOME_HOT_START -->" + "".join(
+        f'<li><span class="rk">{i}</span><span class="hot-t">'
+        f'<a class="ti" href="issues/{E(slug_map[x["key"]])}.html">{E(pretty_title(x.get("title", "")))}</a>'
+        f'<span class="mt">{E(CAT_LABEL.get(x.get("category"), "기타"))} · YES <b>{num1(x.get("yes"))}%</b></span>'
+        f'</span></li>'
+        for i, x in enumerate(pool[:5], 1)) + "<!-- HOME_HOT_END -->"
+
+
+def compact_label(label: str) -> str:
+    """2026년 12월 16일 10:35 (KST) → 12.16 10:35 (app.js setStamp 와 같은 모양)"""
+    m = re.search(r"(\d+)월 (\d+)일 (\d+:\d+)", label or "")
+    return f"{m.group(1)}.{m.group(2)} {m.group(3)}" if m else re.sub(r"\s*\(KST\)", "", label or "")
+
+
 def sync_index_home(items: list, slug_map: dict | None = None, data: dict | None = None) -> None:
     """index.html 의 홈 안쪽 블록(리포트 띠·목록·모달 JSON)을 지금 데이터로 다시 쓴다.
 
@@ -1174,7 +1339,11 @@ def sync_index_home(items: list, slug_map: dict | None = None, data: dict | None
         ("<!-- HOME_READS_START -->", "<!-- HOME_READS_END -->", home_reads_block(items, len(items)), "리포트 블록"),
         ("<!-- ISSUE_REPORTS_JSON_START -->", "<!-- ISSUE_REPORTS_JSON_END -->", issue_report_map(items), "모달 JSON"),
     ) + ((("<!-- HOME_GRID_START -->", "<!-- HOME_GRID_END -->",
-           home_grid_static(items, slug_map, data), "이슈 목록 초기 HTML"),)
+           home_grid_static(items, slug_map, data), "이슈 목록 초기 HTML"),
+          ("<!-- HOME_FEATURED_START -->", "<!-- HOME_FEATURED_END -->",
+           home_featured_static(items, slug_map), "TOP 3 초기 HTML"),
+          ("<!-- HOME_HOT_START -->", "<!-- HOME_HOT_END -->",
+           home_hot_static(items, slug_map), "인기 TOP 5 초기 HTML"),)
          if slug_map is not None and data is not None else ()):
         new_doc, ok = _replace_block(doc, start, end, new)
         if not ok:
@@ -1189,6 +1358,17 @@ def sync_index_home(items: list, slug_map: dict | None = None, data: dict | None
                              lambda m: m.group(1) + E(data["updated_label"]) + m.group(2), doc, count=1)
         if n and new_doc != doc:
             changed.append("갱신 시각")
+            doc = new_doc
+        new_doc, n = re.subn(r'(<b id="updated-at-short">)[^<]*(</b>)',
+                             lambda m: m.group(1) + E(compact_label(data["updated_label"])) + m.group(2),
+                             doc, count=1)
+        if n and new_doc != doc:
+            changed.append("짧은 갱신 시각")
+            doc = new_doc
+        new_doc, n = re.subn(r'(<span class="result-count" id="count">)[^<]*(</span>)',
+                             lambda m: f"{m.group(1)}이슈 {len(items)}개{m.group(2)}", doc, count=1)
+        if n and new_doc != doc:
+            changed.append("이슈 수")
             doc = new_doc
     if changed:
         INDEX_PATH.write_text(doc, encoding="utf-8")
@@ -1218,7 +1398,7 @@ def sync_index_count(count: int) -> None:
 # ---------------------------------------------------------------------------
 # sitemap.xml
 # ---------------------------------------------------------------------------
-def render_sitemap(items: list, data: dict, slug_map: dict) -> str:
+def render_sitemap(items: list, data: dict, slug_map: dict, ended: list | None = None) -> str:
     last = (data.get("updated_at") or "")[:10] or date.today().isoformat()
     urls = [
         (SITE + "/", "hourly", "1.0", last),
@@ -1231,6 +1411,8 @@ def render_sitemap(items: list, data: dict, slug_map: dict) -> str:
     ]
     for x in items:
         urls.append((f"{SITE}/issues/{slug_map[x['key']]}.html", "hourly", "0.8", last))
+    for _, slug, ent in ended or []:
+        urls.append((f"{SITE}/issues/{slug}.html", "monthly", "0.5", (ent["points"][-1][0] or "")[:10]))
 
     # 주간 리포트(/weekly/) — data/weekly_history.json 에 기록된 주차 전부
     try:
@@ -1309,21 +1491,27 @@ def main() -> int:
         used.add(s)
         slug_map[it["key"]] = s
 
+    # 이슈별 하루 기록 — 지금 값을 더하고(드라이런이 아니면 저장), 마감된 이슈를 고른다.
+    hist = issue_history.record(issue_history.load(), data, slug_map)
+    ended = ended_issues(hist, {it["key"] for it in items}, set(slug_map.values()))
+
     if args.sitemap_only:
-        sitemap = render_sitemap(items, data, slug_map)
+        sitemap = render_sitemap(items, data, slug_map, ended)
         if args.dry_run:
             print("(dry-run: sitemap.xml 을 쓰지 않았습니다)")
             return 0
         SITEMAP_PATH.write_text(sitemap, encoding="utf-8")
         n_art = len(articles_lib.sitemap_entries()) if articles_lib is not None else 0
-        print(f"  → sitemap.xml ({len(items) + 6 + n_art}개 URL, 아티클 {n_art}개 포함)")
+        print(f"  → sitemap.xml ({len(items) + len(ended) + 6 + n_art}개 URL, 아티클 {n_art}개 포함)")
         return 0
 
-    pages = {f"{slug_map[it['key']]}.html": render_issue(it, items, data, slug_map) for it in items}
-    pages["index.html"] = render_hub(items, data, slug_map)
-    sitemap = render_sitemap(items, data, slug_map)
+    pages = {f"{slug_map[it['key']]}.html": render_issue(it, items, data, slug_map, hist) for it in items}
+    for key, slug, ent in ended:
+        pages[f"{slug}.html"] = render_ended(key, slug, ent, items, slug_map, data)
+    pages["index.html"] = render_hub(items, data, slug_map, ended)
+    sitemap = render_sitemap(items, data, slug_map, ended)
 
-    print(f"이슈 {len(items)}개 → 페이지 {len(pages)}개 (+ sitemap.xml)")
+    print(f"이슈 {len(items)}개 + 마감 기록 {len(ended)}개 → 페이지 {len(pages)}개 (+ sitemap.xml)")
     for it in items:
         print(f"  - issues/{slug_map[it['key']]}.html  ← {it.get('title')}")
 
@@ -1331,6 +1519,7 @@ def main() -> int:
         print("(dry-run: 파일을 쓰지 않았습니다)")
         return 0
 
+    issue_history.save(hist)
     ISSUES_DIR.mkdir(parents=True, exist_ok=True)
     for name, html_doc in pages.items():
         (ISSUES_DIR / name).write_text(html_doc, encoding="utf-8")
@@ -1390,7 +1579,7 @@ def main() -> int:
 
     SITEMAP_PATH.write_text(sitemap, encoding="utf-8")
     n_art = len(articles_lib.sitemap_entries()) if articles_lib is not None else 0
-    print(f"  → sitemap.xml ({len(items) + 6 + n_art}개 URL, 아티클 {n_art}개 포함)")
+    print(f"  → sitemap.xml ({len(items) + len(ended) + 6 + n_art}개 URL, 아티클 {n_art}개 포함)")
     return 0
 
 
