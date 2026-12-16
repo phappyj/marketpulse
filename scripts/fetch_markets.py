@@ -1481,6 +1481,9 @@ def build_static_pages() -> None:
             paths = ["issues", "og", "sitemap.xml", "index.html"] + extra
             if (ROOT / "data" / "vote_tally.json").exists():
                 paths.append("data/vote_tally.json")
+            # 이슈별 하루 확률 기록(build_issue_pages.py 가 매번 갱신) — 마감 기록 페이지의 재료
+            if (ROOT / "data" / "issue_history.json").exists():
+                paths.append("data/issue_history.json")
             subprocess.run(["git", "add", "-A"] + paths, cwd=str(ROOT), check=True)
             print("  · 생성물 스테이징 완료(issues/, og/, sitemap.xml, index.html)")
         except (OSError, subprocess.CalledProcessError) as e:
