@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Thu, 17 Dec 2026 20:35:19 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 21:40:58 +0900</lastBuildDate>
     <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -28,6 +28,20 @@
       <category>주간 리포트</category>
     </item>
     <item>
+      <title>코스피 5,153.66 마감 — 외국인이 10일째 판 걸 기관 8,374억이 받았다</title>
+      <link>https://yecheukpan.kr/articles/kospi-5153-december-17-2026-institution-8374-foreigner-10days.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5153-december-17-2026-institution-8374-foreigner-10days.html</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 17일 코스피가 2.26% 오른 5,153.66에 마감했습니다. 외국인은 10거래일 연속 순매도(누적 11조9,700억)했지만 기관이 8,374억을 사며 지수를 받쳤습니다. SK하이닉스 자사주 매입이 끝나 기타법인 매수는 215억으로 줄었고, 18일 새벽 마이크론 실적이 남은 관문입니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 5153</category>
+      <category>코스피 5100선 회복</category>
+      <category>기관 순매수 8374억</category>
+      <category>외국인 10거래일 연속 순매도</category>
+      <category>SK하이닉스 자사주 매입 종료</category>
+      <category>삼성전자 179000</category>
+    </item>
+    <item>
       <title>코스피 5,152.70 — 반도체가 5,000선을 되찾았지만, 환율 1,350원이 남았다</title>
       <link>https://yecheukpan.kr/articles/kospi-5152-december-17-2026-semis-rebound-retail-sales.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5152-december-17-2026-semis-rebound-retail-sales.html</guid>
@@ -40,6 +54,20 @@
       <category>SK하이닉스 122만원</category>
       <category>미 11월 소매판매</category>
       <category>소매판매 컨트롤그룹</category>
+    </item>
+    <item>
+      <title>비트코인 45,776달러 — &#x27;연내 4만 달러 아래&#x27; 확률이 하루 만에 50.0% → 31.0%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-45776-december-17-2026-40000-odds-halved-short-cover.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-45776-december-17-2026-40000-odds-halved-short-cover.html</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 17일 비트코인은 42,516달러까지 밀린 뒤 45,776달러로 반등했습니다. 해외 예측 데이터에서 연내 40,000달러 아래 확률은 50.0%에서 31.0%로 반으로 줄었고, 이더리움 1,250달러 아래 확률도 27.5%가 됐습니다. 다만 반등은 숏 커버링 성격이 강하고 ETF에서는 5거래일 연속 10억6,000만 달러가 빠졌습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 45776</category>
+      <category>비트코인 4만달러</category>
+      <category>비트코인 숏 커버링</category>
+      <category>비트코인 선물 미결제약정</category>
+      <category>비트코인 현물 ETF 순유출</category>
+      <category>이더리움 1250달러</category>
     </item>
     <item>
       <title>비트코인 $43,965 — 반도체 랠리에 혼자 남은 밤, 연내 $40,000 아래 50.0%</title>
