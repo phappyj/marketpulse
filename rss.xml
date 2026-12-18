@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Fri, 18 Dec 2026 08:35:21 +0900</lastBuildDate>
-    <pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Fri, 18 Dec 2026 09:10:46 +0900</lastBuildDate>
+    <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -26,6 +26,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>코스피 5,134 약보합 출발 — 필반 +8.65% 랠리에도 삼성전자·SK하이닉스는 차익실현</title>
+      <link>https://yecheukpan.kr/articles/kospi-5134-december-18-2026-micron-afterhours-boj-friday.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5134-december-18-2026-micron-afterhours-boj-friday.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 18일 코스피는 5,134.71(−0.37%)로 약보합 출발했습니다. 간밤 뉴욕은 나스닥 +4.14%, 필라델피아 반도체 +8.65%, 엔비디아 +11.75%로 이틀째 랠리했지만, 마이크론이 사상 최대 실적을 내고도 시간외에서 7%대 하락했습니다. 낮 12시 일본은행 금리 결정과 밤 선물옵션 동시만기가 남았습니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 5134</category>
+      <category>코스피 약보합</category>
+      <category>마이크론 실적 발표</category>
+      <category>마이크론 시간외 하락</category>
+      <category>필라델피아 반도체 8.65%</category>
+      <category>엔비디아 11.75%</category>
+    </item>
+    <item>
+      <title>비트코인 44,984달러 — 새벽 46,500달러를 반납하고, &#x27;연내 4만 달러 아래&#x27; 확률은 43.5%로</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-44984-december-18-2026-40000-odds-rebound-boj.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-44984-december-18-2026-40000-odds-rebound-boj.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 18일 비트코인은 새벽 46,497달러까지 올랐다가 09시 44,984달러로 내려왔습니다. 이더리움은 1,444달러(+6.2%)입니다. 해외 예측 데이터에서 연내 40,000달러 아래 확률은 어젯밤 31.0%에서 43.5%로 되돌아갔고, 이더리움 1,250달러 아래 확률은 24시간 동안 18.5%p 내렸습니다. 낮 12시 일본은행과 ETF 자금 흐름이 다음 변수입니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 44984</category>
+      <category>비트코인 4만달러 확률</category>
+      <category>비트코인 46000달러</category>
+      <category>이더리움 1444</category>
+      <category>숏 청산</category>
+      <category>비트코인 현물 ETF 순유출</category>
     </item>
     <item>
       <title>코스피 5,153.66 마감 — 외국인이 10일째 판 걸 기관 8,374억이 받았다</title>
