@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Fri, 18 Dec 2026 21:30:26 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 21:35:35 +0900</lastBuildDate>
     <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -26,6 +26,20 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>코스피 5,150.48 약보합 마감 — 일본은행 1.50% 인상·닛케이 6만 회복, 외국인은 11거래일 순매도</title>
+      <link>https://yecheukpan.kr/articles/kospi-5150-december-18-2026-boj-150-foreigner-11days.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5150-december-18-2026-boj-150-foreigner-11days.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 18일 코스피는 0.06% 내린 5,150.48로 마감했고 코스닥은 0.47% 오른 746.92였습니다. 일본은행이 기준금리를 1.25%에서 1.50%로 올려 31년 만에 가장 높은 수준으로 만들었고 닛케이는 1.20% 올라 6만 선을 되찾았습니다. 한국은 외국인이 11거래일 연속 순매도했지만 기관이 4,228억 원을 순매수하며 지수 하단을 받쳤습니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 5150</category>
+      <category>코스피 마감</category>
+      <category>일본은행 1.50%</category>
+      <category>일본은행 금리 인상</category>
+      <category>닛케이 60482</category>
+      <category>외국인 11거래일 순매도</category>
     </item>
     <item>
       <title>코스피 개장 초 5,134까지 밀렸다가 반등 — 필반 +8.65% 랠리와 마이크론 시간외 하락 사이</title>
@@ -54,6 +68,20 @@
       <category>이더리움 1444</category>
       <category>숏 청산</category>
       <category>비트코인 현물 ETF 순유출</category>
+    </item>
+    <item>
+      <title>비트코인 44,472달러 — 일본은행 인상·동시만기 앞두고 44.5천선, &#x27;연내 4만 달러 아래&#x27; 확률 41.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-44472-december-18-2026-40000-odds-jump-boj-quad-witching.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-44472-december-18-2026-40000-odds-jump-boj-quad-witching.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 18일 비트코인은 44,472달러로 24시간 소폭 하락했습니다. 일본은행이 1.50%로 금리를 올리고 밤 23:30 미국 선물옵션 동시만기를 앞둔 가운데, 해외 예측 데이터에서 연내 40,000달러 아래 확률은 41.5%로 전일 31.0%에서 10.5%p 올랐습니다. 미국 현물 ETF는 6거래일 연속 순유출인 반면 이더리움 ETF에는 4,920만 달러가 들어왔습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 44472</category>
+      <category>비트코인 4만달러 확률</category>
+      <category>비트코인 연내 40000</category>
+      <category>이더리움 1438</category>
+      <category>비트코인 현물 ETF 순유출</category>
+      <category>이더리움 ETF 유입</category>
     </item>
     <item>
       <title>코스피 5,153.66 마감 — 외국인이 10일째 판 걸 기관 8,374억이 받았다</title>
