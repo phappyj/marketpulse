@@ -69,6 +69,37 @@ FAMILY_ORDER = {f[0]: i for i, f in enumerate(FAMILIES)}
 GROUP_MIN = 2
 
 
+# ---------------------------------------------------------------------------
+# 같은 질문, 다른 출처 — 이슈 페이지 통합(2026-12-19)
+# ---------------------------------------------------------------------------
+# 두 출처가 사실상 같은 질문(같은 회의·같은 기준선·같은 마감)을 따로 올리면 이슈 페이지가
+# 두 개로 갈라져 거의 같은 페이지가 된다. 아래 표의 왼쪽(따라가는 쪽) 이슈는 페이지를 따로
+# 만들지 않고, 오른쪽(대표) 이슈 페이지에 "같은 질문, 다른 출처" 칸으로 함께 보여 준다.
+# 옛 주소(따라가는 쪽 페이지)는 대표 페이지로 자동 이동하는 안내 페이지로 남긴다.
+# key 는 '.' 과 '-' 를 같은 것으로 본다. 두 이슈가 모두 진행 중일 때만 합친다.
+SAME_QUESTION = {
+    # 2027년 1월 FOMC 0.25%p 인상 — Kalshi 회의 결정 질문 → Polymarket 대표 이슈
+    "kalshi-kxfeddecision-27jan-h25": "fed-jan-hike",
+    # 비트코인 연내 $40,000 아래 도달 — Polymarket 자동 선정 질문 → Kalshi 대표 이슈
+    "auto-7494893": "kalshi-kxbtcminy-27jan01-40000.00",
+}
+
+
+def _nk(key: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", str(key or "").strip().lower()).strip("-")
+
+
+def same_question_map(items: list) -> dict:
+    """{따라가는 이슈 key: 대표 이슈 key} — 두 이슈가 지금 목록에 모두 있을 때만."""
+    live = {_nk(it.get("key")): it.get("key") for it in items if it.get("key")}
+    out = {}
+    for dup, primary in SAME_QUESTION.items():
+        d, p = live.get(_nk(dup)), live.get(_nk(primary))
+        if d and p and d != p:
+            out[d] = p
+    return out
+
+
 def group_slug(fid: str) -> str:
     return f"group-{fid}"
 

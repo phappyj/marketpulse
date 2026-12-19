@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import pathlib
 import re
+from datetime import date, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ARTICLES_PATH = ROOT / "data" / "articles.json"
@@ -50,14 +51,141 @@ def slug_of(key: str) -> str:
     return s or "issue-0"
 
 
+# ---------------------------------------------------------------------------
+# 하루 시황 기록(일일 시황) 규칙 — 2026-12-19 AdSense '가치가 별로 없는 콘텐츠' 대응
+# ---------------------------------------------------------------------------
+# 비트코인·코스피처럼 매일 같은 골격으로 쓰는 하루짜리 시황 글은 서로 비슷해 보이기 쉽다.
+# 그래서 이런 글은
+#   1) 개별 페이지를 noindex,follow 로 두고 sitemap 에서 뺀다(주소·내용은 그대로 남긴다),
+#   2) 주(월~일) 단위 "시황 기록 묶음" 페이지(/articles/week-YYYY-wNN.html)에 날짜별 핵심 숫자·요약을
+#      모아 그 묶음 페이지를 색인한다.
+# 판정 순서
+#   - articles.json 항목에 "daily": true/false 가 있으면 그 값을 그대로 쓴다(운영자가 직접 지정).
+#   - format 이 guide 면 하루 기록이 아니다. format 이 flash(속보형)면 하루 기록이다.
+#   - slug 가 시장 이름으로 시작하고(bitcoin-, kospi-, nasdaq- …) 가격 숫자나 날짜(12월 18일 등)를
+#     담고 있으면 하루 기록이다. 예: bitcoin-44472-december-18-2026-…, kospi-5150-december-18-2026-…
+#   - 금리 확률 일일 점검(fed-…-hike-odds-…-december-14-2026)처럼 날짜가 박힌 확률 점검 글도 하루 기록이다.
+# 새 일일 시황 글을 articles.json 에 추가하면 build_articles.py 가 위 규칙을 자동으로 적용한다.
+MONTHS = ("january|february|march|april|may|june|july|august|september|october|november|december")
+DAY_DATE_RE = re.compile(rf"-(?:{MONTHS})-\d{{1,2}}-20\d\d(?:-|$)")
+MARKET_PREFIX_RE = re.compile(r"^(?:bitcoin|btc|ethereum|eth|kospi|kosdaq|nasdaq|phlx|sp500|dow|nikkei)-")
+ODDS_CHECK_RE = re.compile(r"^(?:fed|fomc)-.*-odds-")
+PRICE_TOKEN_RE = re.compile(r"(?:^|-)(\d{3,6})(?=-|$)")
+
+DIGEST_MIN = 3          # 하루 기록이 이보다 적은 주의 묶음 페이지는 noindex,follow (sitemap 제외)
+
+
+def _has_price_token(slug: str) -> bool:
+    for m in PRICE_TOKEN_RE.finditer(slug):
+        n = m.group(1)
+        if not (len(n) == 4 and n.startswith("20")):   # 2026 같은 연도는 가격 숫자가 아니다
+            return True
+    return False
+
+
+def is_daily(a: dict) -> bool:
+    """하루 시황 기록인지(위 규칙)."""
+    flag = a.get("daily")
+    if isinstance(flag, bool):
+        return flag
+    fmt = a.get("format")
+    if fmt == "guide":
+        return False
+    if fmt == "flash":
+        return True
+    slug = str(a.get("slug") or "")
+    if MARKET_PREFIX_RE.match(slug) and (DAY_DATE_RE.search(slug) or _has_price_token(slug)):
+        return True
+    if ODDS_CHECK_RE.match(slug) and DAY_DATE_RE.search(slug):
+        return True
+    return False
+
+
+SERIES = [
+    # (id, 이름, slug 접두어)
+    ("coin", "비트코인·코인", ("bitcoin-", "btc-", "ethereum-", "eth-")),
+    ("stocks", "코스피·증시", ("kospi-", "kosdaq-", "nasdaq-", "phlx-", "sp500-", "dow-", "nikkei-")),
+    ("rates", "미국 금리 확률", ("fed-", "fomc-")),
+]
+
+
+def series_of(a: dict) -> tuple[str, str]:
+    slug = str(a.get("slug") or "")
+    for sid, name, prefixes in SERIES:
+        if slug.startswith(prefixes):
+            return sid, name
+    return "etc", "기타 시황"
+
+
+def _day(a: dict) -> date | None:
+    try:
+        return date.fromisoformat(str(a.get("published") or "")[:10])
+    except ValueError:
+        return None
+
+
+def week_id(d: date) -> str:
+    y, w, _ = d.isocalendar()
+    return f"{y}-w{w:02d}"
+
+
+def daily_weeks(items: list | None = None) -> list:
+    """하루 기록을 주(월~일) 단위로 묶는다. 최신 주가 먼저.
+
+    [{"id": "2026-w51", "start": date, "end": date, "items": [아티클…(날짜 오름차순)],
+      "indexable": bool}]
+    """
+    items = articles() if items is None else items
+    weeks: dict[str, dict] = {}
+    for a in items:
+        if not is_daily(a):
+            continue
+        d = _day(a)
+        if d is None:
+            continue
+        wid = week_id(d)
+        start = d - timedelta(days=d.weekday())
+        w = weeks.setdefault(wid, {"id": wid, "start": start, "end": start + timedelta(days=6),
+                                   "items": []})
+        w["items"].append(a)
+    out = sorted(weeks.values(), key=lambda w: w["id"], reverse=True)
+    for w in out:
+        w["items"].sort(key=lambda a: (str(a.get("published") or ""), str(a.get("data_as_of") or ""),
+                                       str(a.get("slug"))))
+        w["indexable"] = len(w["items"]) >= DIGEST_MIN
+    return out
+
+
+def digest_slug(wid: str) -> str:
+    return f"week-{wid}"
+
+
+def digest_of(a: dict) -> str | None:
+    """하루 기록이 속한 주간 묶음 페이지 slug(하루 기록이 아니면 None)."""
+    if not is_daily(a):
+        return None
+    d = _day(a)
+    return digest_slug(week_id(d)) if d else None
+
+
 def sitemap_entries() -> list:
-    """[(loc, changefreq, priority, lastmod)] — /articles/ 와 각 아티클."""
+    """[(loc, changefreq, priority, lastmod)] — /articles/, 색인 아티클, 주간 시황 묶음.
+
+    하루 시황 기록(is_daily)은 noindex,follow 라 넣지 않고, 대신 주간 묶음 페이지를 넣는다.
+    """
     items = articles()
     if not items:
         return []
     last = max(str(a.get("updated") or a.get("published") or "") for a in items)[:10]
     out = [(SITE + "/articles/", "weekly", "0.7", last)]
     for a in items:
+        if is_daily(a):
+            continue
         mod = str(a.get("updated") or a.get("published") or "")[:10]
         out.append((f"{SITE}/articles/{a['slug']}.html", "monthly", "0.7", mod))
+    for w in daily_weeks(items):
+        if not w["indexable"]:
+            continue
+        mod = max(str(a.get("updated") or a.get("published") or "") for a in w["items"])[:10]
+        out.append((f"{SITE}/articles/{digest_slug(w['id'])}.html", "weekly", "0.6", mod))
     return out

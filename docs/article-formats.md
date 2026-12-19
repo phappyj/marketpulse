@@ -26,6 +26,39 @@ AdSense '가치가 별로 없는 콘텐츠' 대응으로 **향후 생성되는 �
 - **내부 링크**: `related_keys`는 `data/markets.json` 에 실제로 있는 key만 적는다. 마켓이 사라져도 빌더가
   링크를 빼므로 404가 남지 않는다.
 
+## 하루 시황 기록(일일 시황) 규칙 — 2026-12-19 추가
+
+비트코인·코스피처럼 매일 같은 골격으로 쓰는 하루짜리 시황 글은 페이지끼리 비슷해 보이기 쉽다.
+그래서 `scripts/articles_lib.py`의 `is_daily()` 규칙에 맞는 글은 빌드할 때 자동으로 이렇게 처리한다.
+
+1. **개별 페이지는 `noindex,follow`** — 주소와 내용은 그대로 남지만 검색 색인과 `sitemap.xml`에서는 빠진다.
+   글 맨 위에 "하루 시황 기록" 안내와 그 주의 묶음 페이지 링크가 붙는다.
+2. **주간 묶음 페이지** `/articles/week-YYYY-wNN.html`(월~일) — 그 주의 하루 기록을 시리즈(비트코인·코인 /
+   코스피·증시 / 미국 금리 확률)별 표와 날짜별 요약으로 모은다. 표의 숫자마다 출처와 데이터 기준 시각이 붙는다.
+   하루 기록이 3편 이상인 주만 색인·사이트맵에 넣는다(`DIGEST_MIN`).
+3. **목록(/articles/)** — 하루 기록은 카드로 늘어놓지 않고 "하루 시황 기록 — 주간 묶음" 목록으로 보여 준다.
+
+판정 순서(위에서 먼저 맞는 것):
+
+| 조건 | 결과 |
+|---|---|
+| 항목에 `"daily": true` / `"daily": false` | 그 값을 그대로 쓴다(운영자 지정) |
+| `format: "guide"` | 하루 기록 아님 |
+| `format: "flash"` | 하루 기록 |
+| slug 가 시장 이름(`bitcoin-`, `kospi-`, `nasdaq-`, `phlx-`, `ethereum-` …)으로 시작하고 가격 숫자나 날짜(`december-18-2026`)를 담음 | 하루 기록 |
+| slug 가 `fed-`/`fomc-`로 시작하고 `-odds-`와 날짜를 담음(금리 확률 일일 점검) | 하루 기록 |
+
+새 일일 시황 글은 지금처럼 `bitcoin-44472-december-18-2026-…`, `kospi-5150-december-18-2026-…` 형식의 slug 로
+`data/articles.json`에 넣고 `python3 scripts/build_articles.py`를 돌리면 위 규칙이 자동으로 적용된다.
+하루 기록이 아닌 해설(예: 실적 발표 분석)이 시장 이름으로 시작하면 `"daily": false`를 넣는다.
+
+### 숫자 출처·기준 시각 라벨
+
+- 헤드라인 수치: `headline_number.source`(출처 · 시각)와 `data_as_of`를 함께 표시한다.
+- 비교표·핵심 요약 아래: "출처 · {헤드라인 출처}(시세·지표), 해외 공개 예측 데이터(확률) · 데이터 기준 {data_as_of}"를
+  자동으로 붙인다. 표의 출처가 헤드라인과 다르면 `table.source`에 적는다(그 값이 우선).
+- "이 글에 나온 확률" 목록: 확률 출처와 페이지를 만든 시점의 기준 시각을 붙인다.
+
 ## `data/articles.json` 필드
 
 ```jsonc
@@ -33,6 +66,7 @@ AdSense '가치가 별로 없는 콘텐츠' 대응으로 **향후 생성되는 �
   "slug": "fomc-rate-hike-odds-guide",        // 파일명. guide는 날짜를 넣지 않은 에버그린 slug
   "category": "economy",                        // economy | crypto | ai | global
   "format": "guide",                            // flash | analysis | guide (없으면 analysis)
+  "daily": false,                               // 선택. 하루 시황 기록 여부를 직접 지정(없으면 slug 규칙으로 판정)
   "title": "…",                                 // 본문 H1
   "seo_title": "…",                             // <title>
   "description": "…",                           // meta description (150~200자)
@@ -44,7 +78,7 @@ AdSense '가치가 별로 없는 콘텐츠' 대응으로 **향후 생성되는 �
   "dek": "…",                                   // 부제 한 줄
   "lead": "…",                                  // 리드 문단
   "points": ["…"],                              // 핵심 요약 (3~5개)
-  "table": {"caption": "…", "head": ["…"], "rows": [["…"]], "note": "…"},
+  "table": {"caption": "…", "head": ["…"], "rows": [["…"]], "note": "…", "source": "…(선택)"},
   "sections": [{"id": "…", "h2": "…", "html": "<p>…</p>"}],
   "faq": [{"q": "…", "a": "…"}],
   "ref_topic": "rates",                         // 참고 자산 표 주제(asset_refs.TOPICS)

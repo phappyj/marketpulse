@@ -37,6 +37,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import articles_lib  # noqa: E402
 import asset_refs  # noqa: E402
+import issue_families as FAM  # noqa: E402
 import source_label as SL  # noqa: E402
 
 MARKETS_PATH = ROOT / "data" / "markets.json"
@@ -46,7 +47,7 @@ SITE = "https://yecheukpan.kr"
 SITE_NAME = "예측판 YECHEUKPAN"
 GA_ID = "G-D0QGKN71ZE"
 ADSENSE = "ca-pub-3318185141094112"
-CSS_VER = "20261219a"
+CSS_VER = "20261219b"
 SHARE_VER = "20261207sh1"          # assets/share.css · assets/share.js 캐시 무효화
 AUTHOR_NAME = "예측판 운영자"
 AUTHOR_URL = SITE + "/about.html"
@@ -231,12 +232,47 @@ def footer(source: str = "article") -> str:
 # ---------------------------------------------------------------------------
 # 이슈 내부 링크 — markets.json 에 실제로 있는 마켓만
 # ---------------------------------------------------------------------------
+MARKET_ASOF = ""   # markets.json updated_at — 관련 확률 목록의 '기준 시각' 라벨에 쓴다
+
+
 def market_index() -> dict:
+    global MARKET_ASOF
     try:
         data = json.loads(MARKETS_PATH.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
-    return {it["key"]: it for it in (data.get("items") or []) if it.get("key")}
+    MARKET_ASOF = str(data.get("updated_at") or "")
+    items = [it for it in (data.get("items") or []) if it.get("key")]
+    idx = {it["key"]: it for it in items}
+    # 같은 질문을 대표 이슈 페이지로 합친 경우, 따라가는 쪽 key 는 대표 이슈로 연결한다.
+    for dup, primary in FAM.same_question_map(items).items():
+        idx[dup] = idx[primary]
+    return idx
+
+
+def kst_short(iso: str) -> str:
+    """'2026-12-19T18:35:35+09:00' → '2026-12-19 18:35 (KST)'."""
+    m = re.match(r"(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})", str(iso or ""))
+    return f"{m.group(1)} {m.group(2)} (KST)" if m else str(iso or "")
+
+
+def source_names(a: dict) -> str:
+    """아티클 숫자의 출처 이름 — 헤드라인 수치 출처(시세·지표) + 확률 출처."""
+    hn = a.get("headline_number") or {}
+    name = str(hn.get("source") or "").split(" · ")[0].strip()
+    prob = SL.label()
+    if not name:
+        return prob
+    if prob in name:
+        return name
+    return f"{name}(시세·지표), {prob}(확률)"
+
+
+def src_line(a: dict, what: str = "") -> str:
+    """표·요약 아래에 붙이는 '출처 · 기준 시각' 한 줄."""
+    head = f"{what} " if what else ""
+    return (f'<p class="art-src">{E(head)}출처 · {E(source_names(a))} · '
+            f'데이터 기준 {E(str(a.get("data_as_of") or ""))}</p>')
 
 
 def delta_html(v) -> str:
@@ -252,13 +288,15 @@ def delta_html(v) -> str:
 
 def related_links(keys: list, idx: dict) -> list:
     out = []
+    seen = set()
     for key in keys or []:
         it = idx.get(key)
         if not it:
             continue
-        slug = articles_lib.slug_of(key)
-        if not (ROOT / "issues" / f"{slug}.html").exists():
+        slug = articles_lib.slug_of(it.get("key") or key)
+        if slug in seen or not (ROOT / "issues" / f"{slug}.html").exists():
             continue
+        seen.add(slug)
         src = it.get("source") or ""
         badge = SL.cls(src)
         try:
@@ -291,6 +329,7 @@ def related_block(article: dict, idx: dict, others: dict) -> str:
         <ul class="ip-related">
 {lis}
         </ul>
+        <p class="art-src">확률 출처 · {E(SL.label())} · 기준 {E(kst_short(MARKET_ASOF))} (이 페이지를 만든 시점의 저장값)</p>
         <p class="ip-small">숫자를 누르면 실시간 확률 페이지로 이동합니다. 글에 적힌 값은 작성 시점의 저장값이고,
           이슈 페이지에서는 1분 실시간 갱신 항목과 2시간 저장값 항목을 구분해 표시합니다.</p>
       </section>""")
@@ -353,7 +392,7 @@ def share_bar(title: str, text: str, url: str, kind: str = "article",
 # ---------------------------------------------------------------------------
 # 개별 아티클
 # ---------------------------------------------------------------------------
-def render_table(tbl: dict) -> str:
+def render_table(tbl: dict, a: dict | None = None) -> str:
     if not tbl:
         return ""
     head_cells = "".join(f"<th>{E(h)}</th>" for h in tbl.get("head") or [])
@@ -370,7 +409,18 @@ def render_table(tbl: dict) -> str:
           </tbody>
         </table>
         <p class="art-note">{E(tbl.get("note") or "")}</p>
+        {src_line_tbl(tbl, a)}
       </div>"""
+
+
+def src_line_tbl(tbl: dict, a: dict | None) -> str:
+    """표 아래 출처·기준 시각. 표에 source 가 따로 있으면 그것을 쓴다."""
+    if not a:
+        return ""
+    if tbl.get("source"):
+        return (f'<p class="art-src">표 출처 · {E(str(tbl["source"]))} · '
+                f'데이터 기준 {E(str(a.get("data_as_of") or ""))}</p>')
+    return src_line(a, "표")
 
 
 def _read_minutes(a: dict) -> int:
@@ -382,8 +432,22 @@ def _read_minutes(a: dict) -> int:
     return max(2, round(len(text) / 500))
 
 
-def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> str:
+def daily_notice(a: dict, weeks_by_slug: dict) -> str:
+    """하루 시황 기록 글 맨 위 안내 — 주간 묶음 페이지로 이어 준다."""
+    w = weeks_by_slug.get(articles_lib.digest_of(a) or "")
+    if not w:
+        return ""
+    return f"""      <div class="art-daily-note">
+        <p><strong>하루 시황 기록</strong> · 이 글은 {E(kday(str(a.get("published") or "")))} 하루의 숫자를 정리한 기록입니다.
+          같은 주의 흐름은 <a href="/articles/{articles_lib.digest_slug(w["id"])}.html">{E(week_title(w))}</a>에서
+          날짜별 핵심 숫자와 함께 이어 읽을 수 있습니다.</p>
+      </div>"""
+
+
+def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str,
+                   weeks_by_slug: dict | None = None) -> str:
     url = f"{SITE}/articles/{a['slug']}.html"
+    daily = articles_lib.is_daily(a)
     cats = articles_lib.CAT_LABEL.get(a.get("category"), "리포트")
     icon = articles_lib.CAT_ICON.get(a.get("category"), "📄")
     hn = a.get("headline_number") or {}
@@ -464,7 +528,7 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
         </div>
       </section>"""
 
-    table_html = render_table(a.get("table") or {})
+    table_html = render_table(a.get("table") or {}, a)
     # 주제와 같이 움직이는 참고 자산(코인·국내주·미국주) — 투자 권유 아님 표.
     #   articles.json 에 ref_topic / ref_assets 를 넣으면 그 주제·항목을 우선 쓴다.
     ref_text = " ".join([
@@ -529,6 +593,8 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
         og_image=og_url,
         published=str(a.get("published") or ""),
         jsonld=[ld_article],
+        # 하루 시황 기록은 개별 페이지를 색인하지 않고 주간 묶음 페이지를 색인한다(articles_lib.is_daily).
+        robots=("noindex,follow" if daily else "index,follow,max-image-preview:large"),
     ) + header("articles") + f"""
 <main class="wrap">
   <nav class="ip-crumb" aria-label="페이지 위치">
@@ -550,9 +616,11 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
           <span>최종 수정 <b>{E(upd_day)}</b></span>
           <span>데이터 기준 <b>{E(a.get("data_as_of", ""))}</b></span>
           <span>읽기 약 <b>{read_min}분</b></span>
-          <span>출처 <b>해외 공개 예측 데이터</b></span>
+          <span>출처 <b>{E(source_names(a))}</b></span>
         </p>
       </header>
+
+{daily_notice(a, weeks_by_slug or {}) if daily else ""}
 
 {sh_top}
 
@@ -563,6 +631,7 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
       <div class="art-points">
         <span class="art-points-h">{'핵심 요약' if fmt in ('guide', 'flash') else '3줄 요약'}</span>
         <ul>{points}</ul>
+        {src_line(a)}
       </div>
 
       <nav class="art-toc" aria-label="목차">
@@ -637,7 +706,9 @@ def render_card(a: dict, idx: dict) -> str:
         </a>"""
 
 
-def render_index(items: list, doc: dict, idx: dict) -> str:
+def render_index(items: list, doc: dict, idx: dict, weeks: list | None = None) -> str:
+    # 하루 시황 기록은 카드로 늘어놓지 않고 아래 '주간 묶음' 목록으로 보여 준다.
+    items = [a for a in items if not articles_lib.is_daily(a)]
     url = f"{SITE}/articles/"
     title = "확률 리포트 — 시장 확률로 읽는 금리·코인 해설 | 예측판"
     desc = ("금리·코인·AI 이슈를 글로벌 예측시장의 확률 데이터로 풀어 쓰는 예측판의 검색형 해설 아카이브입니다. "
@@ -671,6 +742,10 @@ def render_index(items: list, doc: dict, idx: dict) -> str:
                     {"@type": "ListItem", "position": i + 1,
                      "url": f"{SITE}/articles/{a['slug']}.html", "name": a["title"]}
                     for i, a in enumerate(items)
+                ] + [
+                    {"@type": "ListItem", "position": len(items) + j + 1,
+                     "url": f"{SITE}/articles/{articles_lib.digest_slug(w['id'])}.html", "name": week_title(w)}
+                    for j, w in enumerate(weeks or []) if w.get("indexable")
                 ],
             },
             {
@@ -707,7 +782,7 @@ def render_index(items: list, doc: dict, idx: dict) -> str:
           ③ 배경과 상반된 시각 ④ 리스크·관전 포인트 ⑤ 자주 묻는 질문 순서로 정리합니다.
           수치는 해외 공개 예측 데이터가 공개한 값을 그대로 옮긴 것이며, 글마다 데이터 기준 시각을 밝힙니다.
           글은 <strong>속보형(짧은 수치 정리) · 해설형(배경·상반된 시각) · 심층 가이드(방법·기준 설명)</strong> 세 가지
-          포맷으로 나뉩니다.</p>
+          포맷으로 나뉩니다. 비트코인·코스피 같은 하루짜리 시황 기록은 주 단위 묶음 페이지로 모아 보여 줍니다.</p>
         <p><strong>누가 쓰나요</strong> — 예측판 운영자가 직접 작성하고 검토합니다. 자동 번역문을 그대로 싣지 않으며,
           모든 글에 작성자·발행일·최종 수정일과 출처, 문의 창구를 표시합니다. 편집 원칙과 AI 보조 사용 안내는 <a href="/about.html">서비스 소개</a>에 있습니다.</p>
         <p><strong>무엇을 하지 않나요</strong> — 베팅·거래·투자 권유는 하지 않습니다. 예측판은 매매 기능이 없는 정보 사이트이고,
@@ -728,6 +803,8 @@ def render_index(items: list, doc: dict, idx: dict) -> str:
 {cards}
       </div>
       <p class="art-empty" id="art-empty" hidden>조건에 맞는 리포트가 없습니다. 다른 키워드로 찾아보세요.</p>
+
+{digest_list_block(weeks or [])}
 
       <section class="ip-sec">
         <h2>함께 보면 좋은 페이지</h2>
@@ -800,6 +877,197 @@ def render_index(items: list, doc: dict, idx: dict) -> str:
 }})();
 </script>
 """ + footer("article-index"))
+
+
+# ---------------------------------------------------------------------------
+# 주간 시황 기록 묶음 — 하루 시황 기록(articles_lib.is_daily)을 주 단위로 모은 색인 페이지
+# ---------------------------------------------------------------------------
+def kday(iso_day: str) -> str:
+    """'2026-12-18' → '12월 18일'."""
+    try:
+        d = date.fromisoformat(iso_day[:10])
+    except ValueError:
+        return iso_day
+    return f"{d.month}월 {d.day}일"
+
+
+def week_range(w: dict) -> str:
+    s, e = w["start"], w["end"]
+    if s.month == e.month:
+        return f"{s.month}월 {s.day}일~{e.day}일"
+    return f"{s.month}월 {s.day}일~{e.month}월 {e.day}일"
+
+
+def week_title(w: dict) -> str:
+    return f"{week_range(w)} 시황 기록 묶음"
+
+
+def digest_src(a: dict) -> str:
+    """묶음 표의 '출처 · 기준 시각' 칸. 헤드라인 출처에 시각이 이미 있으면 그대로 쓴다."""
+    hn = a.get("headline_number") or {}
+    src = str(hn.get("source") or SL.label()).strip()
+    if re.search(r"\d{1,2}:\d{2}", src):
+        return src
+    return f"{src} · 데이터 기준 {a.get('data_as_of') or ''}"
+
+
+def series_counts(w: dict) -> list:
+    counts: dict[str, list] = {}
+    for a in w["items"]:
+        sid, name = articles_lib.series_of(a)
+        counts.setdefault(sid, [name, 0])[1] += 1
+    order = [sid for sid, _, _ in articles_lib.SERIES] + ["etc"]
+    return [(sid, counts[sid][0], counts[sid][1]) for sid in order if sid in counts]
+
+
+def render_digest(w: dict, prev_w: dict | None, next_w: dict | None) -> str:
+    slug = articles_lib.digest_slug(w["id"])
+    url = f"{SITE}/articles/{slug}.html"
+    n = len(w["items"])
+    sc = series_counts(w)
+    sc_txt = ", ".join(f"{name} {cnt}편" for _, name, cnt in sc)
+    upd = max(str(a.get("updated") or a.get("published") or "") for a in w["items"])[:10]
+    title = f"{w['start'].year}년 {week_title(w)} — 하루 시황 리포트 {n}편 | 예측판"
+    desc = (f"{w['start'].year}년 {week_range(w)} 예측판이 날마다 쓴 시황 리포트 {n}편({sc_txt})의 "
+            "핵심 숫자와 요약을 출처·기준 시각과 함께 한 페이지에 모았습니다.")
+
+    # 시리즈별 핵심 숫자 표
+    tables = []
+    for sid, name, cnt in sc:
+        rows = []
+        for a in w["items"]:
+            if articles_lib.series_of(a)[0] != sid:
+                continue
+            hn = a.get("headline_number") or {}
+            rows.append(
+                f'          <tr><td>{E(kday(str(a.get("published") or "")))}</td>'
+                f'<td><a href="/articles/{a["slug"]}.html"><b>{E(str(hn.get("value") or "—"))}</b></a></td>'
+                f'<td>{E(str(hn.get("label") or a.get("title") or ""))}</td>'
+                f'<td>{E(digest_src(a))}</td></tr>')
+        tables.append(f"""      <section class="ip-sec" id="sum-{sid}">
+        <h2>{E(name)} — 날짜별 핵심 숫자 ({cnt}편)</h2>
+        <div class="art-table">
+          <table>
+            <caption>{E(week_range(w))} {E(name)} 하루 기록의 대표 수치</caption>
+            <thead><tr><th>날짜</th><th>핵심 숫자</th><th>무엇을 쟀나</th><th>출처 · 기준 시각</th></tr></thead>
+            <tbody>
+{chr(10).join(rows)}
+            </tbody>
+          </table>
+          <p class="art-note">숫자를 누르면 그날의 전체 리포트가 열립니다. 확률은 시장 참가자들이 매긴 값이며 결과를 보장하지 않습니다.</p>
+        </div>
+      </section>""")
+
+    # 날짜별 요약
+    entries = []
+    for a in w["items"]:
+        _, name = articles_lib.series_of(a)
+        pts = "".join(f"<li>{E(p)}</li>" for p in (a.get("points") or [])[:4])
+        entries.append(f"""        <article class="art-day" id="{E(a['slug'])}">
+          <h3><span class="art-day-d">{E(kday(str(a.get("published") or "")))} · {E(name)}</span>
+            <a href="/articles/{a['slug']}.html">{E(a["title"])}</a></h3>
+          <p class="art-dek">{E(a.get("dek", ""))}</p>
+          <ul>{pts}</ul>
+          {src_line(a)}
+        </article>""")
+
+    nav = []
+    if prev_w:
+        nav.append(f'<a class="btn" href="/articles/{articles_lib.digest_slug(prev_w["id"])}.html">← {E(week_title(prev_w))}</a>')
+    if next_w:
+        nav.append(f'<a class="btn" href="/articles/{articles_lib.digest_slug(next_w["id"])}.html">{E(week_title(next_w))} →</a>')
+    nav.append('<a class="btn ghost" href="/articles/">확률 리포트 전체</a>')
+
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "CollectionPage", "@id": url, "url": url, "name": week_title(w),
+             "description": desc, "inLanguage": "ko-KR", "dateModified": upd + "T09:00:00+09:00",
+             "author": {"@type": "Person", "name": AUTHOR_NAME, "url": AUTHOR_URL},
+             "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE + "/"}},
+            {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1,
+                 "url": f"{SITE}/articles/{a['slug']}.html", "name": a["title"]}
+                for i, a in enumerate(w["items"])]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "예측판", "item": SITE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "확률 리포트", "item": SITE + "/articles/"},
+                {"@type": "ListItem", "position": 3, "name": week_title(w), "item": url}]},
+        ],
+    }
+    robots = "index,follow,max-image-preview:large" if w["indexable"] else "noindex,follow"
+
+    return (head(title=title, description=desc, canonical=url,
+                 keywords=f"주간 시황, 비트코인 시황, 코스피 시황, {week_range(w)} 시황, 예측판",
+                 og_type="website", jsonld=[ld], robots=robots)
+            + header("articles") + f"""
+<main class="wrap">
+  <nav class="ip-crumb" aria-label="페이지 위치">
+    <a href="/">예측판 홈</a><span aria-hidden="true">›</span><a href="/articles/">확률 리포트</a>
+    <span aria-hidden="true">›</span><em>시황 기록 묶음</em>
+  </nav>
+
+  <article class="page ip-page art-page">
+    <div class="page-in">
+
+      <header class="ip-head">
+        <span class="art-tag">주간 시황 기록</span>
+        <h1>{E(week_title(w))}</h1>
+        <p class="art-dek">{E(week_range(w))} 하루 시황 리포트 {n}편({E(sc_txt)})의 핵심 숫자와 요약을 모았습니다.</p>
+        <p class="ip-meta-line">
+          <span>작성 <b>{E(AUTHOR_NAME)}</b></span>
+          <span>기간 <b>{E(w["start"].isoformat())} ~ {E(w["end"].isoformat())}</b></span>
+          <span>최종 수정 <b>{E(upd)}</b></span>
+          <span>하루 기록 <b>{n}편</b></span>
+        </p>
+      </header>
+
+      <div class="art-intro">
+        <p>예측판은 비트코인·코스피처럼 날마다 움직이는 시장을 짧은 시황 리포트로 기록합니다. 하루짜리 글은 같은 형식이
+          반복되기 때문에, 한 주의 기록을 이 페이지에 모아 날짜별 숫자를 이어서 볼 수 있게 했습니다.
+          표의 숫자마다 출처와 데이터 기준 시각을 적었고, 제목을 누르면 그날의 전체 글이 열립니다.</p>
+      </div>
+
+{chr(10).join(tables)}
+
+      <section class="ip-sec" id="days">
+        <h2>날짜별 요약</h2>
+{chr(10).join(entries)}
+      </section>
+
+      <div class="ip-note">
+        <p><strong>안내</strong> · 예측판은 글로벌 공개 시장의 확률을 한국어로 정리하는 정보 사이트입니다.
+          회원가입·입금·베팅·거래 기능이 없습니다. 확률은 결과를 보장하지 않으며 투자 판단의 근거가 될 수 없습니다.</p>
+        <p class="ip-small">작성 {E(AUTHOR_NAME)} · 최종 수정 {E(upd)} · 오류 제보는 <a href="/contact.html">문의하기</a> 폼으로 보내 주세요.
+          편집 원칙과 정정 이력은 <a href="/about.html">서비스 소개</a>에 있습니다.</p>
+      </div>
+
+      <p class="ip-actions">
+        {" ".join(nav)}
+      </p>
+
+    </div>
+  </article>
+</main>
+""" + footer("article-digest"))
+
+
+def digest_list_block(weeks: list) -> str:
+    if not weeks:
+        return ""
+    lis = "\n".join(
+        f'          <li><a href="/articles/{articles_lib.digest_slug(w["id"])}.html">'
+        f'<span class="ip-r-t">{E(week_title(w))}</span>'
+        f'<span class="ip-r-v">하루 기록 {len(w["items"])}편</span></a></li>'
+        for w in weeks)
+    return f"""      <section class="ip-sec" id="daily-weeks">
+        <h2>하루 시황 기록 — 주간 묶음</h2>
+        <p class="ip-small">비트코인·코스피 같은 하루짜리 시황 리포트는 주 단위로 묶어 보여 줍니다.
+          묶음 페이지에서 날짜별 핵심 숫자와 요약을 보고, 그날의 전체 글로 들어갈 수 있습니다.</p>
+        <ul class="ip-related">
+{lis}
+        </ul>
+      </section>"""
 
 
 # ---------------------------------------------------------------------------
@@ -909,6 +1177,9 @@ def main() -> int:
     if made == 0:
         print("  · OG 이미지는 건너뜁니다(Pillow·폰트 없음). 기존 이미지를 그대로 씁니다.")
 
+    weeks = articles_lib.daily_weeks(items)
+    weeks_by_slug = {articles_lib.digest_slug(w["id"]): w for w in weeks}
+
     pages = {}
     missing_og = []
     for a in items:
@@ -916,11 +1187,19 @@ def main() -> int:
         og_url = f"{SITE}/og/art-{a['slug']}.png" if og_path.exists() else ""
         if not og_url:
             missing_og.append(a["slug"])
-        pages[f"{a['slug']}.html"] = render_article(a, doc, others, idx, og_url)
+        pages[f"{a['slug']}.html"] = render_article(a, doc, others, idx, og_url, weeks_by_slug)
 
-    pages["index.html"] = render_index(items, doc, idx)
+    # 주간 시황 기록 묶음(최신 주가 먼저) — 이전/다음 주 링크로 잇는다.
+    for i, w in enumerate(weeks):
+        prev_w = weeks[i + 1] if i + 1 < len(weeks) else None
+        next_w = weeks[i - 1] if i > 0 else None
+        pages[f"{articles_lib.digest_slug(w['id'])}.html"] = render_digest(w, prev_w, next_w)
 
-    print(f"아티클 {len(items)}편 → 페이지 {len(pages)}개 ({today})")
+    pages["index.html"] = render_index(items, doc, idx, weeks)
+
+    n_daily = sum(1 for a in items if articles_lib.is_daily(a))
+    print(f"아티클 {len(items)}편(하루 시황 기록 {n_daily}편 noindex · 주간 묶음 {len(weeks)}개) "
+          f"→ 페이지 {len(pages)}개 ({today})")
     for a in items:
         body = re.sub(r"<[^>]+>", "", a.get("lead", "") + "".join(s.get("html", "") for s in a.get("sections") or []))
         print(f"  - articles/{a['slug']}.html  ← {a['title'][:40]}… ({len(re.sub(r'\\s+', '', body))}자)")
