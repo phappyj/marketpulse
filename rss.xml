@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 18:35:42 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 02:35:18 +0900</lastBuildDate>
     <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -26,6 +26,20 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>스페이스X 139회째 발사 성공 — 142회 이상 확률 82.0%, 12월 21일 새벽 스타십 16편 &#x27;이중 포획&#x27; 도전</title>
+      <link>https://yecheukpan.kr/articles/spacex-139-launches-december-19-2026-starship-16-double-catch-142-odds.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/spacex-139-launches-december-19-2026-starship-16-double-catch-142-odds.html</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 19일 오후 8시 18분(한국시간) 스페이스X가 아마존 레오 LF-04 위성 24기를 팰콘9으로 쏘아 올리며 올해 139번째 발사를 기록했습니다. 해외 공개 예측 데이터에서 &#x27;올해 142회 이상 발사&#x27; 확률은 82.0%로 24시간 새 42.0%포인트 올랐습니다. 다음 관문은 12월 21일 오전 6시(한국시간) 스타십 16편의 배·부스터 동시 포획 도전입니다.</description>
+      <category>AI·테크</category>
+      <category>스페이스X 139회</category>
+      <category>스페이스X 발사 횟수</category>
+      <category>스타십 16편</category>
+      <category>스타십 이중 포획</category>
+      <category>스페이스X 142회</category>
+      <category>아마존 레오 LF-04</category>
     </item>
     <item>
       <title>나스닥 사흘 +7.7%, 사상 최대 만기일 8.3조 달러를 넘었다 — 비트코인 45,734달러·연내 4만 달러 아래 32.5%</title>
@@ -54,6 +68,20 @@
       <category>기준금리 인상 확률 보는 법</category>
       <category>FOMC 점도표</category>
       <category>연방기금금리</category>
+    </item>
+    <item>
+      <title>비트코인 47,112달러 — 숏 3억 4,900만 달러 청산, 연내 4만 달러 아래 확률 20.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-47112-december-19-2026-short-squeeze-40000-odds-205.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-47112-december-19-2026-short-squeeze-40000-odds-205.html</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 19일 비트코인은 47,112달러로 24시간 6.0% 올랐습니다. 12시간 만에 43,817달러에서 47,279달러까지 반등하며 최근 24시간 약 3억 4,900만 달러의 숏 포지션이 청산됐습니다. 미국 현물 ETF는 12월 18일 1,255만 달러 순유입으로 6거래일 연속 유출을 마감했습니다. 해외 공개 예측 데이터에서 연내 40,000달러 아래 확률은 20.5%로 24시간 새 20.5%포인트 내려갔습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 47112</category>
+      <category>비트코인 숏 청산</category>
+      <category>비트코인 4만달러 확률</category>
+      <category>비트코인 현물 ETF 순유입</category>
+      <category>이더리움 1561</category>
+      <category>공포탐욕지수 12</category>
     </item>
     <item>
       <title>코스피 5,150.48 약보합 마감 — 일본은행 1.50% 인상·닛케이 6만 회복, 외국인은 11거래일 순매도</title>
