@@ -43,6 +43,8 @@ scripts/articles_lib.py    articles.json 로더 · sitemap 아티클 URL (공용
 scripts/build_articles.py  /articles/ 아티클 페이지 · OG 이미지 생성 (format 3종 지원)
 scripts/issue_depth.py     대표 이슈·허브 정책과 심층 보강 문장(판정 기준 해설·최근 변화·FAQ)
 scripts/check_internal_links.py  저장소 정적 HTML 내부 링크 404 검사(빌드 후 검증 스텝)
+scripts/issue_families.py  같은 주제 묶음 + SAME_QUESTION(같은 질문·다른 출처 이슈를 대표 페이지로 합침)
+articles/week-YYYY-wNN.html  하루 시황 기록 주간 묶음(하루 기록 개별 페이지는 noindex — docs/article-formats.md)
 scripts/build_pages.py     문서 페이지(about/privacy/terms/disclaimer) 생성 (404.html은 직접 관리)
 .github/workflows/update-markets.yml   매 2시간 자동 갱신 워크플로
 ```

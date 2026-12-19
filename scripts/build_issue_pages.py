@@ -241,12 +241,18 @@ def clean_stub_label(label: str) -> str:
     return label
 
 
-def render_redirect_stub(target: str, label: str) -> str:
-    """구 주소를 살리는 안내 페이지. target은 issues/ 안의 파일명(""이면 목록)."""
+def render_redirect_stub(target: str, label: str, merged: bool = False) -> str:
+    """구 주소를 살리는 안내 페이지. target은 issues/ 안의 파일명(""이면 목록).
+    merged=True 는 같은 질문을 대표 이슈 페이지로 합친 경우(FAM.SAME_QUESTION)."""
     href = f"/issues/{target}" if target else "/issues/"
     label = pretty_title(label)
     title = (f"{label} — 주소 안내 | 예측판" if label else "주소 안내 | 예측판")
-    if target:
+    if target and merged:
+        lead = ("같은 질문을 다른 출처 데이터와 함께 보여 주는 페이지로 합쳤습니다. "
+                "잠시 후 합친 페이지로 자동 이동합니다.")
+        btn = "합친 페이지로 이동"
+        extra = '<a class="btn ghost" href="/issues/">이슈 전체 목록</a>'
+    elif target:
         lead = "이 이슈 페이지는 주소가 바뀌었습니다. 잠시 후 새 주소로 자동 이동합니다."
         btn = "새 주소로 이동"
         extra = '<a class="btn ghost" href="/issues/">이슈 전체 목록</a>'
@@ -506,7 +512,7 @@ def history_rows(pts: list, limit: int = 10) -> str:
     return "".join(rows)
 
 
-def flow_section(it: dict, pts: list) -> str:
+def flow_section(it: dict, pts: list, asof: str = "") -> str:
     """'확률 흐름' — 지금·24시간 전·1주 전·1달 전 + 예측판이 남긴 하루 기록."""
     yes = float(it.get("yes") or 0)
     cells = [("지금", yes)]
@@ -534,7 +540,8 @@ def flow_section(it: dict, pts: list) -> str:
           <tbody><tr>{val_row}</tr></tbody>
         </table>
         <p>{E(sent) + ' ' if sent else ''}{deadline}</p>{rec}
-        <p class="ip-small"><a href="/about.html">숫자 읽는 법</a></p>
+        <p class="ip-small ip-src">출처 · {E(SL.label(source_of(it)))} · 지금 값은 {E(asof or '최근 수집')} 기준이고,
+          하루 기록은 예측판이 날마다 남긴 그날 마지막 저장값입니다. <a href="/about.html">숫자 읽는 법</a></p>
       </section>
 """
 
@@ -659,9 +666,43 @@ def related_pick(items: list, cur: dict, same_cat: int = 3, other_cat: int = 3,
 # ---------------------------------------------------------------------------
 # 이슈 상세 페이지
 # ---------------------------------------------------------------------------
+def twin_section(it: dict, twins: list, data: dict) -> str:
+    """같은 질문, 다른 출처 — 대표 이슈 페이지에 합친 질문을 출처별로 나란히 보여 준다."""
+    if not twins:
+        return ""
+    asof = data.get("updated_label") or ""
+    rows = []
+    for x in [it] + twins:
+        rows.append(
+            f'<tr><th>{E(pretty_title(x.get("title", "")))}'
+            f'<br><small lang="en">{E(x.get("question") or "")}</small></th>'
+            f'<td>{num1(x.get("yes"))}%</td><td>{E(delta_txt(x.get("change_24h")))}</td>'
+            f'<td>{src_tag(x)} {E(SL.label(source_of(x)))} · {E(SL.fresh(source_of(x)))} · {E(asof)} 기준</td></tr>')
+    try:
+        gap = abs(float(it.get("yes") or 0) - float(twins[0].get("yes") or 0))
+        gap_txt = (f"두 출처의 YES 확률 차이는 {num1(gap)}%p입니다. 같은 질문이라도 참가자와 갱신 주기가 달라 "
+                   "값이 조금씩 다를 수 있으므로, 차이가 크게 벌어질 때는 기준 시각을 먼저 확인해 주세요.")
+    except (TypeError, ValueError):
+        gap_txt = ""
+    return f"""
+      <section class="ip-sec" id="same-question">
+        <h2>같은 질문, 다른 출처</h2>
+        <p>같은 질문을 다른 공개 예측 데이터도 따로 집계하고 있어, 페이지를 둘로 나누지 않고 이 페이지에서 함께 보여 줍니다.</p>
+        <div class="ref-wrap">
+        <table class="ip-hist ip-group">
+          <caption>같은 질문의 출처별 YES 확률</caption>
+          <thead><tr><th>질문</th><th>YES</th><th>24시간</th><th>출처 · 기준 시각</th></tr></thead>
+          <tbody>{"".join(rows)}</tbody>
+        </table>
+        </div>
+        {f'<p>{E(gap_txt)}</p>' if gap_txt else ''}
+        <p class="ip-small">합친 질문의 예전 주소는 이 페이지로 자동 이동합니다. 투표는 이 페이지의 질문 하나로 모읍니다.</p>
+      </section>"""
+
+
 def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict | None = None,
                  fam_groups: dict | None = None, rep: bool = False,
-                 noindex: bool = False) -> str:
+                 noindex: bool = False, twins: list | None = None) -> str:
     slug = slug_map[it["key"]]
     cat = it.get("category", "")
     cat_label = CAT_LABEL.get(cat, "기타")
@@ -712,7 +753,9 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
     fam = FAM.family_of(it)
     members = (fam_groups or {}).get(fam) or []
     fam_keys = {m["key"] for m in members}
-    same, others = related_pick(items, it, exclude=fam_keys)
+    # 이 페이지로 합친 질문(같은 질문, 다른 출처)은 관련 목록에 다시 걸지 않는다.
+    merged_here = {x["key"] for x in items if x.get("key") != it.get("key") and slug_map.get(x.get("key")) == slug}
+    same, others = related_pick(items, it, exclude=fam_keys | merged_here)
     same_html = "\n        ".join(
         issue_card_row(x, slug_map[x["key"]]) for x in same if x["key"] in slug_map
     ) or "<li>해당 카테고리에 다른 이슈가 없습니다.</li>"
@@ -900,7 +943,8 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
 
 {sh_bar}
 
-{flow_section(it, pts)}
+{flow_section(it, pts, data.get("updated_label") or "")}
+{twin_section(it, twins or [], data)}
 
       <section class="ip-sec">
         <h2>이슈 배경</h2>
@@ -940,6 +984,8 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
         <ul class="ip-related">
         {other_html}
         </ul>
+        <p class="ip-small ip-src">목록의 확률 출처 · {E(SL.label())} · {E(data.get("updated_label") or "")} 기준 저장값
+          (해외 1분 표시는 1분마다, 해외 2시간 표시는 2시간마다 갱신되는 항목입니다).</p>
       </section>
 
       <div class="ip-note">
@@ -1309,6 +1355,8 @@ def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
           <tbody>{"".join(rows)}</tbody>
         </table>
         </div>
+        <p class="ip-small ip-src">표의 확률 출처 · {E(SL.label())} · {E(data.get("updated_label") or "")} 기준 저장값.
+          같은 질문을 두 출처가 따로 집계하면 두 줄 모두 같은 이슈 페이지로 연결됩니다.</p>
       </section>
 
       <section class="ip-sec">
@@ -1946,13 +1994,24 @@ def main() -> int:
         used.add(s)
         slug_map[it["key"]] = s
 
+    # 같은 질문, 다른 출처 — 따라가는 쪽 이슈는 대표 이슈 페이지로 합친다(FAM.SAME_QUESTION).
+    #   link_map : 링크용 주소표(따라가는 쪽 key → 대표 이슈 주소). 페이지 파일 이름은 slug_map 을 쓴다.
+    dup_of = FAM.same_question_map(items)
+    link_map = dict(slug_map)
+    for dup, primary in dup_of.items():
+        link_map[dup] = slug_map[primary]
+    twins_of: dict[str, list] = {}
+    for dup, primary in dup_of.items():
+        twins_of.setdefault(primary, []).append(next(x for x in items if x["key"] == dup))
+
     # 이슈별 하루 기록 — 지금 값을 더하고(드라이런이 아니면 저장), 마감된 이슈를 고른다.
     hist = issue_history.record(issue_history.load(), data, slug_map)
     ended = ended_issues(hist, {it["key"] for it in items}, set(slug_map.values()))
     fam_groups = {f: [m for m in ms if m["key"] in slug_map] for f, ms in FAM.groups(items).items()}
     # 대표 이슈(15~20개) — 색인 유지 + 심층 보강. 나머지 이슈는 noindex,follow(허브로 연결)
-    reps = DEPTH.representative_keys(items)
-    indexed_live = {slug_map[it["key"]] for it in items if DEPTH.is_representative(it, reps)}
+    reps = DEPTH.representative_keys([it for it in items if it["key"] not in dup_of])
+    indexed_live = {slug_map[it["key"]] for it in items
+                    if it["key"] not in dup_of and DEPTH.is_representative(it, reps)}
 
     if args.sitemap_only:
         indexed_ended = {slug for _, slug, _ in ended if page_is_indexable(slug)}
@@ -1962,32 +2021,40 @@ def main() -> int:
             return 0
         SITEMAP_PATH.write_text(sitemap, encoding="utf-8")
         n_art = len(articles_lib.sitemap_entries()) if articles_lib is not None else 0
-        print(f"  → sitemap.xml ({len(indexed_live) + len(indexed_ended) + len(fam_groups) + 6 + n_art}개 URL, "
+        print(f"  → sitemap.xml ({sitemap.count('<loc>')}개 URL, "
               f"아티클 {n_art}개 · 색인 이슈 {len(indexed_live)}·허브 {len(fam_groups)}·마감 {len(indexed_ended)} 포함)")
         return 0
 
     pages: dict[str, str] = {}
     for it in items:
+        if it["key"] in dup_of:
+            # 따라가는 쪽 옛 주소 → 대표 이슈 페이지로 자동 이동하는 안내 페이지
+            pages[f"{slug_map[it['key']]}.html"] = render_redirect_stub(
+                f"{slug_map[dup_of[it['key']]]}.html", it.get("title", ""), merged=True)
+            continue
         rep = DEPTH.is_representative(it, reps)
-        doc = render_issue(it, items, data, slug_map, hist, fam_groups, rep=rep, noindex=not rep)
+        tw = twins_of.get(it["key"])
+        doc = render_issue(it, items, data, link_map, hist, fam_groups, rep=rep, noindex=not rep, twins=tw)
         # 대표여도 본문이 1,500자 미만이면 색인하지 않는다(P0 색인 정리 규칙).
         if rep and main_text_len(doc) < DEPTH.THIN_CHARS:
-            doc = render_issue(it, items, data, slug_map, hist, fam_groups, rep=rep, noindex=True)
+            doc = render_issue(it, items, data, link_map, hist, fam_groups, rep=rep, noindex=True, twins=tw)
             indexed_live.discard(slug_map[it["key"]])
         pages[f"{slug_map[it['key']]}.html"] = doc
     indexed_ended: set[str] = set()
     for key, slug, ent in ended:
-        doc = render_ended(key, slug, ent, items, slug_map, data, noindex=False)
+        doc = render_ended(key, slug, ent, items, link_map, data, noindex=False)
         if main_text_len(doc) < DEPTH.THIN_CHARS:
-            doc = render_ended(key, slug, ent, items, slug_map, data, noindex=True)
+            doc = render_ended(key, slug, ent, items, link_map, data, noindex=True)
         else:
             indexed_ended.add(slug)
         pages[f"{slug}.html"] = doc
     for fid, ms in fam_groups.items():
-        pages[f"{FAM.group_slug(fid)}.html"] = render_group(fid, ms, data, slug_map)
-    pages["index.html"] = render_hub(items, data, slug_map, ended, fam_groups, reps)
+        pages[f"{FAM.group_slug(fid)}.html"] = render_group(fid, ms, data, link_map)
+    pages["index.html"] = render_hub(items, data, link_map, ended, fam_groups, reps)
     sitemap = render_sitemap(items, data, slug_map, ended, fam_groups, indexed_live, indexed_ended)
 
+    if dup_of:
+        print("  · 같은 질문 합침: " + ", ".join(f"{d} → {p}" for d, p in dup_of.items()))
     print(f"이슈 {len(items)}개(대표 {len(indexed_live)}개 색인 · 나머지 noindex,follow) + 마감 기록 "
           f"{len(ended)}개(색인 {len(indexed_ended)}개) + 주제 허브 {len(fam_groups)}개 → 페이지 {len(pages)}개 (+ sitemap.xml)")
     for it in items:
@@ -2006,7 +2073,7 @@ def main() -> int:
     # 이슈별 OG 이미지 + index.html 초기 문구의 이슈 수 동기화
     build_og_images(items, slug_map, data)
     sync_index_count(len(items))
-    sync_index_home(items, slug_map, data)
+    sync_index_home(items, link_map, data)
 
     # 사라진 이슈 페이지 정리 — 지우지 않고 "새 주소로 이동" 안내 페이지로 바꾼다.
     # (검색엔진·블로그·X에 남은 구 주소가 404가 되지 않도록)
@@ -2051,6 +2118,14 @@ def main() -> int:
             removed += 1
         stubs = stubs[cut:]
 
+    # 안내 페이지가 최대 개수를 넘어 정리되면, 주간 리포트(/weekly/)에 남은 옛 이슈 링크가 404가 된다.
+    # 매 갱신마다 기존 호의 이슈 링크를 지금 있는 주소로 고친다(없는 이슈는 링크 대신 글자로).
+    try:
+        import build_weekly  # 같은 scripts/ 폴더
+        build_weekly.repair_archive()
+    except Exception as e:  # noqa: BLE001 — 주간 리포트 정리 실패가 이슈 갱신을 막지는 않는다
+        print(f"  ! 주간 리포트 링크 정리 실패: {e}", file=sys.stderr)
+
     if stubs:
         print(f"  · 구 주소 안내 페이지 {len(stubs)}개 유지(0건이면 404 안 됨)")
     if removed:
@@ -2058,7 +2133,7 @@ def main() -> int:
 
     SITEMAP_PATH.write_text(sitemap, encoding="utf-8")
     n_art = len(articles_lib.sitemap_entries()) if articles_lib is not None else 0
-    print(f"  → sitemap.xml ({len(indexed_live) + len(indexed_ended) + len(fam_groups) + 6 + n_art}개 URL, "
+    print(f"  → sitemap.xml ({sitemap.count('<loc>')}개 URL, "
           f"아티클 {n_art}개 · 색인 이슈 {len(indexed_live)}·허브 {len(fam_groups)}·마감 {len(indexed_ended)} 포함)")
     return 0
 
