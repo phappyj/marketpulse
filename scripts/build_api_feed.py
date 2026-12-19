@@ -121,8 +121,12 @@ def page_slug(key: str) -> str:
 
 
 def latest_articles(doc: dict, limit: int = 5) -> list[dict]:
+    # data/articles.json 은 발행 순서대로 쌓이므로, 날짜 기준으로 최신 것을 골라야 한다(2026-12-19 수정).
+    items = sorted((a for a in (doc.get("articles") or []) if a.get("slug")),
+                   key=lambda a: str(a.get("published") or a.get("updated") or ""),
+                   reverse=True)
     rows = []
-    for a in (doc.get("articles") or [])[:limit]:
+    for a in items[:limit]:
         rows.append({
             "title": a.get("title"),
             "url": SITE["url"].rstrip("/") + article_url(a.get("slug", "")),

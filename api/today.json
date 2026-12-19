@@ -8,7 +8,7 @@
   "updated_at": "2026-12-19T08:39:29+09:00",
   "updated_at_utc": "2026-12-18T23:39:29+00:00",
   "updated_label": "2026년 12월 19일 08:39 (KST)",
-  "generated_at": "2026-12-19T09:13:53+09:00",
+  "generated_at": "2026-12-19T09:16:46+09:00",
   "source": "해외 공개 예측 데이터 기반 · 매매·투자 권유 아님",
   "source_note": "해외 공개 예측 데이터(비베팅 정보 지표)를 한국어로 정리했습니다. 베팅·거래 기능은 제공하지 않습니다.",
   "disclaimer": "확률은 예측시장 참여자들이 매긴 가격이지 예측판의 전망이 아닙니다. 정보 제공 전용이며 투자·베팅 권유가 아닙니다.",
@@ -646,54 +646,54 @@
   ],
   "latest_articles": [
     {
-      "title": "코스피 5,134선 급락 — CPI는 예상대로였는데 4% 빠진 세 가지 이유",
-      "url": "https://yecheukpan.kr/articles/kospi-5134-december-11-2026-cpi-inline-enscale-datacenter-halt.html",
-      "path": "/articles/kospi-5134-december-11-2026-cpi-inline-enscale-datacenter-halt.html",
-      "summary": "물가는 예상대로 나왔는데 시장은 예상보다 세게 반응했습니다. 숫자와 표정이 어긋난 아침입니다.",
+      "title": "FOMC 금리 인상 확률 읽는 법 — 82.5%라는 숫자가 뜻하는 것부터 발표 전후 해석까지",
+      "url": "https://yecheukpan.kr/articles/fomc-rate-hike-odds-guide.html",
+      "path": "/articles/fomc-rate-hike-odds-guide.html",
+      "summary": "시장이 매기는 ‘1월 FOMC 인상 확률 82.5%’는 어떻게 나온 숫자이고, 어떻게 읽어야 틀리지 않을까요. 기준금리·FOMC 일정·판정 방식부터 발표 전후 체크리스트까지 한 번에 정리합니다.",
       "category": "economy",
-      "published": "2026-12-11",
-      "data_as_of": "2026-12-11 09:10 (KST)",
-      "headline": "−4.05%"
+      "published": "2026-12-19",
+      "data_as_of": "2026-12-19 08:39 (KST)",
+      "headline": "82.5%"
     },
     {
-      "title": "비트코인 4만6,857달러 — '5만2,500달러 도달' 확률 하루 만에 76%→48%",
-      "url": "https://yecheukpan.kr/articles/bitcoin-46857-december-11-2026-52500-odds-collapse-cpi-auction.html",
-      "path": "/articles/bitcoin-46857-december-11-2026-52500-odds-collapse-cpi-auction.html",
-      "summary": "가격이 6% 빠지는 동안 확률은 29%포인트 움직였습니다. 숫자가 먼저 도망갔습니다.",
+      "title": "나스닥 사흘 +7.7%, 사상 최대 만기일 8.3조 달러를 넘었다 — 비트코인 45,734달러·연내 4만 달러 아래 32.5%",
+      "url": "https://yecheukpan.kr/articles/nasdaq-24888-december-19-2026-three-day-rally-quad-witching-bitcoin-45734.html",
+      "path": "/articles/nasdaq-24888-december-19-2026-three-day-rally-quad-witching-bitcoin-45734.html",
+      "summary": "약 8.3조 달러가 만기된 사상 최대 동시만기일을 지수는 사흘째 1% 이상 오르며 통과했습니다. 비트코인도 45,700달러선을 되찾았지만, ETF 자금은 7일째 빠지고 있습니다.",
+      "category": "economy",
+      "published": "2026-12-19",
+      "data_as_of": "2026-12-19 08:39 (KST)",
+      "headline": "7.7%"
+    },
+    {
+      "title": "코스피 개장 초 5,134까지 밀렸다가 반등 — 필반 +8.65% 랠리와 마이크론 시간외 하락 사이",
+      "url": "https://yecheukpan.kr/articles/kospi-5134-december-18-2026-micron-afterhours-boj-friday.html",
+      "path": "/articles/kospi-5134-december-18-2026-micron-afterhours-boj-friday.html",
+      "summary": "간밤 뉴욕의 반도체 랠리는 이틀 만에 15%였습니다. 국내 반도체는 그 랠리를 팔아 차익을 챙기는 쪽으로 열렸다가, 곧 다시 사는 쪽으로 돌아섰습니다.",
+      "category": "economy",
+      "published": "2026-12-18",
+      "data_as_of": "2026-12-18 09:13 (KST)",
+      "headline": "5,162.36"
+    },
+    {
+      "title": "비트코인 44,984달러 — 새벽 46,500달러를 반납하고, '연내 4만 달러 아래' 확률은 43.5%로",
+      "url": "https://yecheukpan.kr/articles/bitcoin-44984-december-18-2026-40000-odds-rebound-boj.html",
+      "path": "/articles/bitcoin-44984-december-18-2026-40000-odds-rebound-boj.html",
+      "summary": "가격은 새벽에 먼저 움직였고, 확률은 아침에 따라왔습니다. 방향은 반대였습니다.",
       "category": "crypto",
-      "published": "2026-12-11",
-      "data_as_of": "2026-12-11 09:10 (KST)",
-      "headline": "48%"
+      "published": "2026-12-18",
+      "data_as_of": "2026-12-18 09:10 (KST)",
+      "headline": "43.5%"
     },
     {
-      "title": "비트코인 4만7,384달러 — 공포지수 5인데 '4만 달러 아래' 확률은 36%로 후퇴",
-      "url": "https://yecheukpan.kr/articles/bitcoin-47384-december-9-2026-fear-5-etf-inflow.html",
-      "path": "/articles/bitcoin-47384-december-9-2026-fear-5-etf-inflow.html",
-      "summary": "가격은 4만7,000달러대에서 버텼고, 심리는 5까지 얼었고, 4만 달러 확률은 6.5%p 내렸습니다. 세 숫자가 서로 다른 말을 하는 아침입니다.",
-      "category": "crypto",
-      "published": "2026-12-09",
-      "data_as_of": "2026-12-09 09:10 (KST)",
-      "headline": "35.9%"
-    },
-    {
-      "title": "코스피 5,249 — 하루 만에 되돌린 +2.0%, 관문은 12월 10일 하루에 네 개",
-      "url": "https://yecheukpan.kr/articles/kospi-5249-december-9-2026-fomc-gate.html",
-      "path": "/articles/kospi-5249-december-9-2026-fomc-gate.html",
-      "summary": "어제 2.00% 올린 코스피가 오늘 아침 1.49% 내렸습니다. 미국은 올랐는데 반도체만 빠졌고, 내일 하루에 금리·실적·물가·만기가 몰렸습니다.",
+      "title": "코스피 5,150.48 약보합 마감 — 일본은행 1.50% 인상·닛케이 6만 회복, 외국인은 11거래일 순매도",
+      "url": "https://yecheukpan.kr/articles/kospi-5150-december-18-2026-boj-150-foreigner-11days.html",
+      "path": "/articles/kospi-5150-december-18-2026-boj-150-foreigner-11days.html",
+      "summary": "일본은행이 31년 만에 가장 높은 금리로 올렸고, 도쿄 증시는 6만 선을 되찾았습니다. 서울은 제자리에서 외국인의 열한 번째 매도를 받았습니다.",
       "category": "economy",
-      "published": "2026-12-09",
-      "data_as_of": "2026-12-09 09:10 (KST)",
-      "headline": "−1.49%"
-    },
-    {
-      "title": "코스피 5,223.94 마감 — 아침 +1.9%를 다 토해낸 하루, 213p 급변동",
-      "url": "https://yecheukpan.kr/articles/kospi-5223-december-7-2026-intraday-reversal.html",
-      "path": "/articles/kospi-5223-december-7-2026-intraday-reversal.html",
-      "summary": "출발은 1.9% 올랐고, 장중에는 2.2% 내렸고, 종가는 0.34% 하락이었습니다. 하루에 213포인트를 오간 장이었습니다.",
-      "category": "economy",
-      "published": "2026-12-07",
-      "data_as_of": "2026-12-07 21:40 (KST)",
-      "headline": "5,223.94"
+      "published": "2026-12-18",
+      "data_as_of": "2026-12-18 21:32 (KST)",
+      "headline": "5,150.48"
     }
   ],
   "weekly_report": {
