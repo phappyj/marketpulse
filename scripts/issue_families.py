@@ -25,6 +25,15 @@ from datetime import date
 
 # id, 이름(문장 안에 들어갈 말), 묶음 페이지 제목, 소개 문단
 FAMILIES = [
+    ("fed-rates", "미국 기준금리",
+     "미국 기준금리(FOMC) 질문 모아보기",
+     "미국 연준(FOMC)의 다음 결정과 연간 금리 경로를 묻는 질문들입니다. 같은 회의를 두고도 "
+     "출처와 질문 방식이 달라 확률이 조금씩 다를 수 있습니다."),
+    ("us-macro", "미국 물가·성장 지표",
+     "미국 CPI·GDP 등 물가·성장 지표 질문 모아보기",
+     "미국 소비자물가(CPI), 국내총생산(GDP), 고용처럼 연준의 금리 결정과 주가·환율·코인에 "
+     "영향을 주는 공식 통계 질문들입니다. 발표 전에는 예상치가, 발표 당일에는 실제 수치가 "
+     "확률을 움직입니다."),
     ("coin-price", "코인 가격 기준선",
      "비트코인·이더리움 가격 기준선 질문 모아보기",
      "비트코인과 이더리움이 정해진 기간 안에 특정 가격에 닿는지, 또는 특정 시점에 어느 구간에 "
@@ -32,18 +41,31 @@ FAMILIES = [
      "가격 범위를 한눈에 읽을 수 있습니다."),
     ("gpu-rental", "GPU 임대 시세",
      "GPU 임대 시세 질문 모아보기",
-     "엔비디아 GPU(B300·H100 등)를 시간당 빌리는 평균 가격이 정해진 달에 기준선을 넘는지를 묻는 "
+     "엔비디아 GPU(B200·H100 등)를 시간당 빌리는 평균 가격이 정해진 달에 기준선을 넘는지를 묻는 "
      "질문들입니다. AI 학습·추론 수요가 GPU 임대료로 어떻게 드러나는지 보여 주는 지표입니다."),
-    ("fed-rates", "미국 기준금리",
-     "미국 기준금리(FOMC) 질문 모아보기",
-     "미국 연준(FOMC)의 다음 결정과 연간 금리 경로를 묻는 질문들입니다. 같은 회의를 두고도 "
-     "출처와 질문 방식이 달라 확률이 조금씩 다를 수 있습니다."),
+    ("ai-companies", "AI 기업·모델 경쟁",
+     "AI 기업가치·모델 순위·시장점유율 질문 모아보기",
+     "AI 기업의 기업가치, 최고 모델 순위, 시장점유율, 경영진을 묻는 질문들입니다. 한 회사의 "
+     "발표나 뉴스가 같은 묶음의 다른 질문에도 함께 움직입니다."),
+    ("spacex", "스페이스X",
+     "스페이스X 발사·IPO 질문 모아보기",
+     "스페이스X의 연간 로켓 발사 횟수와 기업공개(IPO) 관련 질문입니다. 발사 일정과 상장 시점이 "
+     "확률을 움직입니다."),
     ("conflict", "분쟁·휴전",
      "분쟁·휴전·중동 질문 모아보기",
      "휴전 유지, 핵 합의, 해협 통항처럼 전쟁과 외교 결과를 묻는 질문들입니다. 같은 지역의 "
      "질문끼리는 한 뉴스에 함께 움직이는 일이 많습니다."),
+    ("elections", "해외 선거·정치",
+     "해외 선거·정치 일정 질문 모아보기",
+     "해외 대선과 주요 정치 일정을 묻는 질문들입니다. 여론조사와 후보 등록, 법적 절차가 확률을 "
+     "움직입니다. 예측판은 국내 정치·선거는 다루지 않습니다."),
+    ("oil-energy", "유가·에너지",
+     "국제유가·에너지 질문 모아보기",
+     "국제유가와 에너지 공급을 묻는 질문들입니다. 해협 통항, 감산, 제재 같은 공급 변수와 수요 "
+     "전망이 함께 확률을 움직입니다."),
 ]
 FAMILY_BY_ID = {f[0]: f for f in FAMILIES}
+FAMILY_ORDER = {f[0]: i for i, f in enumerate(FAMILIES)}
 GROUP_MIN = 2
 
 
@@ -62,10 +84,22 @@ def family_of(it: dict) -> str | None:
     if re.search(r"bitcoin|ethereum|비트코인|이더리움", t) and "satoshi" not in t and "사토시" not in t:
         if re.search(r"\$|price|가격|dip|reach|hit|how low|how high", t):
             return "coin-price"
-    if re.search(r"\bfed\b|fomc|연준|federal reserve|fed funds", t):
+    if re.search(r"\bcpi\b|\bgdp\b|inflation|unemployment|payroll|\bpce\b|물가|성장률|실업률|고용", t):
+        return "us-macro"
+    if re.search(r"jensen huang|젠슨 황|anthropic|앤트로픽|openai|오픈ai|market share|시장점유율|"
+                 r"best ai model|최고 ai 모델|ai model|nvidia ceo", t):
+        return "ai-companies"
+    if re.search(r"spacex|스페이스\s?x", t):
+        return "spacex"
+    if re.search(r"\bfed\b|fomc|연준|federal reserve|fed funds|기준금리", t):
         return "fed-rates"
-    if re.search(r"ceasefire|휴전|iran|이란|hormuz|호르무즈|ukraine|우크라이나|israel|이스라엘", t):
+    if re.search(r"ceasefire|휴전|iran|이란|hormuz|호르무즈|ukraine|우크라이나|israel|이스라엘|"
+                 r"nuclear deal|핵 합의", t):
         return "conflict"
+    if re.search(r"election|대선|le pen|르펜|president|대통령|trump|트럼프", t):
+        return "elections"
+    if re.search(r"\boil\b|crude|opec|유가|브렌트|wti|원유", t):
+        return "oil-energy"
     return None
 
 
@@ -75,7 +109,8 @@ def groups(items: list) -> dict:
         f = family_of(it)
         if f:
             out.setdefault(f, []).append(it)
-    return {f: v for f, v in out.items() if len(v) >= GROUP_MIN}
+    kept = {f: v for f, v in out.items() if len(v) >= GROUP_MIN}
+    return dict(sorted(kept.items(), key=lambda kv: FAMILY_ORDER.get(kv[0], 99)))
 
 
 # ---------------------------------------------------------------------------

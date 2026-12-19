@@ -46,8 +46,20 @@ SITE = "https://yecheukpan.kr"
 SITE_NAME = "예측판 YECHEUKPAN"
 GA_ID = "G-D0QGKN71ZE"
 ADSENSE = "ca-pub-3318185141094112"
-CSS_VER = "20261129art2"
+CSS_VER = "20261219a"
 SHARE_VER = "20261207sh1"          # assets/share.css · assets/share.js 캐시 무효화
+AUTHOR_NAME = "예측판 운영자"
+AUTHOR_URL = SITE + "/about.html"
+
+# 아티클 포맷 3종(2026-12-19) — docs/article-formats.md 참고.
+#   flash    속보형   : 그날의 숫자·뉴스만 짧게. 헤드라인 수치 중심, 배경 해설은 최소화
+#   analysis 해설형   : 기존 78편의 기본 골격(배경·상반된 시각·관전 포인트)
+#   guide    심층 가이드: 검색 수요가 있 evergreen 방법·기준 설명
+FORMAT_LABELS = {
+    "flash": ("속보형", "속보"),
+    "analysis": ("해설형", "확률 리포트"),
+    "guide": ("심층 가이드", "심층 가이드"),
+}
 
 E = html.escape
 
@@ -87,7 +99,7 @@ def head(title: str, description: str, canonical: str, keywords: str = "",
 <meta name="description" content="{E(description)}">
 {f'<meta name="keywords" content="{E(keywords)}">' if keywords else ''}
 <meta name="robots" content="{E(robots)}">
-<meta name="author" content="예측판">
+<meta name="author" content="예측판 운영자">
 <meta name="theme-color" content="#F3F5F8">
 <meta name="google-site-verification" content="ThA5brScxksH1QMuJqSvX_Ec9ifUwkPqka6uS9mI-PQ" />
 <meta name="naver-site-verification" content="cc59fdda09927e7f07209eee2b067ef3844a3022" />
@@ -361,11 +373,25 @@ def render_table(tbl: dict) -> str:
       </div>"""
 
 
+def _read_minutes(a: dict) -> int:
+    """본문 글자수로 어림한 읽기 시간(한국어 500자/분)."""
+    raw = " ".join([str(a.get("lead") or "")] +
+                  [str(s.get("html") or "") for s in (a.get("sections") or [])])
+    text = re.sub(r"<[^>]+>", " ", raw)
+    text = re.sub(r"\s+", "", text)
+    return max(2, round(len(text) / 500))
+
+
 def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> str:
     url = f"{SITE}/articles/{a['slug']}.html"
     cats = articles_lib.CAT_LABEL.get(a.get("category"), "리포트")
     icon = articles_lib.CAT_ICON.get(a.get("category"), "📄")
     hn = a.get("headline_number") or {}
+    fmt = a.get("format") if a.get("format") in FORMAT_LABELS else "analysis"
+    fmt_label, fmt_tag = FORMAT_LABELS[fmt]
+    pub_day = str(a.get("published") or "")
+    upd_day = str(a.get("updated") or a.get("published") or "")
+    read_min = _read_minutes(a)
 
     ld_article = {
         "@context": "https://schema.org",
@@ -383,7 +409,8 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
                 "articleSection": cats,
                 "keywords": ", ".join(a.get("keywords") or []),
                 **({"image": og_url} if og_url else {}),
-                "author": {"@type": "Organization", "name": "예측판", "url": SITE + "/about.html"},
+                "author": {"@type": "Person", "name": AUTHOR_NAME, "url": AUTHOR_URL},
+                "editor": {"@type": "Person", "name": AUTHOR_NAME, "url": AUTHOR_URL},
                 "publisher": {
                     "@type": "Organization",
                     "name": "YECHEUKPAN",
@@ -472,6 +499,27 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
         </div>
       </div>"""
 
+    # 포맷별 마무리 문단 — 같은 상용구를 모든 글에 반복하지 않는다.
+    if fmt == "guide":
+        closing_note = (
+            "이 글은 예측판이 매일 수집하는 해외 공개 예측 데이터(비베팅 정보 지표)를 어떻게 읽는지 설명하는 "
+            "심층 가이드입니다. 본문에 든 확률 수치는 작성 시점의 예시이며 이후 달라질 수 있습니다. "
+            "특정 자산의 매수·매도나 베팅을 권유하지 않고, 예측시장으로 연결되는 링크도 제공하지 않습니다. "
+            "데이터 산출 방식과 한계는 <a href=\"/about.html\">서비스 소개</a>, 책임 범위는 "
+            "<a href=\"/disclaimer.html\">면책 고지</a>에 밝혀 두었습니다.")
+    elif fmt == "flash":
+        closing_note = (
+            "이 글은 작성 시점의 확률과 지표를 빠르게 정리한 속보형 리포트입니다. 수치는 이후 달라질 수 있으며, "
+            "배경과 판정 기준은 이슈 페이지와 <a href=\"/about.html\">서비스 소개</a>에서 함께 확인하세요. "
+            "책임 범위는 <a href=\"/disclaimer.html\">면책 고지</a>에 있습니다.")
+    else:
+        closing_note = (
+            "확률 리포트는 예측판이 매일 수집하는 해외 공개 예측 데이터(비베팅 정보 지표)를 바탕으로, "
+            "배경과 상반된 시각을 함께 정리하는 해설입니다. 수치는 작성 시점의 저장값이며 이후 달라질 수 있습니다. "
+            "특정 자산의 매수·매도나 베팅을 권유하지 않고, 예측시장으로 연결되는 링크도 제공하지 않습니다. "
+            "데이터 산출 방식과 한계는 <a href=\"/about.html\">서비스 소개</a>, "
+            "책임 범위는 <a href=\"/disclaimer.html\">면책 고지</a>에 밝혀 두었습니다.")
+
     return (head(
         title=a.get("seo_title") or a["title"],
         description=a.get("description", ""),
@@ -493,12 +541,15 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
 
       <header class="ip-head">
         <span class="ctag {E(a.get("category", "economy"))}">{icon} {E(cats)}</span>
-        <span class="art-tag">확률 리포트</span>
+        <span class="art-tag">{E(fmt_tag)}</span>
         <h1>{E(a["title"])}</h1>
         <p class="art-dek">{E(a.get("dek", ""))}</p>
         <p class="ip-meta-line">
-          <span>작성 <b>{E(str(a.get("published") or ""))}</b></span>
+          <span>작성 <b>{E(AUTHOR_NAME)}</b></span>
+          <span>발행 <b>{E(pub_day)}</b></span>
+          <span>최종 수정 <b>{E(upd_day)}</b></span>
           <span>데이터 기준 <b>{E(a.get("data_as_of", ""))}</b></span>
+          <span>읽기 약 <b>{read_min}분</b></span>
           <span>출처 <b>해외 공개 예측 데이터</b></span>
         </p>
       </header>
@@ -510,7 +561,7 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
       <p class="art-lead">{E(a.get("lead", ""))}</p>
 
       <div class="art-points">
-        <span class="art-points-h">3줄 요약</span>
+        <span class="art-points-h">{'핵심 요약' if fmt in ('guide', 'flash') else '3줄 요약'}</span>
         <ul>{points}</ul>
       </div>
 
@@ -530,20 +581,17 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str) -> 
 {related_block(a, idx, others)}
 
       <section class="ip-sec">
-        <h2>이 리포트를 읽는 기준</h2>
-        <p class="ip-small">확률 리포트는 예측판이 매일 수집하는 해외 공개 예측 데이터(비베팅 정보 지표)를 바탕으로,
-          배경과 상반된 시각을 함께 정리하는 해설입니다. 수치는 작성 시점의 저장값이며 이후 달라질 수 있습니다.
-          특정 자산의 매수·매도나 베팅을 권유하지 않고, 예측시장으로 연결되는 링크도 제공하지 않습니다.
-          데이터 산출 방식과 한계는 <a href="/about.html">서비스 소개</a>,
-          책임 범위는 <a href="/disclaimer.html">면책 고지</a>에 밝혀 두었습니다.</p>
+        <h2>{'이 가이드를 읽는 기준' if fmt == 'guide' else '이 리포트를 읽는 기준'}</h2>
+        <p class="ip-small">{closing_note}</p>
         <div class="art-tags">{tags}</div>
       </section>
 
       <div class="ip-note">
         <p><strong>안내</strong> · 예측판은 글로벌 공개 시장의 확률을 한국어로 정리하는 정보 사이트입니다.
           회원가입·입금·베팅·거래 기능이 없습니다. 확률은 결과를 보장하지 않으며 투자 판단의 근거가 될 수 없습니다.</p>
-        <p class="ip-small">데이터 기준 {E(a.get("data_as_of", ""))} · 글 작성 {E(str(a.get("published") or ""))}
-          · 오류 제보는 <a href="/contact.html">문의하기</a> 폼으로 보내 주세요.</p>
+        <p class="ip-small">작성 {E(AUTHOR_NAME)} · 발행 {E(pub_day)} · 최종 수정 {E(upd_day)} ·
+          데이터 기준 {E(a.get("data_as_of", ""))} · 오류 제보는 <a href="/contact.html">문의하기</a> 폼으로 보내 주세요.
+          편집 원칙과 정정 이력은 <a href="/about.html">서비스 소개</a>에 있습니다.</p>
       </div>
 
 {sh_foot}
@@ -569,6 +617,9 @@ def render_card(a: dict, idx: dict) -> str:
     cats = articles_lib.CAT_LABEL.get(a.get("category"), "리포트")
     icon = articles_lib.CAT_ICON.get(a.get("category"), "📄")
     hn = a.get("headline_number") or {}
+    fmt = a.get("format") if a.get("format") in FORMAT_LABELS else "analysis"
+    fmt_badge = (f'<span class="art-fmt">{E(FORMAT_LABELS[fmt][0])}</span>'
+                 if fmt != "analysis" else "")
     flash = ""
     if hn:
         flash = (f'<span class="art-card-num">{E(hn.get("value", ""))}</span>'
@@ -577,6 +628,7 @@ def render_card(a: dict, idx: dict) -> str:
            data-cat="{E(a.get("category", ""))}" data-q="{E((a['title'] + ' ' + ' '.join(a.get('keywords') or [])).lower())}">
           <div class="art-card-top">
             <span class="ctag {E(a.get("category", "economy"))}">{icon} {E(cats)}</span>
+            {fmt_badge}
             <span class="art-card-date">{E(str(a.get("published") or ""))}</span>
           </div>
           <h2 class="art-card-t">{E(a["title"])}</h2>
@@ -653,9 +705,11 @@ def render_index(items: list, doc: dict, idx: dict) -> str:
       <div class="art-intro">
         <p><strong>무엇을 담나요</strong> — 한 이슈를 ① 지금 시장이 매긴 확률 ② 핵심 확률 비교표
           ③ 배경과 상반된 시각 ④ 리스크·관전 포인트 ⑤ 자주 묻는 질문 순서로 정리합니다.
-          수치는 해외 공개 예측 데이터가 공개한 값을 그대로 옮긴 것이며, 글마다 데이터 기준 시각을 밝힙니다.</p>
+          수치는 해외 공개 예측 데이터가 공개한 값을 그대로 옮긴 것이며, 글마다 데이터 기준 시각을 밝힙니다.
+          글은 <strong>속보형(짧은 수치 정리) · 해설형(배경·상반된 시각) · 심층 가이드(방법·기준 설명)</strong> 세 가지
+          포맷으로 나뉩니다.</p>
         <p><strong>누가 쓰나요</strong> — 예측판 운영자가 직접 작성하고 검토합니다. 자동 번역문을 그대로 싣지 않으며,
-          모든 글에 작성일과 출처, 문의 창구를 표시합니다. 자세한 산출 방식은 <a href="/about.html">서비스 소개</a>에 있습니다.</p>
+          모든 글에 작성자·발행일·최종 수정일과 출처, 문의 창구를 표시합니다. 편집 원칙과 AI 보조 사용 안내는 <a href="/about.html">서비스 소개</a>에 있습니다.</p>
         <p><strong>무엇을 하지 않나요</strong> — 베팅·거래·투자 권유는 하지 않습니다. 예측판은 매매 기능이 없는 정보 사이트이고,
           예측시장으로 연결되는 링크나 제휴 코드도 제공하지 않습니다.</p>
       </div>

@@ -8,7 +8,7 @@
   "updated_at": "2026-12-19T08:39:29+09:00",
   "updated_at_utc": "2026-12-18T23:39:29+00:00",
   "updated_label": "2026년 12월 19일 08:39 (KST)",
-  "generated_at": "2026-12-19T08:39:34+09:00",
+  "generated_at": "2026-12-19T09:11:41+09:00",
   "source": "해외 공개 예측 데이터 기반 · 매매·투자 권유 아님",
   "source_note": "해외 공개 예측 데이터(비베팅 정보 지표)를 한국어로 정리했습니다. 베팅·거래 기능은 제공하지 않습니다.",
   "disclaimer": "확률은 예측시장 참여자들이 매긴 가격이지 예측판의 전망이 아닙니다. 정보 제공 전용이며 투자·베팅 권유가 아닙니다.",
@@ -41,7 +41,7 @@
       "title": "1월 FOMC, 추가 인상?",
       "probability_yes": 82.5,
       "change_24h_pct_points": 0.0,
-      "issue_url": "https://yecheukpan.kr/issues/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506.html"
+      "issue_url": "https://yecheukpan.kr/issues/fed-jan-hike.html"
     },
     {
       "id": "kxbtcy-27jan0100-b47500",
@@ -55,7 +55,7 @@
       "title": "2026년 IPO 시총 1위는 스페이스X?",
       "probability_yes": 99.7,
       "change_24h_pct_points": 0.3,
-      "issue_url": "https://yecheukpan.kr/issues/will-spacex-have-the-highest-ipo-market-cap-2026-516.html"
+      "issue_url": "https://yecheukpan.kr/issues/spacex-ipo.html"
     }
   ],
   "biggest_movers_24h": [
@@ -71,7 +71,7 @@
       "title": "B200 GPU 평균 임대 시세, 2026년 12월 $8.40 이상?",
       "probability_yes": 48.5,
       "change_24h_pct_points": -26.0,
-      "issue_url": "https://yecheukpan.kr/issues/b200-average-rental-price-in-december-2026-above-8pt40.html"
+      "issue_url": "https://yecheukpan.kr/issues/auto-7277638.html"
     },
     {
       "id": "kxethminy-27jan01-1250",
@@ -118,8 +118,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 522787,
       "explain": "2027년 1월 회의에서 연준이 기준금리를 0.25%p 더 올릴 확률입니다. 12월 인상이 기정사실화된 가운데 시장이 '연속 인상'을 어디까지 보는지 보여주는 지표입니다.",
-      "issue_url": "https://yecheukpan.kr/issues/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506.html",
-      "issue_path": "/issues/will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506.html",
+      "issue_url": "https://yecheukpan.kr/issues/fed-jan-hike.html",
+      "issue_path": "/issues/fed-jan-hike.html",
       "article_url": "https://yecheukpan.kr/articles/kospi-5134-december-11-2026-cpi-inline-enscale-datacenter-halt.html",
       "article_title": "코스피 5,134선 급락 — CPI는 예상대로였는데 4% 빠진 세 가지 이유"
     },
@@ -138,8 +138,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 2093,
       "explain": "12월·1월·3월 세 차례 회의에서 연준이 모두 금리를 올릴 확률입니다. 단일 회의 확률을 이어 붙인 '금리 경로' 관점이라, 장기 금리와 달러 방향을 가늠하는 데 쓰입니다.",
-      "issue_url": "https://yecheukpan.kr/issues/will-the-fed-hikehikehike-in-the-next-three-decisions-decjanmar-2027.html",
-      "issue_path": "/issues/will-the-fed-hikehikehike-in-the-next-three-decisions-decjanmar-2027.html",
+      "issue_url": "https://yecheukpan.kr/issues/fed-hike-hike-hike.html",
+      "issue_path": "/issues/fed-hike-hike-hike.html",
       "article_url": "https://yecheukpan.kr/articles/kospi-5134-december-11-2026-cpi-inline-enscale-datacenter-halt.html",
       "article_title": "코스피 5,134선 급락 — CPI는 예상대로였는데 4% 빠진 세 가지 이유"
     },
@@ -158,8 +158,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 5090,
       "explain": "올해 연준이 금리를 한 번도 내리지 않을 확률입니다. 98%대라면 연내 인하 기대가 사실상 소멸했다는 뜻으로, 위험자산 심리에 부담 요인입니다.",
-      "issue_url": "https://yecheukpan.kr/issues/will-no-fed-rate-cuts-happen-in-2026.html",
-      "issue_path": "/issues/will-no-fed-rate-cuts-happen-in-2026.html",
+      "issue_url": "https://yecheukpan.kr/issues/fed-cuts-2026-zero.html",
+      "issue_path": "/issues/fed-cuts-2026-zero.html",
       "article_url": "https://yecheukpan.kr/articles/fomc-december-2026-hike-dotplot-kospi-5400.html",
       "article_title": "12월 FOMC 25bp 인상·점도표 4.6% — 한미 금리차 1%p, 코스피 5,400 반등"
     },
@@ -238,8 +238,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 95421,
       "explain": "경제·금리 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Jensen Huang announced resignation or removal again by December 31, 2026?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다.",
-      "issue_url": "https://yecheukpan.kr/issues/jensen-huang-announced-resignation-or-removal-again-by-december-31-2026.html",
-      "issue_path": "/issues/jensen-huang-announced-resignation-or-removal-again-by-december-31-2026.html",
+      "issue_url": "https://yecheukpan.kr/issues/auto-7287077.html",
+      "issue_path": "/issues/auto-7287077.html",
       "article_url": "https://yecheukpan.kr/articles/nvidia-10q-delay-openai-revenue-miss-ai-bubble-december-2026.html",
       "article_title": "엔비디아 -7.8%에 필반 -6.4% — 오픈AI 매출 정체가 다시 연 'AI 버블' 논쟁"
     },
@@ -258,8 +258,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 27347,
       "explain": "비트코인 창시자로 알려진 사토시 나카모토의 지갑에서 올해 코인이 이동할 확률입니다. 실제로 일어나면 시장 전체에 충격을 줄 수 있는 이벤트라 확률은 낮지만 주목도가 높습니다.",
-      "issue_url": "https://yecheukpan.kr/issues/will-satoshi-move-any-bitcoin-in-2026.html",
-      "issue_path": "/issues/will-satoshi-move-any-bitcoin-in-2026.html",
+      "issue_url": "https://yecheukpan.kr/issues/satoshi-move.html",
+      "issue_path": "/issues/satoshi-move.html",
       "article_url": "https://yecheukpan.kr/articles/bitcoin-47384-december-9-2026-fear-5-etf-inflow.html",
       "article_title": "비트코인 4만7,384달러 — 공포지수 5인데 '4만 달러 아래' 확률은 36%로 후퇴"
     },
@@ -338,8 +338,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 107850,
       "explain": "코인·금융 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will Bitcoin dip to $43,000 on December 18?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다.",
-      "issue_url": "https://yecheukpan.kr/issues/will-bitcoin-dip-to-43k-on-december-18-2026.html",
-      "issue_path": "/issues/will-bitcoin-dip-to-43k-on-december-18-2026.html",
+      "issue_url": "https://yecheukpan.kr/issues/auto-7895395.html",
+      "issue_path": "/issues/auto-7895395.html",
       "article_url": null,
       "article_title": null
     },
@@ -358,8 +358,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 104510,
       "explain": "코인·금융 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will Bitcoin dip to $30,000 by December 31, 2026?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다. 최근 24시간 동안 YES 확률이 2.2%p 하락했습니다.",
-      "issue_url": "https://yecheukpan.kr/issues/will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237.html",
-      "issue_path": "/issues/will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237.html",
+      "issue_url": "https://yecheukpan.kr/issues/auto-1339769.html",
+      "issue_path": "/issues/auto-1339769.html",
       "article_url": null,
       "article_title": null
     },
@@ -378,8 +378,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 95868,
       "explain": "코인·금융 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will Bitcoin reach $50,000 December 14-20?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다. 최근 24시간 동안 YES 확률이 2.2%p 하락했습니다.",
-      "issue_url": "https://yecheukpan.kr/issues/will-bitcoin-reach-50k-december-14-20-2026.html",
-      "issue_path": "/issues/will-bitcoin-reach-50k-december-14-20-2026.html",
+      "issue_url": "https://yecheukpan.kr/issues/auto-7807919.html",
+      "issue_path": "/issues/auto-7807919.html",
       "article_url": null,
       "article_title": null
     },
@@ -398,8 +398,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 47248,
       "explain": "연말 기준 가장 성능이 좋은 AI 모델을 보유한 회사를 묻는 마켓입니다. AI 반도체와 빅테크 주가가 '누가 앞서는가'에 민감하게 반응해, 투자 심리 지표로 유용합니다.",
-      "issue_url": "https://yecheukpan.kr/issues/will-google-have-the-best-ai-model-at-the-end-of-december-2026.html",
-      "issue_path": "/issues/will-google-have-the-best-ai-model-at-the-end-of-december-2026.html",
+      "issue_url": "https://yecheukpan.kr/issues/best-model-google-dec.html",
+      "issue_path": "/issues/best-model-google-dec.html",
       "article_url": "https://yecheukpan.kr/articles/warren-buffett-passing-berkshire-apple-december-2026.html",
       "article_title": "워런 버핏 별세 — 버크셔 주가는 왜 안 빠졌나, 애플 연말 시총 1위 확률 93.7%"
     },
@@ -458,8 +458,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 33333,
       "explain": "AI·테크 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will the average Ornn B200 rental price in December 2026 be above $8.40?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다. 최근 24시간 동안 YES 확률이 26.0%p 하락했습니다.",
-      "issue_url": "https://yecheukpan.kr/issues/b200-average-rental-price-in-december-2026-above-8pt40.html",
-      "issue_path": "/issues/b200-average-rental-price-in-december-2026-above-8pt40.html",
+      "issue_url": "https://yecheukpan.kr/issues/auto-7277638.html",
+      "issue_path": "/issues/auto-7277638.html",
       "article_url": null,
       "article_title": null
     },
@@ -478,8 +478,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 32861,
       "explain": "AI·테크 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will the average Ornn B200 rental price in March 2027 be above $8.00?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다.",
-      "issue_url": "https://yecheukpan.kr/issues/b200-average-rental-price-in-march-2027-above-8pt00.html",
-      "issue_path": "/issues/b200-average-rental-price-in-march-2027-above-8pt00.html",
+      "issue_url": "https://yecheukpan.kr/issues/auto-7277952.html",
+      "issue_path": "/issues/auto-7277952.html",
       "article_url": null,
       "article_title": null
     },
@@ -498,8 +498,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 30581,
       "explain": "AI·테크 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will the average Ornn H100 rental price in December 2026 be above $2.60?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다.",
-      "issue_url": "https://yecheukpan.kr/issues/h100-average-rental-price-in-december-2026-above-2pt60.html",
-      "issue_path": "/issues/h100-average-rental-price-in-december-2026-above-2pt60.html",
+      "issue_url": "https://yecheukpan.kr/issues/auto-7276621.html",
+      "issue_path": "/issues/auto-7276621.html",
       "article_url": null,
       "article_title": null
     },
@@ -518,8 +518,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 27258,
       "explain": "이스라엘과 이란 간 휴전이 12월 31일까지 이어질 확률입니다. 중동 리스크는 유가·해운 운임·금리에 동시에 영향을 주기 때문에 글로벌 매크로의 핵심 변수입니다.",
-      "issue_url": "https://yecheukpan.kr/issues/israel-x-iran-ceasefire-continues-through-december-31-415.html",
-      "issue_path": "/issues/israel-x-iran-ceasefire-continues-through-december-31-415.html",
+      "issue_url": "https://yecheukpan.kr/issues/israel-iran-ceasefire.html",
+      "issue_path": "/issues/israel-iran-ceasefire.html",
       "article_url": "https://yecheukpan.kr/articles/fujairah-tanker-attack-hormuz-oil-december-2026.html",
       "article_title": "푸자이라 유조선 이틀 연속 피격 — 호르무즈 정상화 11%, 유가보다 먼저 움직이는 비용"
     },
@@ -538,8 +538,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 17641,
       "explain": "2027년 프랑스 대통령 선거에서 마린 르펜이 당선될 확률입니다. 유럽 재정·이민 정책과 EU 통합 방향을 가르는 선거라 유럽 자산 투자자들이 주목합니다.",
-      "issue_url": "https://yecheukpan.kr/issues/will-marine-le-pen-win-the-2027-french-presidential-election.html",
-      "issue_path": "/issues/will-marine-le-pen-win-the-2027-french-presidential-election.html",
+      "issue_url": "https://yecheukpan.kr/issues/lepen-france.html",
+      "issue_path": "/issues/lepen-france.html",
       "article_url": null,
       "article_title": null
     },
@@ -558,8 +558,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 67565,
       "explain": "2026년에 상장한 기업 중 첫날 시가총액 1위가 스페이스X일 확률입니다. 대형 IPO의 상장 규모는 AI·기술주 수급과 시장 유동성에 영향을 줍니다.",
-      "issue_url": "https://yecheukpan.kr/issues/will-spacex-have-the-highest-ipo-market-cap-2026-516.html",
-      "issue_path": "/issues/will-spacex-have-the-highest-ipo-market-cap-2026-516.html",
+      "issue_url": "https://yecheukpan.kr/issues/spacex-ipo.html",
+      "issue_path": "/issues/spacex-ipo.html",
       "article_url": null,
       "article_title": null
     },
@@ -638,8 +638,8 @@
       "freshness": "해외 1분",
       "volume_24h_usd": 298509,
       "explain": "글로벌 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Russia x Ukraine ceasefire by December 31, 2026?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다. 최근 24시간 동안 YES 확률이 3.9%p 상승했습니다.",
-      "issue_url": "https://yecheukpan.kr/issues/russia-x-ukraine-ceasefire-by-december-31-2026.html",
-      "issue_path": "/issues/russia-x-ukraine-ceasefire-by-december-31-2026.html",
+      "issue_url": "https://yecheukpan.kr/issues/auto-2264328.html",
+      "issue_path": "/issues/auto-2264328.html",
       "article_url": null,
       "article_title": null
     }
@@ -703,19 +703,19 @@
       "start": "2026-12-14",
       "end": "2026-12-20"
     },
-    "generated_at": "2026-12-14T08:34:11+09:00",
+    "generated_at": "2026-12-19T09:11:33+09:00",
     "path": "/weekly/2026-w51.html",
     "url": "https://yecheukpan.kr/weekly/2026-w51.html",
     "summary": {
-      "questions": 26,
+      "questions": 27,
       "gap": 0,
       "similar": 0,
-      "insufficient": 26,
+      "insufficient": 27,
       "votes_total": 56,
       "judged": 0,
-      "votes_in_period": 0,
-      "votes_off_site": 119,
-      "votes_recent7": 35
+      "votes_in_period": 16,
+      "votes_off_site": 135,
+      "votes_recent7": 16
     },
     "lead_line": "이번 주에는 30표를 넘긴 질문이 없어 전부 ‘표본 부족’입니다. 가장 많이 모인 질문도 6표라, 시장과의 차이를 판정하지 않았습니다. 대신 시장이 1주 새 크게 움직인 질문을 정리했습니다."
   },

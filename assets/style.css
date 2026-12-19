@@ -1502,3 +1502,9 @@ a.topline-it, .hot-t a.ti { color: inherit; text-decoration: none; }
 .ip-group th{white-space:normal}
 .ip-group td{white-space:nowrap}
 .ip-hist.ip-group{max-width:none;width:100%}
+
+/* 대표 이슈 심층 보강(자주 묻는 질문) · 주간 리포트에서 내려간 이슈 표시 (2026-12-19) */
+.ip-faq { margin-top: 8px; }
+.ip-faq .faq-q::before { content: "Q. "; color: #1E3A8A; }
+.ip-faq .faq-a { display: block; margin: 0 0 14px; }
+.wk-nolink { color: inherit; }

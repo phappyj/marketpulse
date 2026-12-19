@@ -53,6 +53,100 @@ INDEX = ROOT / "index.html"
 
 MIN_VOTES = 30
 E = html.escape
+ISSUES_DIR = ROOT / "issues"
+
+
+def slug_of_key(key: str) -> str:
+    """이슈 key → 파일명. build_issue_pages.slug_of() 와 같은 규칙(‘.’ → ‘-’)."""
+    s = re.sub(r"[^a-z0-9]+", "-", str(key or "").strip().lower()).strip("-")
+    return s or "issue-0"
+
+
+def _is_stub_file(path: pathlib.Path) -> bool:
+    try:
+        return 'name="yp-redirect-target"' in path.read_text(encoding="utf-8", errors="replace")[:4000]
+    except OSError:
+        return False
+
+
+def resolve_issue_href(url: str) -> str | None:
+    """'/issues/<slug>.html' → 실제로 열리는 주소. 페이지가 없으면 None(링크 대신 글자로).
+
+    - 슬러그의 ‘.’와 ‘-’를 같은 것으로 정규화한다(keys 의 $40,000.00 같은 마침표).
+    - 구 주소 안내(stub) 페이지면 넘기는 새 주소를 따라간다. 대상이 없으면 /issues/ 로.
+    """
+    if not url.startswith("/issues/"):
+        return None
+    raw = url[len("/issues/"):].split("#")[0].split("?")[0]
+    if not raw.endswith(".html"):
+        return None
+    slug = slug_of_key(raw[:-5])
+    p = ISSUES_DIR / f"{slug}.html"
+    if not p.exists():
+        return None
+    if _is_stub_file(p):
+        try:
+            doc = p.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            return "/issues/"
+        m = re.search(r'<meta name="yp-redirect-target" content="([^"]*)"', doc)
+        tgt = m.group(1) if m else ""
+        if tgt and (ISSUES_DIR / tgt).exists() and not _is_stub_file(ISSUES_DIR / tgt):
+            return f"/issues/{tgt}"
+        return "/issues/"
+    return f"/issues/{slug}.html"
+
+
+def issue_anchor(url: str, label: str) -> str:
+    """내부 이슈 링크 — 갈 곳이 없으면 404 대신 글자만 남긴다."""
+    href = resolve_issue_href(url)
+    if href:
+        return f'<a href="{E(href)}">{E(label)}</a>'
+    return f'<span class="wk-nolink" title="목록에서 내려간 질문입니다">{E(label)}</span>'
+
+
+ISSUE_LINK_RE = re.compile(r'<a href="(/issues/[^"#?]+\.html)">([^<]*)</a>')
+
+
+def repair_weekly_html(doc: str) -> tuple[str, int, int]:
+    """주간 리포트 안의 이슈 링크를 지금 존재하는 페이지 주소로 고친다.
+
+    반환: (고친 문서, 주소를 바꿔 살린 링크 수, 내려간 이슈라 글자로 바꾼 링크 수)
+    """
+    fixed = unlinked = 0
+
+    def sub(m: re.Match) -> str:
+        nonlocal fixed, unlinked
+        href, label = m.group(1), m.group(2)
+        target = resolve_issue_href(href)
+        if target:
+            if target != href:
+                fixed += 1
+            return f'<a href="{E(target)}">{label}</a>'
+        unlinked += 1
+        return f'<span class="wk-nolink" title="목록에서 내려간 질문입니다">{label}</span>'
+
+    return ISSUE_LINK_RE.sub(sub, doc), fixed, unlinked
+
+
+def repair_archive(verbose: bool = True) -> tuple[int, int, int]:
+    """weekly/20*.html 기존 호를 다시 쓰지 않고도 깨진 이슈 링크만 제자리에서 고친다."""
+    pages = fixed = unlinked = 0
+    for p in sorted(WEEKLY_DIR.glob("20*.html")):
+        try:
+            doc = p.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        new, f1, u1 = repair_weekly_html(doc)
+        if new != doc:
+            p.write_text(new, encoding="utf-8")
+            pages += 1
+        fixed += f1
+        unlinked += u1
+    if verbose and (fixed or unlinked or pages):
+        print(f"  · 주간 리포트 기존 호 링크 정리: 페이지 {pages}개 · 주소 정규화 {fixed}건 · 내려간 이슈 링크 제거 {unlinked}건")
+    return pages, fixed, unlinked
+
 
 CAT_LABEL = {"economy": "경제·금리", "crypto": "코인·금융", "ai": "AI·테크", "global": "글로벌"}
 CAT_ICON = {"economy": "📉", "crypto": "🪙", "ai": "🤖", "global": "🌍"}
@@ -84,8 +178,8 @@ HEAD = """<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css?v=20261207w2">
-<link rel="stylesheet" href="/assets/weekly.css?v=20261207w1">
+<link rel="stylesheet" href="/assets/style.css?v=20261219a">
+<link rel="stylesheet" href="/assets/weekly.css?v=20261219a">
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3318185141094112" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — GA4 -->
@@ -258,7 +352,7 @@ def build_questions(markets: dict, tally_: dict, period_start: date, period_end:
             "change_1w": it.get("change_1w"),
             "change_24h": it.get("change_24h"),
             "source": SL.tag(it.get("source")),
-            "url": f"/issues/{key}.html",
+            "url": f"/issues/{slug_of_key(key)}.html",
         })
     order_rank = {"gap": 0, "similar": 1, "insufficient": 2}
     rows.sort(key=lambda r: (order_rank[r["verdict"]],
@@ -419,7 +513,7 @@ def verdict_table(rows: list[dict], in_period: int = 0, off_site: int = 0) -> st
         e = f"±{r['margin']}%p" if r["margin"] else "—"
         body.append(
             f'<tr class="v-{r["verdict"]}">'
-            f'<td class="q"><a href="{E(r["url"])}">{E(r["title"])}</a>'
+            f'<td class="q">{issue_anchor(r["url"], r["title"])}'
             f'<span class="cat">{E(r["cat_label"])}</span></td>'
             f'<td class="num">{fmt(r["market_prob"])}</td>'
             f'<td class="num"><b>{p}</b><span class="n">{r["votes_total"]}표</span></td>'
@@ -447,7 +541,7 @@ def low_box(rows: list[dict]) -> str:
         return ""
     top = sorted(low, key=lambda r: -r["votes_total"])[:5]
     lis = "".join(
-        f'<li><a href="{E(r["url"])}">{E(r["title"])}</a>'
+        f'<li>{issue_anchor(r["url"], r["title"])}'
         f'<span>{(str(r["votes_total"]) + "표") if r["votes_total"] else "0표"}</span></li>'
         for r in top)
     return f"""
@@ -464,7 +558,7 @@ def low_box(rows: list[dict]) -> str:
 def movers_block(mv: dict) -> str:
     def row(x, up: bool):
         cls = "up" if up else "down"
-        return (f'<li><a href="/issues/{E(x["key"])}.html">{E(x["title"])}</a>'
+        return (f'<li>{issue_anchor(f"/issues/{slug_of_key(x["key"])}.html", x["title"])}'
                 f'<span class="mv {cls}">{delta_txt(x["change_1w"])}</span>'
                 f'<span class="pv">{fmt(x["yes"])}</span></li>')
     ups = "".join(row(x, True) for x in mv["up"]) or '<li class="empty">1주 새 오른 질문이 없습니다.</li>'
@@ -486,7 +580,7 @@ def rates_block(r: dict) -> str:
     if not r["items"]:
         return ""
     rows = "".join(
-        f'<tr><td class="q"><a href="/issues/{E(x["key"])}.html">{E(x["title"])}</a></td>'
+        f'<tr><td class="q">{issue_anchor(f"/issues/{slug_of_key(x["key"])}.html", x["title"])}</td>'
         f'<td class="num">{fmt(x["yes"])}</td>'
         f'<td class="num">{delta_txt(x["change_1w"])}</td>'
         f'<td class="muted">{E(x["source"])}</td></tr>'
@@ -704,7 +798,15 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-banner", action="store_true")
     ap.add_argument("--no-sitemap", action="store_true")
+    ap.add_argument("--repair-archive", action="store_true",
+                    help="기존 주간 리포트 호의 깨진 이슈 링크만 정리하고 끝낸다")
+    ap.add_argument("--no-link-check", action="store_true",
+                    help="빌드 후 내부 링크 404 검사 스텝을 건너뜄다")
     args = ap.parse_args()
+
+    if args.repair_archive:
+        repair_archive()
+        return 0
 
     now = datetime.now(KST)
     week, w_start, w_end = week_of(now.date())
@@ -793,6 +895,9 @@ def main() -> int:
     print(f"주간 리포트 {week} → weekly/{week}.html · 질문 {summary['questions']}개 "
           f"(판정 {summary['judged']} / 표본 부족 {summary['insufficient']}) · 투표 {summary['votes_total']}표")
 
+    # 지난 호(2026-w50·w51 …)에 남은 깨진 이슈 링크도 같은 규칙으로 정리한다.
+    repair_archive()
+
     if not args.no_sitemap:
         import subprocess
         script = pathlib.Path(__file__).resolve().parent / "build_issue_pages.py"
@@ -803,6 +908,15 @@ def main() -> int:
                            cwd=str(ROOT))
         if r.returncode:
             print("  ! rss 갱신 실패", file=sys.stderr)
+
+    # 빌드 후 내부 링크 404 검사 스텝 — 깨진 링크가 0건인지 확인한다.
+    if not args.no_link_check:
+        import subprocess
+        checker = pathlib.Path(__file__).resolve().parent / "check_internal_links.py"
+        if checker.exists():
+            r = subprocess.run([sys.executable, str(checker)], cwd=str(ROOT))
+            if r.returncode:
+                print("  ! 내부 링크 검사에서 깨진 링크가 발견됐습니다(위 목록 확인).", file=sys.stderr)
     return 0
 
 

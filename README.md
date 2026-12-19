@@ -40,7 +40,9 @@ db/schema.sql              Supabase 스키마 (테이블 · RLS · RPC)
 scripts/fetch_markets.py   Kalshi · Polymarket 공개 API → markets.json (표준 라이브러리만 사용)
 scripts/build_issue_pages.py  이슈별 SEO 페이지 · sitemap.xml 생성(아티클 URL 병합)
 scripts/articles_lib.py    articles.json 로더 · sitemap 아티클 URL (공용)
-scripts/build_articles.py  /articles/ 아티클 페이지 · OG 이미지 생성
+scripts/build_articles.py  /articles/ 아티클 페이지 · OG 이미지 생성 (format 3종 지원)
+scripts/issue_depth.py     대표 이슈·허브 정책과 심층 보강 문장(판정 기준 해설·최근 변화·FAQ)
+scripts/check_internal_links.py  저장소 정적 HTML 내부 링크 404 검사(빌드 후 검증 스텝)
 scripts/build_pages.py     문서 페이지(about/privacy/terms/disclaimer) 생성 (404.html은 직접 관리)
 .github/workflows/update-markets.yml   매 2시간 자동 갱신 워크플로
 ```
@@ -100,6 +102,18 @@ python3 scripts/build_issue_pages.py --sitemap-only  # sitemap.xml 만 다시 �
 `slug` · `title` · `published` · `sections`(h2 + html) · `faq` · `table` · `related_keys`(markets.json 의 key)를 채우면
 목록 페이지·개별 페이지·sitemap·OG 이미지가 한 번에 만들어집니다. `related_keys` 는 `markets.json` 에 실제로 있는
 마켓만 링크되므로, 마켓이 사라져도 깨진 내부 링크가 남지 않습니다.
+
+**아티클 포맷은 3종**(`format`: `flash` 속보형 · `analysis` 해설형(기본) · `guide` 심층 가이드형)이며, 상세 규칙은
+[`docs/article-formats.md`](docs/article-formats.md)에 있습니다. 모든 글에 작성자·최종 수정일·JSON-LD `author`가 들어갑니다.
+
+### 이슈 페이지 정책(대표 이슈·허브·noindex)
+
+- `scripts/issue_depth.py` 의 `REPRESENTATIVE_PRIORITY` 에 있는 이슈(살아 있으면 최대 20개)가 **대표 이슈**로 색인되고,
+  판정 기준 해설·최근 확률 변화·자주 묻는 질문·관련 아티클 역링크로 보강됩니다.
+- 나머지 이슈는 `noindex,follow` 로 두고 `sitemap.xml`에서 빼며, 같은 주제의 허브 페이지(`issues/group-*.html`, 6~10개)로 묶어
+  허브에서 모든 질문으로 들어갈 수 있게 합니다.
+- 본문 1,500자 미만의 얇은 이슈 페이지(마감 기록 포함)는 대표가 아니면 자동으로 `noindex,follow` 처리됩니다.
+- 빌드 후 `python3 scripts/check_internal_links.py` 로 내부 링크 404 0건을 확인합니다(`build_weekly.py` 가 빌드 끝에 자동 실행).
 
 ### 해설을 추가하려면
 

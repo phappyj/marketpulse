@@ -204,3 +204,11 @@
   .art-filter { flex-direction: column; align-items: stretch; }
   .art-card-t { font-size: 14.5px; }
 }
+
+/* 아티클 포맷 배지 — 속보형·심층 가이드 (2026-12-19) */
+.art-fmt {
+  display: inline-block; margin-right: auto; padding: 2px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; color: #1E3A8A;
+  background: #EEF2FB; border: 1px solid #D9E2F7; letter-spacing: .01em;
+}
+.art-card-top .art-fmt { margin-right: 0; }

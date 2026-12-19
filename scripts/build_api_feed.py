@@ -110,6 +110,16 @@ def issue_url(slug: str) -> str:
     return f"/issues/{slug}.html"
 
 
+def page_slug(key: str) -> str:
+    """이슈 key → 예측판의 실제 이슈 페이지 파일명.
+
+    build_issue_pages.slug_of() 와 같은 규칙이다. markets.json 의 `slug` 필드는 해외 시장 쪽
+    식별자라 이슈 페이지 주소가 아니므로(404) 절대 URL 에 쓰지 않는다(2026-12-19 수정).
+    """
+    s = re.sub(r"[^a-z0-9]+", "-", str(key or "").strip().lower()).strip("-")
+    return s or ""
+
+
 def latest_articles(doc: dict, limit: int = 5) -> list[dict]:
     rows = []
     for a in (doc.get("articles") or [])[:limit]:
@@ -181,8 +191,9 @@ def build() -> dict:
         key = it.get("key")
         label = source_label.tag(it.get("source"))
         art = aidx.get(key)
-        slug = it.get("slug") or ""
-        page_ok = clean_slug(slug)
+        # 이슈 페이지 주소는 key 에서 만든다(해외 시장 slug 는 우리 페이지가 아니라 404 였다).
+        slug = page_slug(key)
+        page_ok = bool(slug) and clean_slug(slug) and (ROOT / "issues" / f"{slug}.html").exists()
         items.append({
             "id": public_id(key),
             "title": it.get("title"),

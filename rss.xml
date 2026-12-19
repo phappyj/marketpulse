@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 08:39:34 +0900</lastBuildDate>
-    <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Sat, 19 Dec 2026 09:11:41 +0900</lastBuildDate>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -15,8 +15,8 @@
       <title>2026년 51주차 — 한국 투표 vs 시장 확률</title>
       <link>https://yecheukpan.kr/weekly/2026-w51.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/weekly/2026-w51.html</guid>
-      <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
-      <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 26개 · 판정 0개 · 표본 부족 26개.</description>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 27개 · 판정 0개 · 표본 부족 27개.</description>
       <category>주간 리포트</category>
     </item>
     <item>
@@ -26,6 +26,20 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>FOMC 금리 인상 확률 읽는 법 — 82.5%라는 숫자가 뜻하는 것부터 발표 전후 해석까지</title>
+      <link>https://yecheukpan.kr/articles/fomc-rate-hike-odds-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/fomc-rate-hike-odds-guide.html</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <description>해외 공개 예측 데이터의 ‘FOMC 금리 인상 확률’은 어떻게 계산되고 어떻게 읽어야 할까요. 기준금리와 25bp 인상의 뜻, 82.5%와 81.5%처럼 질문마다 갈리는 이유, 단일 회의와 연속 인상 경로 질문의 차이, CPI·고용·점도표가 확률을 움직이는 방식, 발표 전후 24시간 해석과 체크리스트까지 정리한 심층 가이드입니다.</description>
+      <category>경제·금리</category>
+      <category>FOMC 금리 인상 확률</category>
+      <category>연준 금리 인상 확률</category>
+      <category>FOMC 일정</category>
+      <category>기준금리 인상 확률 보는 법</category>
+      <category>FOMC 점도표</category>
+      <category>연방기금금리</category>
     </item>
     <item>
       <title>코스피 5,150.48 약보합 마감 — 일본은행 1.50% 인상·닛케이 6만 회복, 외국인은 11거래일 순매도</title>
