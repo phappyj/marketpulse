@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sat, 19 Dec 2026 09:11:41 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 09:13:53 +0900</lastBuildDate>
     <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -26,6 +26,20 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>나스닥 사흘 +7.7%, 사상 최대 만기일 8.3조 달러를 넘었다 — 비트코인 45,734달러·연내 4만 달러 아래 32.5%</title>
+      <link>https://yecheukpan.kr/articles/nasdaq-24888-december-19-2026-three-day-rally-quad-witching-bitcoin-45734.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/nasdaq-24888-december-19-2026-three-day-rally-quad-witching-bitcoin-45734.html</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 18일 뉴욕에서 S&amp;P500은 1.46% 오른 7,301.33, 나스닥은 1.92% 오른 24,888.18로 마감해 사흘간 7.7% 올랐습니다. 약 8.3조 달러로 추정되는 사상 최대 선물옵션 동시만기를 통과했습니다. 비트코인은 45,734달러로 24시간 1.7% 올랐고, 해외 공개 예측 데이터에서 연내 40,000달러 아래 확률은 어젯밤 41.5%에서 32.5%로 내려갔습니다.</description>
+      <category>경제·금리</category>
+      <category>나스닥 24888</category>
+      <category>나스닥 3일 랠리</category>
+      <category>동시만기 8.3조 달러</category>
+      <category>비트코인 45734</category>
+      <category>비트코인 4만달러 확률</category>
+      <category>이더리움 1515</category>
     </item>
     <item>
       <title>FOMC 금리 인상 확률 읽는 법 — 82.5%라는 숫자가 뜻하는 것부터 발표 전후 해석까지</title>
