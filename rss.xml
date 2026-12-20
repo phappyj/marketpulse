@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 20:35:34 +0900</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 21:44:40 +0900</lastBuildDate>
     <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -42,6 +42,20 @@
       <category>3분기 GDP 확정치</category>
     </item>
     <item>
+      <title>스타십 16편 발사 8시간 전 — 비 30%·상층풍 126mph, 이중 포획과 &#x27;142회&#x27; 확률 79.0%</title>
+      <link>https://yecheukpan.kr/articles/starship-16-december-21-2026-weather-double-catch-142-odds-790.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/starship-16-december-21-2026-weather-double-catch-142-odds-790.html</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <description>스타십 16편이 한국시간 12월 21일 오전 6시 75분 창으로 발사를 준비합니다. 스타베이스는 비 30%, 구름 90%, 상층풍 126mph 예보로 날씨가 변수입니다. &#x27;스페이스X 올해 142회 이상 발사&#x27; 확률은 79.0%(오전 85.5%), &#x27;오픈AI 시장점유율 17.2% 이상&#x27;은 73.0%(24시간 +19.0%포인트)입니다.</description>
+      <category>AI·테크</category>
+      <category>스타십 16편</category>
+      <category>스타십 발사 시간</category>
+      <category>스타십 이중 포획</category>
+      <category>스타베이스 날씨</category>
+      <category>스페이스X 142회</category>
+      <category>스페이스X 발사 횟수</category>
+    </item>
+    <item>
       <title>비트코인 46,855달러 주말 공방 — &#x27;오늘 48,000달러&#x27; 44.5%, &#x27;연내 40,000달러 아래&#x27; 19.5%</title>
       <link>https://yecheukpan.kr/articles/bitcoin-46855-december-20-2026-48000-deadline-445-40000-odds-195.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-46855-december-20-2026-48000-deadline-445-40000-odds-195.html</guid>
@@ -54,6 +68,20 @@
       <category>비트코인 연내 4만달러</category>
       <category>비트코인 주말 시세</category>
       <category>이더리움 1556</category>
+    </item>
+    <item>
+      <title>비트코인 46,540달러, 주간 시가 47,601달러를 반납했다 — 12월 47,500달러 도달 83.9%·연내 40,000달러 아래 20.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-46540-december-20-2026-weekly-close-47601-47500-odds-839.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-46540-december-20-2026-weekly-close-47601-47500-odds-839.html</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 20일 오후 9시 35분(한국시간) 비트코인은 46,540달러로 24시간 전보다 1.21% 내렸습니다. &#x27;12월까지 47,500달러 도달&#x27; 확률은 83.9%(24시간 −10.7%포인트), &#x27;연내 40,000달러 아래&#x27;는 20.5%, &#x27;오늘 48,000달러 이상&#x27;은 2.5%입니다. 주간 시가는 47,601달러로, 마감까지 2.3%가 더 필요합니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 46540</category>
+      <category>비트코인 주간 마감</category>
+      <category>비트코인 47601</category>
+      <category>비트코인 47500</category>
+      <category>비트코인 48000</category>
+      <category>비트코인 연내 4만달러</category>
     </item>
     <item>
       <title>스페이스X 139회째 발사 성공 — 142회 이상 확률 82.0%, 12월 21일 새벽 스타십 16편 &#x27;이중 포획&#x27; 도전</title>
