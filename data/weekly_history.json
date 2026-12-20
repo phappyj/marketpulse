@@ -460,7 +460,237 @@
      "verdict": "insufficient"
     }
    ]
+  },
+  {
+   "week": "2026-w52",
+   "week_label": "2026년 52주차",
+   "period": {
+    "start": "2026-12-21",
+    "end": "2026-12-27"
+   },
+   "generated_at": "2026-12-21T08:32:41+09:00",
+   "summary": {
+    "questions": 26,
+    "gap": 0,
+    "similar": 0,
+    "insufficient": 26,
+    "votes_total": 54,
+    "judged": 0,
+    "votes_in_period": 0,
+    "votes_off_site": 137,
+    "votes_recent7": 15
+   },
+   "questions": [
+    {
+     "key": "best-model-google-dec",
+     "title": "2026년 말 최고 AI 모델은 구글?",
+     "market_prob": 6.8,
+     "p_kr": 100,
+     "votes_total": 6,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "fed-jan-hike",
+     "title": "1월 FOMC, 추가 인상?",
+     "market_prob": 84.5,
+     "p_kr": 100,
+     "votes_total": 6,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "lepen-france",
+     "title": "2027 프랑스 대선, 르펜 당선?",
+     "market_prob": 46.7,
+     "p_kr": 80,
+     "votes_total": 5,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "israel-iran-ceasefire",
+     "title": "이스라엘-이란 휴전, 연말까지 유지?",
+     "market_prob": 93.5,
+     "p_kr": 100,
+     "votes_total": 5,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "satoshi-move",
+     "title": "사토시 지갑, 올해 움직일까?",
+     "market_prob": 2.5,
+     "p_kr": 0,
+     "votes_total": 5,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "kalshi-kxtrumpout27-27-28",
+     "title": "트럼프, 2028년 전 대통령직 이탈?",
+     "market_prob": 20.5,
+     "p_kr": 0,
+     "votes_total": 4,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "kalshi-kxbtcminy-27jan01-40000.00",
+     "title": "비트코인, 연내 $40,000 아래로?",
+     "market_prob": 22.5,
+     "p_kr": 33,
+     "votes_total": 3,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "fed-cuts-2026-zero",
+     "title": "2026년 연준 금리 인하, 0회?",
+     "market_prob": 99.7,
+     "p_kr": 100,
+     "votes_total": 3,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "kalshi-kxspacexcount-26b-142",
+     "title": "스페이스X 올해 발사 횟수, 142회 이상?",
+     "market_prob": 56.0,
+     "p_kr": 100,
+     "votes_total": 2,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "kalshi-kxusairanagreement-27-27jul",
+     "title": "미국-이란 핵 합의, 2027년 7월 1일까지?",
+     "market_prob": 10.5,
+     "p_kr": 50,
+     "votes_total": 2,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "kalshi-kxbtcy-27jan0100-b47500",
+     "title": "2027년 1월 1일 비트코인 가격, $45,000~$50,000 구간?",
+     "market_prob": 31.8,
+     "p_kr": 50,
+     "votes_total": 2,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "kalshi-kxethminy-27jan01-1250",
+     "title": "이더리움, 연내 $1,250 아래로?",
+     "market_prob": 16.5,
+     "p_kr": 0,
+     "votes_total": 2,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "kalshi-kxfeddecision-27jan-h25",
+     "title": "1월 FOMC, 금리 0.25%p 인상?",
+     "market_prob": 84.5,
+     "p_kr": 100,
+     "votes_total": 2,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "kalshi-kxhormuznorm-26mar17-b270501",
+     "title": "호르무즈 해협 통항, 2027년 5월 1일까지 정상화?",
+     "market_prob": 11.5,
+     "p_kr": 0,
+     "votes_total": 2,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "auto-701503",
+     "title": "비트코인, 2026년 12월 31일까지 $35,000 아래로?",
+     "market_prob": 6.7,
+     "p_kr": 0,
+     "votes_total": 2,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "fed-hike-hike-hike",
+     "title": "연준, 12월·1월·3월 연속 인상?",
+     "market_prob": 46.0,
+     "p_kr": 50,
+     "votes_total": 2,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "spacex-ipo",
+     "title": "2026년 IPO 시총 1위는 스페이스X?",
+     "market_prob": 99.8,
+     "p_kr": 100,
+     "votes_total": 1,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "kalshi-kxfed-27apr-t4.50",
+     "title": "4월 FOMC 뒤 기준금리 4.50% 이상?",
+     "market_prob": 70.0,
+     "p_kr": null,
+     "votes_total": 0,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "kalshi-kxcpiyoy-27aug-t2.3",
+     "title": "8월 미국 CPI 상승률 2.3% 초과?",
+     "market_prob": 52.5,
+     "p_kr": null,
+     "votes_total": 0,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "auto-7277904",
+     "title": "B200 GPU 평균 임대 시세, 2027년 1월 $8.50 이상?",
+     "market_prob": 26.5,
+     "p_kr": null,
+     "votes_total": 0,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "auto-7278006",
+     "title": "H100 GPU 평균 임대 시세, 2027년 1월 $2.80 이상?",
+     "market_prob": 34.5,
+     "p_kr": null,
+     "votes_total": 0,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "auto-7278015",
+     "title": "H100 GPU 평균 임대 시세, 2027년 2월 $3.20 이상?",
+     "market_prob": 14.5,
+     "p_kr": null,
+     "votes_total": 0,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "auto-7362370",
+     "title": "H200 GPU 평균 임대 시세, 2027년 1월 $6.00 이상?",
+     "market_prob": 28.5,
+     "p_kr": null,
+     "votes_total": 0,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "auto-7819998",
+     "title": "비트코인, 12월 14일-20까지 $48,000 도달?",
+     "market_prob": 6.9,
+     "p_kr": null,
+     "votes_total": 0,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "auto-7807995",
+     "title": "이더리움, 12월 14일-20까지 $1,600 도달?",
+     "market_prob": 11.2,
+     "p_kr": null,
+     "votes_total": 0,
+     "verdict": "insufficient"
+    },
+    {
+     "key": "auto-1811265",
+     "title": "피트 헤그세스 국방장관 사퇴, 12월 31일까지?",
+     "market_prob": 4.2,
+     "p_kr": null,
+     "votes_total": 0,
+     "verdict": "insufficient"
+    }
+   ]
   }
  ],
- "updated_at": "2026-12-19T09:11:33+09:00"
+ "updated_at": "2026-12-21T08:32:41+09:00"
 }

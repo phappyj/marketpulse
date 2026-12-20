@@ -6,11 +6,19 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Mon, 21 Dec 2026 08:22:30 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 08:32:42 +0900</lastBuildDate>
     <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>2026년 52주차 — 한국 투표 vs 시장 확률</title>
+      <link>https://yecheukpan.kr/weekly/2026-w52.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/weekly/2026-w52.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 26개 · 판정 0개 · 표본 부족 26개.</description>
+      <category>주간 리포트</category>
+    </item>
     <item>
       <title>2026년 51주차 — 한국 투표 vs 시장 확률</title>
       <link>https://yecheukpan.kr/weekly/2026-w51.html</link>
