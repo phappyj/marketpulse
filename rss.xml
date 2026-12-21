@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Mon, 21 Dec 2026 12:18:44 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:45:38 +0900</lastBuildDate>
     <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -34,6 +34,48 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>같은 주제인데 확률이 다른 이유 — 터치형·시점형·구간형·경로형 질문 읽는 법</title>
+      <link>https://yecheukpan.kr/articles/prediction-question-wording-touch-close-range-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/prediction-question-wording-touch-close-range-guide.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <description>‘비트코인 12월까지 47,500달러 도달 71.7%’와 ‘1월 1일 45,000~50,000달러 구간 31.4%’는 어떻게 함께 성립할까요. 예측 확률 질문을 터치형·시점형·구간형·문턱형·경로형으로 나눠 판정 기준과 서로 맞는지 확인하는 법을 2026년 12월 21일 실제 숫자로 정리했습니다.</description>
+      <category>코인·금융</category>
+      <category>예측 확률 질문 읽는 법</category>
+      <category>터치형 질문</category>
+      <category>구간형 확률</category>
+      <category>판정 기준</category>
+      <category>비트코인 확률 해석</category>
+      <category>도달 확률</category>
+    </item>
+    <item>
+      <title>확률이 몇 %p 움직여야 의미가 있을까 — 예측판 163개 질문의 하루 변동 분석</title>
+      <link>https://yecheukpan.kr/articles/prediction-probability-daily-move-how-much-matters.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/prediction-probability-daily-move-how-much-matters.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <description>시장 확률이 하루에 3%p 움직이면 뉴스일까요, 잡음일까요. 예측판이 2026년 11월 20일부터 저장한 163개 질문, 808일치 하루 변동을 분석해 질문 종류별·확률 구간별로 ‘보통의 움직임’과 ‘드문 움직임’의 기준을 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>예측 확률 변동</category>
+      <category>확률 변동 해석</category>
+      <category>시장 확률 하루 변동</category>
+      <category>확률 몇 %p</category>
+      <category>예측 확률 읽는 법</category>
+      <category>확률 급등 의미</category>
+    </item>
+    <item>
+      <title>예측 확률은 얼마나 맞을까 — 브라이어 점수와 보정, 예측판 기록으로 본 첫 결과</title>
+      <link>https://yecheukpan.kr/articles/prediction-probability-accuracy-brier-score-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/prediction-probability-accuracy-brier-score-guide.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <description>시장이 매긴 확률이 실제로 얼마나 맞는지 어떻게 잴 수 있을까요. 브라이어 점수와 보정(캘리브레이션)의 뜻, 계산 예시, 그리고 예측판이 2026년 11월 20일부터 쌓은 기록으로 본 첫 결과(마감 하루 전 25개 질문, 브라이어 점수 0.011)와 그 한계를 정리한 심층 가이드입니다.</description>
+      <category>경제·금리</category>
+      <category>예측 확률 정확도</category>
+      <category>브라이어 점수</category>
+      <category>브라이어 점수 계산</category>
+      <category>캘리브레이션 뜻</category>
+      <category>확률 보정</category>
+      <category>예측시장 정확도</category>
     </item>
     <item>
       <title>12월 1~20일 수출 789억 달러 역대 최대 — 반도체 393억 달러(49.8%), 코스피는 5,200선 상승 반납</title>
