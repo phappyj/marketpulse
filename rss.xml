@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Mon, 21 Dec 2026 08:35:26 +0900</lastBuildDate>
-    <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:13:05 +0900</lastBuildDate>
+    <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -34,6 +34,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>12월 1~20일 수출 789억 달러 역대 최대 — 반도체 393억 달러(49.8%), 코스피는 5,200선 상승 반납</title>
+      <link>https://yecheukpan.kr/articles/korea-exports-december-1-20-789-billion-record-kospi-anthropic-nasdaq-100.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/korea-exports-december-1-20-789-billion-record-kospi-anthropic-nasdaq-100.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <description>관세청에 따르면 12월 1~20일 수출은 789억 달러로 전년 대비 83.5% 늘어 1~20일 기준 역대 최대입니다. 반도체는 393억 달러(+237.3%)로 비중이 49.8%에 달했습니다. 코스피는 5,212.94(+1.21%)로 출발했지만 10시 6분 현재 5,156.35(+0.11%)로 상승분을 반납했습니다.</description>
+      <category>경제·금리</category>
+      <category>12월 1~20일 수출</category>
+      <category>12월 중순 수출</category>
+      <category>수출 789억 달러</category>
+      <category>반도체 수출</category>
+      <category>무역수지 흑자</category>
+      <category>코스피</category>
+    </item>
+    <item>
+      <title>비트코인 45,824달러, 주간 봉은 46,416달러로 마감 — 연내 40,000달러 아래 23.5%·이더리움 1,250달러 아래 17.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-45824-december-21-2026-weekly-close-46416-40000-odds-235.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-45824-december-21-2026-weekly-close-46416-40000-odds-235.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 21일 오전 10시 6분(한국시간) 비트코인은 45,824달러로 24시간 전보다 2.41% 내렸습니다. 주간 봉은 46,416달러에 마감하며 시가 47,601달러를 2.5% 밑돌았습니다. &#x27;연내 40,000달러 아래&#x27; 확률은 23.5%(24시간 +4.5%포인트), &#x27;이더리움 연내 1,250달러 아래&#x27;는 17.5%, &#x27;스페이스X 올해 142회 이상&#x27;은 61.5%(24시간 −22.5%포인트)입니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 45824</category>
+      <category>비트코인 주간 봉</category>
+      <category>비트코인 46416</category>
+      <category>비트코인 연내 4만달러</category>
+      <category>비트코인 12월 21일</category>
+      <category>이더리움 1250</category>
     </item>
     <item>
       <title>이번 주 세 관문 — 스타십 16편 이중 포획·앤트로픽 나스닥100 편입·수요일 밤 11월 PCE</title>
