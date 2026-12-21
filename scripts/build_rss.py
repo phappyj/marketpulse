@@ -31,6 +31,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 import articles_lib  # noqa: E402
+import build_weekly  # noqa: E402  (주간 리포트 제목 규칙)
 
 SITE = "https://yecheukpan.kr"
 FEED_URL = f"{SITE}/rss.xml"
@@ -105,7 +106,7 @@ def build(feed_path: pathlib.Path | None = None) -> str:
                 s_ = w.get("summary", {})
                 out += [
                     "    <item>",
-                    f"      <title>{E((w.get('week_label') or w['week']) + ' — 한국 투표 vs 시장 확률')}</title>",
+                    f"      <title>{E(build_weekly.week_headline(w))}</title>",
                     f"      <link>{E(url)}</link>",
                     f'      <guid isPermaLink="true">{E(url)}</guid>',
                     f"      <pubDate>{_rfc822(_pub_dt({'published': (w.get('generated_at') or '')[:10]}))}</pubDate>",

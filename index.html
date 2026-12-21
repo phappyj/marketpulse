@@ -41,7 +41,7 @@
   "@type": "Dataset",
   "name": "예측판 해외 공개 예측 데이터 (확률 지표)",
   "alternateName": "YECHEUKPAN public forecast-data probabilities",
-  "description": "해외 공개 예측 데이터(비베팅 정보 지표)의 마켓 가격을 확률(%)로 환산해 한국어로 정리한 데이터셋입니다. 금리·코인·AI·글로벌 이슈의 예측 확률과 24시간·1주·1개월 변동, 거래량, 유동성, 한국어 해설을 담고 2시간마다 자동 갱신됩니다. 베팅·거래 기능은 제공하지 않습니다.",
+  "description": "해외 공개 예측 데이터(비베팅 정보 지표)의 마켓 가격을 확률(%)로 환산해 한국어로 정리한 데이터셋입니다. 금리·코인·AI·글로벌 이슈의 예측 확률과 24시간·1주·1개월 변동과 한국어 해설을 담고 2시간마다 자동 갱신됩니다. 베팅·거래 기능은 제공하지 않습니다.",
   "url": "https://yecheukpan.kr/",
   "identifier": "https://yecheukpan.kr/data/markets.json",
   "keywords": ["예측 확률", "시장 확률", "금리 전망", "비트코인 확률", "AI 모델 순위", "글로벌 이슈", "해외 공개 예측 데이터", "경제 데이터"],
@@ -54,9 +54,7 @@
   "temporalCoverage": "2026/..",
   "variableMeasured": [
     { "@type": "PropertyValue", "name": "예측 확률", "unitText": "퍼센트(%)", "description": "시장 가격을 확률로 환산한 값(yes·no)" },
-    { "@type": "PropertyValue", "name": "확률 변동", "unitText": "퍼센트포인트", "description": "24시간·1주·1개월 확률 변화" },
-    { "@type": "PropertyValue", "name": "거래량", "unitText": "USD", "description": "24시간 및 누적 거래량" },
-    { "@type": "PropertyValue", "name": "유동성", "unitText": "USD" }
+    { "@type": "PropertyValue", "name": "확률 변동", "unitText": "퍼센트포인트", "description": "24시간·1주·1개월 확률 변화" }
   ],
   "distribution": [
     {
@@ -141,7 +139,7 @@
 <!-- WEEKLY_BANNER_START -->
         <a class="wk-banner" href="/weekly/2026-w52.html">
           <span class="lb">이번 주 리포트</span>
-          <b>한국 투표 vs 시장 확률 — 2026년 52주차</b>
+          <b>시장 확률 1주 변동 — 2026년 52주차</b>
           <span class="sub">질문 26개
             · 시장 1주 변동 최대 82.8%p</span>
           <span class="go">읽기 →</span>
@@ -193,7 +191,7 @@
             <li><a href="/articles/starship-16-december-21-2026-weather-double-catch-142-odds-790.html" data-yp-link="home_reads"><span class="hreads-cat">🤖 AI·테크</span><b>스타십 16편 발사 8시간 전 — 비 30%·상층풍 126mph, 이중 포획과 &#x27;142회&#x27; 확률 79.0%</b><span class="hreads-dek">발사 창은 8시간 뒤다. 텍사스 스타베이스는 비와 저구름, 강한 상층풍 예보로 당일 발사가 불투명하고 대체일은 22~23일이다. 성공하면…</span><span class="hreads-meta">2026-12-20 · 읽기 약 6분</span></a></li>
           </ul>
           <div class="hreads-more">
-            <a href="/weekly/" data-yp-link="home_weekly">📊 이번 주 주간 리포트 — 한국 투표 vs 시장</a>
+            <a href="/weekly/" data-yp-link="home_weekly">📊 이번 주 주간 리포트 — 시장 확률 변동</a>
             <a href="#/talk" data-yp-link="home_talk">💬 자유 수다방에서 의견 남기기</a>
             <a href="/issues/" data-yp-link="home_issues">🗂 이슈 26개 전체</a>
           </div>
@@ -293,9 +291,9 @@
             <div class="guide-num">
               <span class="no">2</span>
               <div>
-                <h3>거래량이 적으면 흔들립니다</h3>
-                <p>24시간 거래량이 작은 마켓은 소수 참가자의 의견이 확률을 크게 움직입니다.
-                  <strong>누적 거래량</strong>과 함께 보면 숫자의 무게를 가늠할 수 있습니다.</p>
+                <h3>하루 변동보다 흐름을 봅니다</h3>
+                <p>참여자가 적은 질문은 소수의 판단만으로 확률이 크게 움직입니다.
+                  하루 변동 하나보다 <strong>1주·1개월 변동</strong>을 함께 보면 숫자의 무게를 가늠할 수 있습니다.</p>
               </div>
             </div>
             <div class="guide-num">
@@ -334,7 +332,7 @@
             <p class="faq-a">아닙니다. 예측판은 글로벌 공개 시장에 공개된 확률 데이터를 읽기 쉽게 정리한 정보 사이트입니다.
               회원가입·입금·베팅·거래 기능은 물론, 관련 사이트로 연결되는 링크나 제휴 코드도 제공하지 않습니다.</p>
             <p class="faq-q">숫자는 어디서, 얼마나 자주 갱신되나요?</p>
-            <p class="faq-a">해외 공개 예측 데이터(비베팅 정보 지표)로 무료 공개되는 확률·거래량을 모아 갱신합니다.
+            <p class="faq-a">해외 공개 예측 데이터(비베팅 정보 지표)로 무료 공개되는 확률을 모아 갱신합니다.
               상단 배지가 <strong>🟢 실시간 HH:MM:SS</strong>이면 방금 받은 값이고, 일부 항목은 2시간마다 갱신되는 저장 데이터를 그대로 씁니다(카드의 출처 배지 참고).
               연결이 지연되면 마지막 저장 데이터의 갱신 시각을 표시해 화면이 비지 않게 합니다. 자세한 출처는 하단과 <a href="about.html">서비스 소개</a>에 밝혀 두었습니다.</p>
             <p class="faq-q">왜 한국 정치·선거 이슈는 없나요?</p>
@@ -504,7 +502,7 @@
 <!-- ISSUE_REPORTS_JSON_END -->
 
 <script src="assets/config.js?v=20261128emb"></script>
-<script src="assets/app.js?v=20261216v1" defer></script>
+<script src="assets/app.js?v=20261221a" defer></script>
 <script src="assets/share.js?v=20261207sh1" defer></script>
 <script src="assets/subscribe.js?v=20261211wk" defer></script>
 <script src="assets/embed.js?v=20261128emb" defer></script>

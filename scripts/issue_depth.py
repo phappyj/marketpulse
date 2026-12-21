@@ -332,14 +332,9 @@ def recent_comment(it: dict, pts: list) -> str:
         out.append(f"현재 YES 확률은 {yes}%입니다.")
     if it.get("change_1m") is not None:
         out.append(f"1개월 전과 비교하면 {_signed(it.get('change_1m'))} 차이입니다.")
-    v24 = it.get("volume_24h")
-    try:
-        if float(v24 or 0) > 0:
-            out.append(f"24시간 거래량은 {round(float(v24)):,}이며, 거래량이 적은 날에는 같은 뉴스에도 "
-                       "확률이 크게 흔들릴 수 있습니다.")
-    except (TypeError, ValueError):
-        pass
-    out.append("확률은 공식 발표·뉴스·거래량에 따라 하루에도 여러 번 바뀌므로, 이 페이지의 숫자는 "
+    # 거래량·유동성 숫자는 공개 화면에 쓰지 않는다(2026-12-21, 애드센스 재심사 전 정리 —
+    # 베팅 시장 목록처럼 읽히는 표현을 줄인다). 데이터 파일에는 정렬용으로 남아 있다.
+    out.append("확률은 공식 발표·뉴스에 따라 하루에도 여러 번 바뀌므로, 이 페이지의 숫자는 "
                "기준 시각의 저장값으로 읽어 주세요.")
     return " ".join(out)
 
@@ -359,7 +354,6 @@ def recent_comment_with_article(it: dict, pts: list, latest_article: dict | None
 def faq(it: dict, kind_label: str, kind_text: str, end_kr_txt: str) -> list[tuple[str, str]]:
     title = str(it.get("title") or "").strip().rstrip("?")
     yes = float(it.get("yes") or 0)
-    vol = it.get("volume_24h")
     qa: list[tuple[str, str]] = []
     qa.append((
         f"‘{title}’의 YES 확률 {_n1(yes)}%는 무슨 뜻인가요?",
@@ -372,16 +366,11 @@ def faq(it: dict, kind_label: str, kind_text: str, end_kr_txt: str) -> list[tupl
         f"마감은 {end_kr_txt}입니다. 판정 방식은 ‘{kind_label or '원문 질문 기준'}’이며, "
         + (kind_text or "원문 질문의 문장과 선택지가 기준입니다."),
     ))
-    try:
-        vol_txt = f"{round(float(vol)):,}" if vol is not None else ""
-    except (TypeError, ValueError):
-        vol_txt = ""
     qa.append((
         "이 확률은 얼마나 믿을 수 있나요?",
-        "확률은 ‘정답’이 아니라 시장 참가자들이 매긴 값입니다. "
-        + (f"24시간 거래량은 {vol_txt}이고, " if vol_txt else "")
-        + "거래량이 적으면 소수 참가자의 의견으로 확률이 쉽게 흔들립니다. 뉴스·공식 발표에 따라 "
-          "하루에도 여러 번 바뀔 수 있으니 기준 시각과 함께 읽어 주세요.",
+        "확률은 ‘정답’이 아니라 시장 참가자들이 매긴 값입니다. 참여자가 적은 질문은 소수의 판단만으로 "
+        "확률이 쉽게 흔들립니다. 뉴스·공식 발표에 따라 하루에도 여러 번 바뀔 수 있으니 기준 시각과 "
+        "함께 읽고, 24시간·1주·1개월 변동을 같이 보세요.",
     ))
     qa.append((
         "예측판에서 직접 베팅하거나 거래할 수 있나요?",

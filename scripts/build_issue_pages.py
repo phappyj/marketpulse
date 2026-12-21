@@ -546,6 +546,53 @@ def flow_section(it: dict, pts: list, asof: str = "") -> str:
 """
 
 
+
+# ---------------------------------------------------------------------------
+# 유저 투표 — 정적 HTML 초기 문구(2026-12-21)
+#   예전에는 '불러오는 중…'만 들어 있어 크롤러에게는 빈 칸으로 보였다.
+#   마지막으로 받아 둔 집계(data/vote_tally.json)로 문장을 미리 채우고,
+#   브라우저에서는 assets/issue-vote.js 가 실시간 값으로 덮어쓴다.
+# ---------------------------------------------------------------------------
+VOTE_TALLY_PATH = ROOT / "data" / "vote_tally.json"
+VOTE_JUDGE_MIN = 30          # scripts/build_weekly.py 의 판정 기준과 같다
+_VOTE_TALLY: dict | None = None
+
+
+def _vote_tally() -> dict:
+    global _VOTE_TALLY
+    if _VOTE_TALLY is None:
+        try:
+            _VOTE_TALLY = json.loads(VOTE_TALLY_PATH.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001 — 파일이 없거나 깨져도 페이지는 만든다
+            _VOTE_TALLY = {}
+    return _VOTE_TALLY
+
+
+def vote_static(key: str) -> tuple[str, str]:
+    """(상태 배지 HTML, 안내 문장) — 정적 HTML 에 들어가는 투표 초기 문구."""
+    t = _vote_tally().get(str(key)) or {}
+    try:
+        y, n = int(t.get("yes") or 0), int(t.get("no") or 0)
+    except (TypeError, ValueError):
+        y, n = 0, 0
+    tot = y + n
+    if not tot:
+        st = '<span class="emp">아직 0명 · 첫 투표를 남겨 보세요</span>'
+        msg = (f"아직 이 질문에 투표한 방문자가 없습니다. 가입 없이 한 번 누르면 끝이며, {VOTE_JUDGE_MIN}표가 모이면 "
+               "주간 리포트에서 위 시장 확률과 나란히 비교합니다.")
+        return st, msg
+    yp = round(y / tot * 100)
+    st = (f'<span class="y">YES {yp}%</span> · <span class="n">NO {100 - yp}%</span> '
+          f'<span class="c">({tot}명)</span>')
+    if tot < VOTE_JUDGE_MIN:
+        msg = (f"지금까지 {tot}명이 투표했습니다(YES {y} · NO {n}). {VOTE_JUDGE_MIN}표가 모이기 전까지는 "
+               "표본이 작아 시장 확률과의 차이를 판정하지 않습니다. 가입 없이 한 번 누르면 끝입니다.")
+    else:
+        msg = (f"지금까지 {tot}명이 투표했습니다(YES {y} · NO {n}). 위 시장 확률과의 차이는 "
+               "주간 리포트에서 표본오차와 함께 비교합니다.")
+    return st, msg
+
+
 def summary_line(it: dict) -> str:
     """페이지 첫머리에 놓는 한 줄 요약(검색 결과 스니펫·본문 도입부 공용)."""
     yes = float(it.get("yes") or 0)
@@ -888,6 +935,7 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
         share_txt += f" · 24시간 {delta_txt(d24)}"
     sh_bar = share_bar(title, share_txt, canonical, ident=slug)
 
+    vote_st, vote_msg = vote_static(it["key"])
     body = f"""
 <main class="wrap">
   <nav class="ip-crumb" aria-label="페이지 위치">
@@ -932,13 +980,13 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
       <section class="ip-vote" data-yp-vote="{E(str(it["key"]))}" aria-labelledby="ip-vote-t">
         <div class="vote-hd">
           <h2 id="ip-vote-t" class="src-lb user">🇰🇷 예측판 유저 투표 — 당신의 판단은?</h2>
-          <span class="st" data-yp-vote-st><span class="emp">불러오는 중…</span></span>
+          <span class="st" data-yp-vote-st>{vote_st}</span>
         </div>
         <div class="vote-row" role="group" aria-label="예측판 유저 투표">
           <button type="button" class="vbtn yes" data-choice="yes" aria-pressed="false">👍 YES 간다</button>
           <button type="button" class="vbtn no" data-choice="no" aria-pressed="false">👎 NO 꺾인다</button>
         </div>
-        <p class="ip-small" data-yp-vote-msg>가입 없이 한 번 누르면 끝입니다. 위 시장 확률과 별개로 한국 방문자 의견만 따로 모읍니다.</p>
+        <p class="ip-small" data-yp-vote-msg>{E(vote_msg)}</p>
       </section>
 
 {sh_bar}
@@ -1712,7 +1760,7 @@ def home_reads_block(items: list, count: int) -> str:
         '          </div>\n'
         '          <ul class="hreads-list">' + "".join(cards) + '\n          </ul>\n'
         '          <div class="hreads-more">\n'
-        '            <a href="/weekly/" data-yp-link="home_weekly">📊 이번 주 주간 리포트 — 한국 투표 vs 시장</a>\n'
+        '            <a href="/weekly/" data-yp-link="home_weekly">📊 이번 주 주간 리포트 — 시장 확률 변동</a>\n'
         '            <a href="#/talk" data-yp-link="home_talk">💬 자유 수다방에서 의견 남기기</a>\n'
         f'            <a href="/issues/" data-yp-link="home_issues">🗂 이슈 {count}개 전체</a>\n'
         '          </div>\n'
@@ -1923,6 +1971,9 @@ def render_sitemap(items: list, data: dict, slug_map: dict, ended: list | None =
         if hp.exists():
             hist = json.loads(hp.read_text(encoding="utf-8"))
             wks = sorted(hist.get("weeks", []), key=lambda w: w.get("week", ""), reverse=True)
+            # 2026-12-21: 판정(30표 이상 질문)이 있는 호만 색인·sitemap 에 넣는다
+            # (판정 0개인 호는 noindex — scripts/build_weekly.py 의 색인 정책과 같은 기준).
+            wks = [w for w in wks if (w.get("summary") or {}).get("judged")]
             if wks:
                 urls.append((SITE + "/weekly/", "weekly", "0.7", (wks[0].get("generated_at") or "")[:10]))
             for w in wks:
