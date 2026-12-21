@@ -1202,7 +1202,8 @@ def main() -> int:
           f"→ 페이지 {len(pages)}개 ({today})")
     for a in items:
         body = re.sub(r"<[^>]+>", "", a.get("lead", "") + "".join(s.get("html", "") for s in a.get("sections") or []))
-        print(f"  - articles/{a['slug']}.html  ← {a['title'][:40]}… ({len(re.sub(r'\\s+', '', body))}자)")
+        n_chars = len(re.sub(r"\s+", "", body))  # 3.11 호환: f-string 안에 백슬래시 금지
+        print(f"  - articles/{a['slug']}.html  ← {a['title'][:40]}… ({n_chars}자)")
 
     if args.dry_run:
         print("(dry-run: 파일을 쓰지 않았습니다)")

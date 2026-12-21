@@ -558,7 +558,8 @@ def low_box(rows: list[dict]) -> str:
 def movers_block(mv: dict) -> str:
     def row(x, up: bool):
         cls = "up" if up else "down"
-        return (f'<li>{issue_anchor(f"/issues/{slug_of_key(x["key"])}.html", x["title"])}'
+        href = "/issues/" + slug_of_key(x["key"]) + ".html"  # 3.11 호환: f-string 안에 같은 따옴표 금지
+        return (f'<li>{issue_anchor(href, x["title"])}'
                 f'<span class="mv {cls}">{delta_txt(x["change_1w"])}</span>'
                 f'<span class="pv">{fmt(x["yes"])}</span></li>')
     ups = "".join(row(x, True) for x in mv["up"]) or '<li class="empty">1주 새 오른 질문이 없습니다.</li>'
@@ -580,7 +581,7 @@ def rates_block(r: dict) -> str:
     if not r["items"]:
         return ""
     rows = "".join(
-        f'<tr><td class="q">{issue_anchor(f"/issues/{slug_of_key(x["key"])}.html", x["title"])}</td>'
+        f'<tr><td class="q">{issue_anchor("/issues/" + slug_of_key(x["key"]) + ".html", x["title"])}</td>'
         f'<td class="num">{fmt(x["yes"])}</td>'
         f'<td class="num">{delta_txt(x["change_1w"])}</td>'
         f'<td class="muted">{E(x["source"])}</td></tr>'
