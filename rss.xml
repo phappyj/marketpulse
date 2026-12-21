@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Mon, 21 Dec 2026 21:51:08 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 22:39:01 +0900</lastBuildDate>
     <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -104,6 +104,34 @@
       <category>비트코인 연내 4만달러</category>
       <category>비트코인 12월 21일</category>
       <category>이더리움 1250</category>
+    </item>
+    <item>
+      <title>비트코인 44,960달러, 하루 −4.77% — 12월 $47,500 확률 61.4%(▼31.1p)·연내 $40,000 아래 28.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-44960-december-21-2026-47500-odds-614-40000-risk.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-44960-december-21-2026-47500-odds-614-40000-risk.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 21일 22시 33분(한국시간) 비트코인은 44,960달러로 24시간 전보다 4.77% 내렸습니다. &#x27;12월까지 47,500달러 도달&#x27; 확률은 61.4%(24시간 −31.1%포인트)로 오전의 89.3%에서 크게 내려왔습니다. &#x27;연내 40,000달러 아래&#x27;는 28.5%(+8.5%포인트), &#x27;이더리움 연내 1,250달러 아래&#x27;는 22.0%입니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 44960</category>
+      <category>비트코인 급락</category>
+      <category>비트코인 12월 21일</category>
+      <category>비트코인 47500</category>
+      <category>비트코인 4만달러</category>
+      <category>이더리움 1250</category>
+    </item>
+    <item>
+      <title>앤트로픽 나스닥100 편입 첫 거래는 23:30 — 코스피 5,290.34(+2.72%) 마감, 11월 PCE 앞둔 한 주</title>
+      <link>https://yecheukpan.kr/articles/anthropic-nasdaq-100-first-day-december-21-2026-kospi-5290-pce.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/anthropic-nasdaq-100-first-day-december-21-2026-kospi-5290-pce.html</guid>
+      <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+      <description>앤트로픽이 한국시간 12월 21일 23시 30분 미국 개장과 함께 나스닥100에 편입돼 첫 거래를 시작합니다. 코스피는 기관 1조 2,962억 원 순매수에 2.72% 오른 5,290.34에 마감했습니다. 12월 23일 22시 30분에는 미국 11월 PCE와 3분기 GDP 확정치가 나옵니다.</description>
+      <category>경제·금리</category>
+      <category>앤트로픽 나스닥100</category>
+      <category>앤트로픽 편입 첫 거래</category>
+      <category>코스피 5290</category>
+      <category>코스피 마감</category>
+      <category>12월 21일 코스피</category>
+      <category>미국 11월 PCE</category>
     </item>
     <item>
       <title>이번 주 세 관문 — 스타십 16편 이중 포획·앤트로픽 나스닥100 편입·수요일 밤 11월 PCE</title>
