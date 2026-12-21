@@ -12448,6 +12448,8 @@
     "kalshi-kxcpiyoy-26dec-t3.3"
    ],
    "related_articles": [
+    "prediction-question-wording-touch-close-range-guide",
+    "prediction-probability-accuracy-brier-score-guide",
     "fed-january-hike-odds-775-march-33-december-14-2026",
     "fed-january-2027-hike-odds-74-march-38-december-13-2026",
     "fomc-december-2026-hike-dotplot-kospi-5400"
@@ -12559,7 +12561,7 @@
     {
      "id": "how-to-use",
      "h2": "독자가 확률을 쓸 때 기억할 세 가지",
-     "html": "<ul><li><strong>숫자 하나를 결론으로 쓰지 않습니다</strong> — 80%는 다섯 번 중 한 번은 반대로 끝난다는 뜻입니다. 결과가 반대로 나와도 ‘시장이 틀렸다’고 단정하기 전에 그 확률이 얼마였는지부터 봅니다.</li><li><strong>마감까지 남은 기간을 함께 봅니다</strong> — 같은 70%라도 내일 끝나는 질문과 석 달 뒤에 끝나는 질문은 무게가 다릅니다. 먼 질문일수록 바뀔 여지가 큽니다.</li><li><strong>흐름을 봅니다</strong> — 하루 전보다 1주·1개월 변동이 더 많은 것을 알려 줍니다. 예측판 이슈 페이지의 ‘최근 확률 변화’와 하루 기록 표를 함께 보세요.</li></ul><p>예측판은 마감된 질문이 쌓이는 대로 이 글의 표를 같은 방식으로 다시 계산하고, 질문이 충분히 모이면 구간별 보정 표를 추가할 계획입니다. 방문자 투표가 30표 넘게 모인 질문은 주간 리포트에서 시장 확률과 같은 브라이어 점수로 나란히 채점합니다.</p>"
+     "html": "<ul><li><strong>숫자 하나를 결론으로 쓰지 않습니다</strong> — 80%는 다섯 번 중 한 번은 반대로 끝난다는 뜻입니다. 결과가 반대로 나와도 ‘시장이 틀렸다’고 단정하기 전에 그 확률이 얼마였는지부터 봅니다.</li><li><strong>마감까지 남은 기간을 함께 봅니다</strong> — 같은 70%라도 내일 끝나는 질문과 석 달 뒤에 끝나는 질문은 무게가 다릅니다. 먼 질문일수록 바뀔 여지가 큽니다.</li><li><strong>흐름을 봅니다</strong> — 하루 전보다 1주·1개월 변동이 더 많은 것을 알려 줍니다. 예측판 이슈 페이지의 ‘최근 확률 변화’와 하루 기록 표를 함께 보세요.</li></ul><p>예측판은 마감된 질문이 쌓이는 대로 이 글의 표를 같은 방식으로 다시 계산하고, 질문이 충분히 모이면 구간별 보정 표를 추가할 계획입니다. 방문자 투표가 30표 넘게 모인 질문은 주간 리포트에서 시장 확률과 같은 브라이어 점수로 나란히 채점합니다.</p><p>확률이 하루에 몇 %p 움직여야 의미 있는 변화인지는 <a href=\"/articles/prediction-probability-daily-move-how-much-matters.html\">하루 변동 분석</a>에, 질문마다 판정 방식이 어떻게 다른지는 <a href=\"/articles/prediction-question-wording-touch-close-range-guide.html\">질문 유형별 읽는 법</a>에 정리했습니다.</p>"
     }
    ],
    "faq": [
@@ -12592,6 +12594,8 @@
     "best-model-google-dec"
    ],
    "related_articles": [
+    "prediction-probability-daily-move-how-much-matters",
+    "prediction-question-wording-touch-close-range-guide",
     "fomc-rate-hike-odds-guide"
    ]
   },
@@ -12709,7 +12713,7 @@
     {
      "id": "rule-of-thumb",
      "h2": "읽는 기준 — 이 정도면 ‘무슨 일이 있었나’ 찾아볼 만하다",
-     "html": "<p>아래 기준은 위 기록에서 각 종류의 상위 10%쯤에 해당하는 크기입니다. 이보다 크게 움직였다면 그날 무슨 발표나 뉴스가 있었는지 찾아볼 만합니다.</p><ul><li><strong>경제·금리 질문</strong> — 하루 5%p 안팎 (기록상 5%p 이상은 7.7%)</li><li><strong>글로벌 질문</strong> — 하루 3%p 안팎 (5%p 이상은 4.9%)</li><li><strong>AI·테크 질문</strong> — 하루 14%p 안팎</li><li><strong>코인 질문</strong> — 하루 17%p 안팎. 다만 코인 질문은 가격 자체를 먼저 확인하는 편이 빠릅니다.</li><li><strong>10% 미만·90% 초과 구간</strong> — 하루 2~3%p만 움직여도 드문 변화입니다.</li></ul><p><strong>예측판의 해석(의견)</strong> — 큰 변동을 볼 때는 ‘얼마나’보다 ‘왜’가 더 중요합니다. 금리 질문이 지표 발표 직후 크게 움직였다면 새 정보가 반영된 것이지만, 아무 발표도 없는 날 참여가 적은 질문이 크게 출렁였다면 소수의 판단이 숫자를 흔든 것일 수 있습니다. 하루 변동 하나보다 1주·1개월 변동이 같은 방향인지 함께 보면 잡음을 상당 부분 걸러 낼 수 있습니다.</p>"
+     "html": "<p>아래 기준은 위 기록에서 각 종류의 상위 10%쯤에 해당하는 크기입니다. 이보다 크게 움직였다면 그날 무슨 발표나 뉴스가 있었는지 찾아볼 만합니다.</p><ul><li><strong>경제·금리 질문</strong> — 하루 5%p 안팎 (기록상 5%p 이상은 7.7%)</li><li><strong>글로벌 질문</strong> — 하루 3%p 안팎 (5%p 이상은 4.9%)</li><li><strong>AI·테크 질문</strong> — 하루 14%p 안팎</li><li><strong>코인 질문</strong> — 하루 17%p 안팎. 다만 코인 질문은 가격 자체를 먼저 확인하는 편이 빠릅니다.</li><li><strong>10% 미만·90% 초과 구간</strong> — 하루 2~3%p만 움직여도 드문 변화입니다.</li></ul><p><strong>예측판의 해석(의견)</strong> — 큰 변동을 볼 때는 ‘얼마나’보다 ‘왜’가 더 중요합니다. 금리 질문이 지표 발표 직후 크게 움직였다면 새 정보가 반영된 것이지만, 아무 발표도 없는 날 참여가 적은 질문이 크게 출렁였다면 소수의 판단이 숫자를 흔든 것일 수 있습니다. 하루 변동 하나보다 1주·1개월 변동이 같은 방향인지 함께 보면 잡음을 상당 부분 걸러 낼 수 있습니다.</p><p>큰 움직임이 결국 맞는 방향이었는지는 마감 뒤에 채점해 봐야 압니다. 채점 방법과 예측판의 첫 결과는 <a href=\"/articles/prediction-probability-accuracy-brier-score-guide.html\">예측 확률은 얼마나 맞을까</a>에 있습니다.</p>"
     },
     {
      "id": "by-deadline",
@@ -12749,6 +12753,7 @@
    ],
    "related_articles": [
     "prediction-probability-accuracy-brier-score-guide",
+    "prediction-question-wording-touch-close-range-guide",
     "fomc-rate-hike-odds-guide"
    ]
   },
@@ -12870,7 +12875,7 @@
     {
      "id": "checklist",
      "h2": "판정 기준을 읽는 순서 — 4단계 체크리스트",
-     "html": "<ol><li><strong>질문 원문</strong> — ‘reach’, ‘dip to’처럼 닿기만 하면 되는지, ‘on ○월 ○일’, ‘above … following the meeting’처럼 특정 시점의 값인지 확인합니다. 예측판 이슈 페이지의 ‘원문 질문’ 칸에 영어 원문이 있습니다.</li><li><strong>기준 시각과 시간대</strong> — 마감이 ‘미국 동부시간 자정’이면 한국 시간으로는 다음 날 오후입니다. 연말 질문은 날짜가 하루 어긋나 보일 수 있습니다.</li><li><strong>판정 출처</strong> — 가격이라면 어느 거래소·지수의 값을 쓰는지, 지표라면 어느 기관의 첫 발표치인지, ‘정상화’ 같은 표현이라면 무엇을 기준으로 정의했는지 봅니다. 예를 들어 ‘호르무즈 해협 통항, 2027년 5월 1일까지 정상화?’(11.5%)는 원문에서 특정 기관이 집계한 7일 이동평균 통항 수를 기준으로 삼습니다.</li><li><strong>마감일과 유형</strong> — 위 다섯 가지 유형 가운데 어디에 속하는지 정한 뒤, 같은 유형·같은 기간끼리만 숫자를 비교합니다.</li></ol><p><strong>예측판의 해석(의견)</strong> — 확률이 서로 안 맞아 보일 때 숫자를 의심하기 전에 질문을 의심하는 것이 대부분 빠릅니다. 특히 코인 가격 질문은 터치형과 시점형이 한 화면에 섞여 있어, 제목만 보고 비교하면 쉽게 오해합니다.</p>"
+     "html": "<ol><li><strong>질문 원문</strong> — ‘reach’, ‘dip to’처럼 닿기만 하면 되는지, ‘on ○월 ○일’, ‘above … following the meeting’처럼 특정 시점의 값인지 확인합니다. 예측판 이슈 페이지의 ‘원문 질문’ 칸에 영어 원문이 있습니다.</li><li><strong>기준 시각과 시간대</strong> — 마감이 ‘미국 동부시간 자정’이면 한국 시간으로는 다음 날 오후입니다. 연말 질문은 날짜가 하루 어긋나 보일 수 있습니다.</li><li><strong>판정 출처</strong> — 가격이라면 어느 거래소·지수의 값을 쓰는지, 지표라면 어느 기관의 첫 발표치인지, ‘정상화’ 같은 표현이라면 무엇을 기준으로 정의했는지 봅니다. 예를 들어 ‘호르무즈 해협 통항, 2027년 5월 1일까지 정상화?’(11.5%)는 원문에서 특정 기관이 집계한 7일 이동평균 통항 수를 기준으로 삼습니다.</li><li><strong>마감일과 유형</strong> — 위 다섯 가지 유형 가운데 어디에 속하는지 정한 뒤, 같은 유형·같은 기간끼리만 숫자를 비교합니다.</li></ol><p><strong>예측판의 해석(의견)</strong> — 확률이 서로 안 맞아 보일 때 숫자를 의심하기 전에 질문을 의심하는 것이 대부분 빠릅니다. 특히 코인 가격 질문은 터치형과 시점형이 한 화면에 섞여 있어, 제목만 보고 비교하면 쉽게 오해합니다.</p><p>금리 질문을 읽는 순서는 <a href=\"/articles/fomc-rate-hike-odds-guide.html\">FOMC 금리 인상 확률 읽는 법</a>에서 더 자세히 다룹니다. 유형을 확인한 뒤에는 그 확률이 평소보다 크게 움직였는지 <a href=\"/articles/prediction-probability-daily-move-how-much-matters.html\">하루 변동 기준</a>과 비교해 보세요.</p>"
     }
    ],
    "faq": [
