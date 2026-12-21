@@ -38,4 +38,15 @@ jobs:
           fi
           git add data/markets.json
           git commit -m "chore(data): 마켓 데이터 자동 갱신 $(date -u '+%Y-%m-%d %H:%M UTC')"
-          git push
+          # 실행 도중 다른 커밋(아티클 발행·다른 갱신)이 main 에 먼저 올라가면 push 가 거절된다.
+          # 최신 main 위로 이 커밋을 다시 올리고(겹치는 생성 파일은 방금 만든 쪽을 유지) 최대 3번 재시도한다.
+          for i in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "push 거절 — 최신 main 위로 다시 올립니다 ($i/3)"
+            git pull --rebase -X theirs origin main || { git rebase --abort || true; exit 1; }
+            sleep $((i * 5))
+          done
+          echo "push 3번 실패" >&2
+          exit 1
