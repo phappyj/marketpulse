@@ -184,7 +184,7 @@ def weekly_report() -> dict:
 
 def build() -> dict:
     markets = load("markets.json")
-    articles = load("articles.json")
+    articles = source_label.neutralize_obj(load("articles.json"))  # 제공처 이름은 공개 피드에 쓰지 않는다
 
     cats = {c.get("id"): c.get("label") for c in markets.get("categories") or []}
     aidx = article_index(articles)

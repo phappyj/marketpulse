@@ -19,6 +19,10 @@ import json
 import pathlib
 import re
 from datetime import date, timedelta
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import source_label as SL  # noqa: E402  (제공처 이름 표기 규칙)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ARTICLES_PATH = ROOT / "data" / "articles.json"
@@ -32,9 +36,12 @@ CAT_ICON = {"economy": "📉", "crypto": "🪙", "ai": "🤖", "global": "🌍"}
 def load() -> dict:
     """articles.json 전체를 읽는다. 파일이 없으면 빈 목록."""
     try:
-        return json.loads(ARTICLES_PATH.read_text(encoding="utf-8"))
+        doc = json.loads(ARTICLES_PATH.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {"articles": []}
+    # 공개 화면에는 제공처 이름을 쓰지 않는다(scripts/source_label.py) — 원본 JSON 은 그대로 두고
+    # 읽는 단계에서 정리해, 손으로 쓴 글에 이름이 섞여도 생성 페이지·RSS 에는 나오지 않게 한다.
+    return SL.neutralize_obj(doc)
 
 
 def articles() -> list:

@@ -367,7 +367,8 @@
   function cardHTML(it) {
     var yes = Math.max(0, Math.min(100, Number(it.yes) || 0));
     var dl = daysLeft(it.end_date);
-    var meta = '누적 ' + volTxt(it.volume_total, it) + (dl ? ' <span class="sp">·</span> ' + esc(dl) : '');
+    /* 2026-12-21: 거래량 숫자는 화면에 쓰지 않는다(정렬용 데이터로만 남김). */
+    var meta = dl ? esc(dl) : '';
     return '' +
       '<article class="pcard" data-key="' + esc(it.key) + '" data-cat="' + esc(it.category) + '">' +
         '<div class="pcard-hit" role="button" tabindex="0" data-expand="' + esc(it.key) + '" aria-haspopup="dialog" aria-expanded="false" aria-label="' + esc(it.title) + ' 상세 보기">' +
@@ -491,8 +492,6 @@
         '<span class="gauge"><i style="width:' + Math.max(2, yes) + '%"></i></span>' +
       '</div>' +
       '<ul class="dd-facts">' +
-        '<li>24시간 거래량 <b>' + volTxt(it.volume_24h, it) + '</b></li>' +
-        '<li>누적 거래량 <b>' + volTxt(it.volume_total, it) + '</b></li>' +
         '<li>마감 <b>' + esc(shortDate(it.end_date)) + (dl ? ' · ' + esc(dl) : '') + '</b></li>' +
         '<li>최근 1주 변동 ' + w1 + '</li>' +
         '<li>조회 <b data-issue-views="' + esc(it.key) + '">' + (state.issueViews[it.key] || 0) + '</b></li>' +
@@ -1065,12 +1064,11 @@
     if (gauge) gauge.style.width = Math.max(2, Math.min(100, Number(it.yes) || 0)) + "%";
 
     var facts = body.querySelectorAll(".dd-facts li b");
-    if (facts[0]) facts[0].textContent = money(it.volume_24h);
-    if (facts[1]) facts[1].textContent = money(it.volume_total);
-    if (facts[3]) {
+    /* facts: [0] 마감 · [1] 최근 1주 변동 · [2] 조회 */
+    if (facts[1]) {
       var w = Number(it.change_1w) || 0;
-      facts[3].className = w < 0 ? "down" : "up";
-      facts[3].textContent = (w > 0 ? "+" : "") + pct(w) + "p";
+      facts[1].className = w < 0 ? "down" : "up";
+      facts[1].textContent = (w > 0 ? "+" : "") + pct(w) + "p";
     }
     var delta = $("dd-delta");
     if (delta) delta.innerHTML = deltaChip(it.change_24h);

@@ -145,7 +145,110 @@ def repair_archive(verbose: bool = True) -> tuple[int, int, int]:
         unlinked += u1
     if verbose and (fixed or unlinked or pages):
         print(f"  · 주간 리포트 기존 호 링크 정리: 페이지 {pages}개 · 주소 정규화 {fixed}건 · 내려간 이슈 링크 제거 {unlinked}건")
+    apply_index_policy(verbose)
     return pages, fixed, unlinked
+
+
+# ---------------------------------------------------------------------------
+# 색인 정책(2026-12-21) — 제목이 약속한 비교가 실제로 있을 때만 색인한다.
+#   '한국 투표 vs 시장 확률'은 30표 이상 모인 질문(판정)이 1개 이상일 때만 성립한다.
+#   판정이 0개인 호는 '시장 확률 1주 변동' 제목으로 바꾸고 noindex,follow 로 둔다
+#   (sitemap 에서도 빠진다 — scripts/build_issue_pages.py). 판정이 생기면 그 호부터 다시 색인된다.
+# ---------------------------------------------------------------------------
+ROBOTS_INDEX = "index,follow"
+ROBOTS_NOINDEX = "noindex,follow"
+H1_COMPARE = "한국 투표 vs 시장 확률"
+H1_MOVES = "이번 주 시장 확률 변동"
+
+
+def week_indexable(summary: dict | None) -> bool:
+    return bool((summary or {}).get("judged"))
+
+
+def any_week_indexable(weeks: list[dict]) -> bool:
+    return any(week_indexable(w.get("summary")) for w in weeks or [])
+
+
+def week_headline(w: dict) -> str:
+    label = w.get("week_label") or w.get("week") or ""
+    if week_indexable(w.get("summary")):
+        return f"{H1_COMPARE} — {label}"
+    return f"시장 확률 1주 변동 — {label}"
+
+
+def week_meta(w: dict) -> tuple[str, str, str, str]:
+    """(title, description, h1, robots) — 새 호 렌더링과 기존 호 정리에 같이 쓴다."""
+    s = w.get("summary") or {}
+    label = w.get("week_label") or w.get("week") or ""
+    per = w.get("period") or {}
+    start, end = per.get("start", ""), per.get("end", "")
+    if week_indexable(s):
+        title = f"{label} 한국 투표 vs 시장 확률 — 예측판 주간 리포트"
+        desc = (f"{start}~{end} 예측판 방문자 투표 {s.get('votes_total', 0)}표와 "
+                f"해외 공개 예측 데이터 {s.get('questions', 0)}개 질문을 같은 기준으로 비교했습니다."
+                + (f" {tally_txt(s)}." if tally_txt(s) else ""))
+        return title, desc, H1_COMPARE, ROBOTS_INDEX
+    title = f"{label} 시장 확률 1주 변동 리포트 — 예측판 주간 리포트"
+    desc = (f"{start}~{end} 해외 공개 예측 데이터 {s.get('questions', 0)}개 질문의 1주 확률 변동을 정리했습니다. "
+            f"예측판 방문자 투표는 아직 {MIN_VOTES}표가 모인 질문이 없어 시장 확률과 비교하지 않았습니다.")
+    return title, desc, H1_MOVES, ROBOTS_NOINDEX
+
+
+def archive_meta(weeks: list[dict]) -> tuple[str, str, str]:
+    title = "주간 리포트 — 시장 확률 변동과 한국 투표 비교 | 예측판"
+    desc = ("매주 해외 공개 예측 데이터의 1주 확률 변동을 정리하고, 예측판 방문자 투표가 "
+            f"{MIN_VOTES}표 이상 모인 질문은 시장 확률과 비교합니다.")
+    return title, desc, (ROBOTS_INDEX if any_week_indexable(weeks) else ROBOTS_NOINDEX)
+
+
+def _set_head(doc: str, title: str, desc: str, robots: str) -> str:
+    t, d = E(title), E(desc)
+    doc = re.sub(r"<title>.*?</title>", lambda m: f"<title>{t}</title>", doc, count=1, flags=re.S)
+    doc = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{d}">', doc, count=1)
+    doc = re.sub(r'<meta name="robots" content="[^"]*">', lambda m: f'<meta name="robots" content="{E(robots)}">', doc, count=1)
+    doc = re.sub(r'<meta property="og:title" content="[^"]*">', lambda m: f'<meta property="og:title" content="{t}">', doc, count=1)
+    doc = re.sub(r'<meta property="og:description" content="[^"]*">', lambda m: f'<meta property="og:description" content="{d}">', doc, count=1)
+    return doc
+
+
+def apply_index_policy(verbose: bool = True) -> int:
+    """이미 발행된 호(weekly/20*.html)와 목록(weekly/index.html)의 제목·robots 를 정책에 맞춘다."""
+    try:
+        weeks = load_history().get("weeks", [])
+    except Exception:  # noqa: BLE001
+        return 0
+    by_week = {w.get("week"): w for w in weeks}
+    changed = 0
+    for p in sorted(WEEKLY_DIR.glob("20*.html")):
+        w = by_week.get(p.stem)
+        if not w:
+            continue
+        try:
+            doc = p.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        title, desc, h1, robots = week_meta(w)
+        new = _set_head(doc, title, desc, robots)
+        new = re.sub(r"<h1>(?:%s|%s)</h1>" % (re.escape(H1_COMPARE), re.escape(H1_MOVES)),
+                     f"<h1>{E(h1)}</h1>", new, count=1)
+        if new != doc:
+            p.write_text(new, encoding="utf-8")
+            changed += 1
+    ip = WEEKLY_DIR / "index.html"
+    if ip.exists():
+        doc = ip.read_text(encoding="utf-8")
+        title, desc, robots = archive_meta(weeks)
+        new = _set_head(doc, title, desc, robots)
+        new = new.replace(f"<h1>{H1_COMPARE}</h1>", "<h1>주간 리포트</h1>", 1)
+        for w in weeks:
+            pat = r'(<a href="/weekly/%s\.html">.*?<b>)(.*?)(</b>)' % re.escape(str(w.get("week")))
+            new = re.sub(pat, lambda m, w=w: m.group(1) + E(week_headline(w)) + m.group(3), new, count=1, flags=re.S)
+        if new != doc:
+            ip.write_text(new, encoding="utf-8")
+            changed += 1
+    if verbose and changed:
+        print(f"  · 주간 리포트 색인 정책 반영: 페이지 {changed}개")
+    return changed
 
 
 CAT_LABEL = {"economy": "경제·금리", "crypto": "코인·금융", "ai": "AI·테크", "global": "글로벌"}
@@ -165,7 +268,7 @@ HEAD = """<!DOCTYPE html>
 <title>__TITLE__</title>
 <meta name="description" content="__DESC__">
 <link rel="canonical" href="__CANONICAL__">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="__ROBOTS__">
 <meta name="theme-color" content="#F3F5F8">
 <meta name="google-site-verification" content="ThA5brScxksH1QMuJqSvX_Ec9ifUwkPqka6uS9mI-PQ" />
 <meta name="naver-site-verification" content="cc59fdda09927e7f07209eee2b067ef3844a3022" />
@@ -458,10 +561,11 @@ def brier_stats(history: dict) -> dict:
 # ---------------------------------------------------------------------------
 # 렌더
 # ---------------------------------------------------------------------------
-def fill_head(tpl: str, title: str, desc: str, canonical: str) -> str:
+def fill_head(tpl: str, title: str, desc: str, canonical: str, robots: str = "index,follow") -> str:
     return (tpl.replace("__TITLE__", E(title))
                .replace("__DESC__", E(desc))
-               .replace("__CANONICAL__", E(canonical)))
+               .replace("__CANONICAL__", E(canonical))
+               .replace("__ROBOTS__", E(robots)))
 
 
 def fmt(v, unit="%", digits=1) -> str:
@@ -637,11 +741,14 @@ def tally_txt(s: dict) -> str:
 def render_week(rec: dict, weeks: list[dict]) -> str:
     rows = rec["questions"]
     b = rec["brier"]
-    title = f"{rec['week_label']} 한국 투표 vs 시장 확률 — 예측판 주간 리포트"
-    desc = (f"{rec['period']['start']}~{rec['period']['end']} 예측판 방문자 투표 {rec['summary']['votes_total']}표와 "
-            f"해외 공개 예측 데이터 {rec['summary']['questions']}개 질문을 같은 기준으로 비교했습니다."
-            + (f" {tally_txt(rec['summary'])}." if tally_txt(rec['summary']) else ""))
+    title, desc, h1, robots = week_meta(rec)
     canonical = f"{SITE}/weekly/{rec['week']}.html"
+    if week_indexable(rec.get("summary")):
+        dek = ("같은 질문에 <strong>해외 예측시장 참가자</strong>와 <strong>예측판 방문자</strong>가 "
+               "각각 몇 %로 답했는지, 차이가 표본오차보다 큰지 계산했습니다.")
+    else:
+        dek = ("해외 공개 예측 데이터가 <strong>1주 동안</strong> 어떻게 움직였는지 정리했습니다. "
+               f"예측판 방문자 투표는 {MIN_VOTES}표가 모인 질문부터 시장 확률과 비교합니다.")
     body = f"""
 <main class="wrap">
   <nav class="ip-crumb" aria-label="페이지 위치">
@@ -653,9 +760,8 @@ def render_week(rec: dict, weeks: list[dict]) -> str:
     <div class="page-in">
       <header class="wk-head">
         <span class="wk-pill">주간 리포트 · {E(rec['week_label'])}</span>
-        <h1>한국 투표 vs 시장 확률</h1>
-        <p class="wk-dek">같은 질문에 <strong>해외 예측시장 참가자</strong>와 <strong>예측판 방문자</strong>가
-          각각 몇 %로 답했는지, 차이가 표본오차보다 큰지 계산했습니다.</p>
+        <h1>{E(h1)}</h1>
+        <p class="wk-dek">{dek}</p>
         <p class="ip-meta-line">
           <span>발행 주간 <b>{rec['period']['start']} ~ {rec['period']['end']}</b></span>
           <span>이번 주 신규 투표 <b>{rec['summary'].get('votes_in_period', 0)}표</b></span>
@@ -723,7 +829,7 @@ def render_week(rec: dict, weeks: list[dict]) -> str:
   </article>
 </main>
 """
-    return fill_head(HEAD, title, desc, canonical) + body + FOOT
+    return fill_head(HEAD, title, desc, canonical, robots) + body + FOOT
 
 
 def render_archive(weeks: list[dict]) -> str:
@@ -733,11 +839,10 @@ def render_archive(weeks: list[dict]) -> str:
         items.append(
             f'<li><a href="/weekly/{E(w["week"])}.html">'
             f'<span class="wk a-wk">{E(w.get("week_label") or w["week"])}</span>'
-            f'<b>{E(w.get("headline") or "한국 투표 vs 시장 확률")}</b>'
+            f'<b>{E(week_headline(w))}</b>'
             f'<span class="a-meta">질문 {s.get("questions", 0)}개'
             + (f' · {tally_txt(s)}' if tally_txt(s) else '') + '</span></a></li>')
-    title = "주간 리포트 — 한국 투표 vs 시장 확률 | 예측판"
-    desc = "매주 예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교해 차이와 표본오차를 정리합니다."
+    title, desc, robots = archive_meta(weeks)
     body = f"""
 <main class="wrap">
   <nav class="ip-crumb" aria-label="페이지 위치">
@@ -747,7 +852,7 @@ def render_archive(weeks: list[dict]) -> str:
     <div class="page-in">
       <header class="wk-head">
         <span class="wk-pill">주간 리포트</span>
-        <h1>한국 투표 vs 시장 확률</h1>
+        <h1>주간 리포트</h1>
         <p class="wk-dek">매주 같은 질문에 대해 <strong>예측판 방문자의 투표</strong>와
           <strong>해외 공개 예측 데이터</strong>가 얼마나 다른지 계산합니다.
           30표가 모이면 ‘엇갈림 / 비슷’으로 판정하고, 브라이어 점수로 두 예측을 함께 채점합니다.</p>
@@ -760,7 +865,7 @@ def render_archive(weeks: list[dict]) -> str:
   </article>
 </main>
 """
-    return fill_head(HEAD, title, desc, f"{SITE}/weekly/") + body + FOOT
+    return fill_head(HEAD, title, desc, f"{SITE}/weekly/", robots) + body + FOOT
 
 
 def banner(rec: dict) -> str:
@@ -770,7 +875,7 @@ def banner(rec: dict) -> str:
     return f"""<!-- WEEKLY_BANNER_START -->
         <a class="wk-banner" href="/weekly/{E(rec['week'])}.html">
           <span class="lb">이번 주 리포트</span>
-          <b>한국 투표 vs 시장 확률 — {E(rec['week_label'])}</b>
+          <b>{E(week_headline(rec))}</b>
           <span class="sub">질문 {s['questions']}개{(' · ' + tally) if tally else ''}
             · 시장 1주 변동 최대 {E(rec['max_move_txt'])}</span>
           <span class="go">읽기 →</span>
@@ -852,9 +957,10 @@ def main() -> int:
         "questions": rows,
         "movers": mv,
         "rates": rates_indicator(markets),
-        "headline": f"한국 투표 vs 시장 확률 — {week_label}",
+        "headline": "",
     }
 
+    rec["headline"] = week_headline(rec)
     history = load_history()
     rec["brier"] = brier_stats(merge_history(history, week, {
         "week": week, "week_label": week_label, "period": rec["period"],

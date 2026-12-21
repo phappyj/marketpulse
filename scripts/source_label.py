@@ -113,3 +113,44 @@ def tip(source: str | None = None) -> str:
 
 def kind(source: str | None = None) -> str:
     return info(source)["kind"]
+
+
+# ---------------------------------------------------------------------------
+# 본문 속 제공처 이름 정리(2026-12-21)
+#   글(data/articles.json)을 손으로 쓰다 보면 출처 줄이나 표에 제공처 이름이 들어가곤 한다.
+#   공개 화면에는 이름을 쓰지 않는다는 규칙을 빌드 단계에서 한 번 더 지킨다.
+#   · "데이터(Kalshi·Polymarket)"처럼 괄호 안이 이름뿐이면 괄호째 지운다.
+#   · "칼시에서 34%" → "해외 공개 예측 데이터에서 34%"
+#   · 그 밖의 이름은 카드 배지와 같은 표기("해외 2시간" / "해외 1분")로 바꾼다.
+#   소문자 주소(issues/kalshi-… 같은 slug)는 건드리지 않는다.
+# ---------------------------------------------------------------------------
+import re as _re
+
+_BRAND = r"(?:Kalshi|KALSHI|Polymarket|POLYMARKET|칼시|폴리마켓)"
+_BRAND_RULES = [
+    (_re.compile(r"\s*\(\s*" + _BRAND + r"(?:\s*[·,/]\s*" + _BRAND + r")*\s*\)"), ""),
+    (_re.compile(r"(?:Kalshi|KALSHI|칼시|Polymarket|POLYMARKET|폴리마켓)(?=에서)"), LABEL),
+    (_re.compile(r"(?<![\w/.-])(?:Kalshi|KALSHI)(?![\w-])|칼시"), TAG_STORED),
+    (_re.compile(r"(?<![\w/.-])(?:Polymarket|POLYMARKET)(?![\w-])|폴리마켓"), TAG_LIVE),
+]
+_SKIP_KEYS = {"slug", "related_keys", "related_articles", "ref_topic", "category", "format", "url", "href"}
+
+
+def neutralize_brands(text: str) -> str:
+    """공개 화면용 문자열에서 제공처 이름을 지우거나 중립 표기로 바꾼다."""
+    if not isinstance(text, str) or not text:
+        return text
+    for rx, rep in _BRAND_RULES:
+        text = rx.sub(rep, text)
+    return text
+
+
+def neutralize_obj(obj, _key: str = ""):
+    """dict·list 안의 문자열 값에 neutralize_brands 를 적용한다(slug·key 류는 그대로)."""
+    if isinstance(obj, dict):
+        return {k: (v if k in _SKIP_KEYS else neutralize_obj(v, k)) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [neutralize_obj(v, _key) for v in obj]
+    if isinstance(obj, str):
+        return neutralize_brands(obj)
+    return obj
