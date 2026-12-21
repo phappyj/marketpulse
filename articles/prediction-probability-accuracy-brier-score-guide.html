@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>예측 확률 정확도 — 브라이어 점수·보정(캘리브레이션) 뜻과 예측판 기록으로 본 첫 결과 | 예측판</title>
+<meta name="description" content="시장이 매긴 확률이 실제로 얼마나 맞는지 어떻게 잴 수 있을까요. 브라이어 점수와 보정(캘리브레이션)의 뜻, 계산 예시, 그리고 예측판이 2026년 11월 20일부터 쌓은 기록으로 본 첫 결과(마감 하루 전 25개 질문, 브라이어 점수 0.011)와 그 한계를 정리한 심층 가이드입니다.">
+<meta name="keywords" content="예측 확률 정확도, 브라이어 점수, 브라이어 점수 계산, 캘리브레이션 뜻, 확률 보정, 예측시장 정확도, 확률 예측 평가, 시장 확률 믿을 수 있나, 예측 확률 검증">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="예측판 운영자">
+<meta name="theme-color" content="#F3F5F8">
+<meta name="google-site-verification" content="ThA5brScxksH1QMuJqSvX_Ec9ifUwkPqka6uS9mI-PQ" />
+<meta name="naver-site-verification" content="cc59fdda09927e7f07209eee2b067ef3844a3022" />
+<link rel="canonical" href="https://yecheukpan.kr/articles/prediction-probability-accuracy-brier-score-guide.html">
+<link rel="alternate" type="application/rss+xml" title="예측판 확률 리포트" href="https://yecheukpan.kr/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="예측판 YECHEUKPAN">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="예측 확률 정확도 — 브라이어 점수·보정(캘리브레이션) 뜻과 예측판 기록으로 본 첫 결과 | 예측판">
+<meta property="og:description" content="시장이 매긴 확률이 실제로 얼마나 맞는지 어떻게 잴 수 있을까요. 브라이어 점수와 보정(캘리브레이션)의 뜻, 계산 예시, 그리고 예측판이 2026년 11월 20일부터 쌓은 기록으로 본 첫 결과(마감 하루 전 25개 질문, 브라이어 점수 0.011)와 그 한계를 정리한 심층 가이드입니다.">
+<meta property="og:url" content="https://yecheukpan.kr/articles/prediction-probability-accuracy-brier-score-guide.html">
+<meta property="og:image" content="https://yecheukpan.kr/og/art-prediction-probability-accuracy-brier-score-guide.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="예측 확률 정확도 — 브라이어 점수·보정(캘리브레이션) 뜻과 예측판 기록으로 본 첫 결과 | 예측판">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yecheukpan.kr/og/art-prediction-probability-accuracy-brier-score-guide.png">
+<meta property="article:published_time" content="2026-12-21T09:00:00+09:00">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261207w2">
+<link rel="stylesheet" href="/assets/articles.css?v=20261219b">
+<link rel="stylesheet" href="/assets/share.css?v=20261207sh1">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3318185141094112" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D0QGKN71ZE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-D0QGKN71ZE');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://yecheukpan.kr/articles/prediction-probability-accuracy-brier-score-guide.html#article",
+      "headline": "예측 확률은 얼마나 맞을까 — 브라이어 점수와 보정, 예측판 기록으로 본 첫 결과",
+      "description": "시장이 매긴 확률이 실제로 얼마나 맞는지 어떻게 잴 수 있을까요. 브라이어 점수와 보정(캘리브레이션)의 뜻, 계산 예시, 그리고 예측판이 2026년 11월 20일부터 쌓은 기록으로 본 첫 결과(마감 하루 전 25개 질문, 브라이어 점수 0.011)와 그 한계를 정리한 심층 가이드입니다.",
+      "datePublished": "2026-12-21T09:00:00+09:00",
+      "dateModified": "2026-12-21T09:00:00+09:00",
+      "inLanguage": "ko-KR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://yecheukpan.kr/articles/prediction-probability-accuracy-brier-score-guide.html"
+      },
+      "isAccessibleForFree": true,
+      "articleSection": "경제·금리",
+      "keywords": "예측 확률 정확도, 브라이어 점수, 브라이어 점수 계산, 캘리브레이션 뜻, 확률 보정, 예측시장 정확도, 확률 예측 평가, 시장 확률 믿을 수 있나, 예측 확률 검증",
+      "image": "https://yecheukpan.kr/og/art-prediction-probability-accuracy-brier-score-guide.png",
+      "author": {
+        "@type": "Person",
+        "name": "예측판 운영자",
+        "url": "https://yecheukpan.kr/about.html"
+      },
+      "editor": {
+        "@type": "Person",
+        "name": "예측판 운영자",
+        "url": "https://yecheukpan.kr/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YECHEUKPAN",
+        "url": "https://yecheukpan.kr/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "예측판",
+          "item": "https://yecheukpan.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "확률 리포트",
+          "item": "https://yecheukpan.kr/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "예측 확률은 얼마나 맞을까 — 브라이어 점수와 보정, 예측판 기록으로 본 첫 결과",
+          "item": "https://yecheukpan.kr/articles/prediction-probability-accuracy-brier-score-guide.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://yecheukpan.kr/articles/prediction-probability-accuracy-brier-score-guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "브라이어 점수 0.011은 좋은 점수인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "숫자만 보면 매우 낮아 좋은 점수입니다. 다만 하루 뒤에 끝나는 질문, 그것도 이미 한쪽으로 크게 기운 질문이 대부분이라 점수가 낮게 나오기 쉬운 조건이었습니다. 마감이 먼 질문을 채점하면 점수는 더 높아질(나빠질) 가능성이 큽니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "결과는 어떻게 확인했나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공식 판정 기록이 아니라 예측판이 저장한 마지막 확률로 추정했습니다. 마지막 값이 95% 이상이면 YES, 5% 이하면 NO로 보고, 그 사이에서 기록이 끝난 질문은 채점에서 뺐습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "확률 80%인 일이 일어나지 않으면 시장이 틀린 건가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한 번만으로는 알 수 없습니다. 80%짜리 질문을 여러 개 모았을 때 일어난 비율이 80% 안팎이면 그 확률은 제 역할을 한 것입니다. 그래서 확률은 브라이어 점수나 구간별 보정처럼 여러 질문을 모아서 평가합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "브라이어 점수 0.25는 무슨 뜻인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "모든 질문에 50%라고 답했을 때 받는 점수입니다. 0.25보다 낮으면 동전 던지기보다 나은 예측이고, 높으면 차라리 50%라고 답하는 편이 나았다는 뜻입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 표는 앞으로도 갱신되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 예측판은 하루 한 번 확률을 저장하고 있어, 마감된 질문이 쌓이면 같은 기준으로 다시 계산합니다. 30~70% 구간의 질문이 충분히 모이면 구간별 보정 표도 추가할 예정입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap hd-top">
+    <a class="logo" href="/" aria-label="예측판 홈">
+      <span class="logo-mark" aria-hidden="true">예</span>
+      <span class="logo-txt"><b>예측판</b><i>YECHEUKPAN</i></span>
+    </a>
+    <nav class="hd-tabs" aria-label="예측판 메뉴">
+      <a class="tab" href="/#/live">오늘의 확률</a>
+      <a class="tab" href="/articles/" aria-current="page">확률 리포트</a>
+      <a class="tab" href="/#/talk">자유 수다방</a>
+      <a class="tab" href="/#/guide">이슈 해설</a>
+    </nav>
+    <div class="hd-right">
+      <a class="btn sm" href="/issues/">이슈 전체</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="ip-crumb" aria-label="페이지 위치">
+    <a href="/">예측판 홈</a><span aria-hidden="true">›</span><a href="/articles/">확률 리포트</a>
+    <span aria-hidden="true">›</span><em>경제·금리</em>
+  </nav>
+
+  <article class="page ip-page art-page">
+    <div class="page-in">
+
+      <header class="ip-head">
+        <span class="ctag economy">📉 경제·금리</span>
+        <span class="art-tag">심층 가이드</span>
+        <h1>예측 확률은 얼마나 맞을까 — 브라이어 점수와 보정, 예측판 기록으로 본 첫 결과</h1>
+        <p class="art-dek">‘80%’라고 했던 일이 일어나지 않으면 그 숫자는 틀린 걸까요. 확률은 한 번의 결과가 아니라 여러 번을 모아 채점해야 합니다. 채점 도구인 브라이어 점수와 보정을 설명하고, 예측판이 직접 모은 기록으로 첫 결과를 계산해 봤습니다.</p>
+        <p class="ip-meta-line">
+          <span>작성 <b>예측판 운영자</b></span>
+          <span>발행 <b>2026-12-21</b></span>
+          <span>최종 수정 <b>2026-12-21</b></span>
+          <span>데이터 기준 <b>2026-12-21 12:18 (KST)</b></span>
+          <span>읽기 약 <b>6분</b></span>
+          <span>출처 <b>예측판 하루 확률 기록(data/issue_history.json)(시세·지표), 해외 공개 예측 데이터(확률)</b></span>
+        </p>
+      </header>
+
+
+
+      <div class="sh-bar" data-share-bar data-share-kind="article" data-share-id="prediction-probability-accuracy-brier-score-guide"
+           data-share-title="예측 확률은 얼마나 맞을까 — 브라이어 점수와 보정, 예측판 기록으로 본 첫 결과" data-share-text="‘80%’라고 했던 일이 일어나지 않으면 그 숫자는 틀린 걸까요. 확률은 한 번의 결과가 아니라 여러 번을 모아 채점해야 합니다. 채점 도구인 브라이어 점수와 보정을 설명하고, 예측판이 직접 모은 기록으로 첫 결과를 계산해 봤습니다." data-share-url="https://yecheukpan.kr/articles/prediction-probability-accuracy-brier-score-guide.html"
+           role="group" aria-label="이 리포트 퍼가기">
+        <span class="sh-lb">이 리포트 퍼가기</span>
+        <button class="btn primary sm" type="button" data-share="summary">톡방에 요약+링크 복사</button>
+        <button class="btn sm" type="button" data-share="link">링크 복사</button>
+        <button class="btn sm" type="button" data-share="native">공유하기</button>
+        <button class="btn sm" type="button" data-share="x">X에 공유</button>
+      </div>
+
+      <div class="art-flash">
+        <div>
+          <span class="art-flash-lb">마감 하루 전 확률로 계산한 브라이어 점수 — 결과가 갈린 25개 질문(0에 가까울수록 정확, 0.25는 ‘늘 50%’와 같음)</span>
+          <div class="art-flash-num">0.011</div>
+          <p class="art-flash-src">출처 예측판 하루 확률 기록(data/issue_history.json) · 2026-11-20~12-21 · 결과는 마지막 기록값으로 추정 · 데이터 기준 2026-12-21 12:18 (KST)</p>
+        </div>
+        <div class="art-flash-side">
+          <p>숫자는 시장 참가자들이 매긴 기대값이며 결과를 보장하지 않습니다.</p>
+          <a class="btn primary sm" href="/issues/fed-jan-hike.html">실시간 확률 보기 →</a>
+        </div>
+      </div>
+
+      <p class="art-lead">확률 예측은 한 번 맞고 틀리는 것으로 평가하기 어렵습니다. 70%라고 한 일이 일어나지 않아도, 같은 70%짜리 질문 열 개 가운데 일곱 개쯤이 일어났다면 그 숫자는 제 역할을 한 셈입니다. 그래서 확률은 여러 질문을 모아 점수로 채점합니다. 이 글은 가장 널리 쓰이는 채점 방법인 브라이어 점수와 보정(캘리브레이션)을 설명하고, 예측판이 2026년 11월 20일부터 하루 한 번씩 저장한 확률 기록으로 첫 채점 결과를 계산했습니다. 결과는 좋아 보이지만, 표본이 작고 쉬운 질문이 많아 아직 결론을 내리기는 이릅니다. 그 이유까지 함께 적었습니다.</p>
+
+      <div class="art-points">
+        <span class="art-points-h">핵심 요약</span>
+        <ul><li>확률 예측은 한 번의 결과가 아니라 여러 질문을 모아 채점합니다. 대표적인 방법이 브라이어 점수로, (예측 확률 − 실제 결과)²의 평균입니다.</li><li>브라이어 점수는 0이면 완벽하고, 모든 질문에 50%라고 답하면 0.25입니다. 낮을수록 정확합니다.</li><li>예측판 기록에서 결과가 갈린 25개 질문을 마감 하루 전 확률로 채점하면 0.011이었고, 하루 전에 더 높게 본 쪽이 25개 모두 맞았습니다.</li><li>다만 25개 중 24개가 하루 전에 이미 20% 아래나 80% 위였던 ‘쉬운’ 질문이었고, 결과도 공식 판정이 아니라 마지막 기록값으로 추정했습니다.</li><li>보정이 정말 중요한 30~70% 구간은 표본이 거의 없습니다. 예측판은 마감된 질문이 쌓이는 대로 같은 방식으로 다시 계산합니다.</li></ul>
+        <p class="art-src">출처 · 예측판 하루 확률 기록(data/issue_history.json)(시세·지표), 해외 공개 예측 데이터(확률) · 데이터 기준 2026-12-21 12:18 (KST)</p>
+      </div>
+
+      <nav class="art-toc" aria-label="목차">
+        <span class="art-toc-h">목차</span>
+        <ol><li><a href="#why-score">확률은 왜 ‘맞았다·틀렸다’로 평가하면 안 되나</a></li><li><a href="#brier">브라이어 점수는 어떻게 계산하나 — 예시 세 개로 보기</a></li><li><a href="#calibration">보정(캘리브레이션) — ‘70%’라고 한 일이 정말 70%쯤 일어났나</a></li><li><a href="#our-data">예측판 기록으로 계산한 첫 결과 — 25개 질문, 브라이어 점수 0.011</a></li><li><a href="#limits">이 숫자를 그대로 믿으면 안 되는 이유 네 가지</a></li><li><a href="#other-scores">브라이어 점수 말고도 쓰는 채점 방법 — 적중률과 로그 점수</a></li><li><a href="#how-to-use">독자가 확률을 쓸 때 기억할 세 가지</a></li></ol>
+      </nav>
+
+      <div class="art-table">
+        <table>
+          <caption>예측판 기록으로 본 채점 결과 — 결과가 갈린 질문을 마감 N일 전 확률로 채점(2026-11-20~12-21 기록)</caption>
+          <thead><tr><th>채점 시점</th><th>질문 수</th><th>더 높게 본 쪽이 맞은 수</th><th>브라이어 점수</th></tr></thead>
+          <tbody>
+          <tr><td>마감 1일 전</td><td>25개</td><td>25개</td><td>0.011</td></tr>
+          <tr><td>마감 3일 전</td><td>11개</td><td>11개</td><td>0.014</td></tr>
+          <tr><td>마감 7일 전</td><td>5개</td><td>5개</td><td>0.022</td></tr>
+          <tr><td>기준: 늘 50%</td><td>—</td><td>—</td><td>0.250</td></tr>
+          </tbody>
+        </table>
+        <p class="art-note"></p>
+        <p class="art-src">표 출처 · 예측판 하루 확률 기록(그날 마지막 저장값) · 결과는 마지막 기록값이 95% 이상이면 YES, 5% 이하면 NO로 추정 · 데이터 기준 2026-12-21 12:18 (KST)</p>
+      </div>
+
+      <section class="ip-sec art-sec" id="why-score">
+        <h2>확률은 왜 ‘맞았다·틀렸다’로 평가하면 안 되나</h2>
+        <p>‘비가 올 확률 70%’라는 예보가 나왔는데 비가 오지 않았다고 해서 그 예보가 틀렸다고 하기는 어렵습니다. 70%라는 말 안에는 이미 ‘열 번 중 세 번쯤은 오지 않는다’는 뜻이 들어 있기 때문입니다. 시장이 매긴 확률도 같습니다. 어떤 질문의 YES 확률이 80%였는데 결과가 NO로 끝났다면, 그것은 20%짜리 일이 일어난 것이지 숫자가 반드시 잘못됐다는 뜻은 아닙니다.</p><p>그래서 확률 예측은 <strong>한 질문</strong>이 아니라 <strong>여러 질문을 모아서</strong> 평가합니다. 두 가지를 봅니다. 하나는 <strong>정확도</strong>로, 일어난 일에는 높은 확률을, 일어나지 않은 일에는 낮은 확률을 줬는지입니다. 다른 하나는 <strong>보정</strong>으로, ‘70%’라고 말한 질문들이 실제로 70% 안팎의 비율로 일어났는지입니다. 두 가지를 한 숫자로 묶어 주는 대표적인 도구가 브라이어 점수입니다.</p>
+      </section>
+      <section class="ip-sec art-sec" id="brier">
+        <h2>브라이어 점수는 어떻게 계산하나 — 예시 세 개로 보기</h2>
+        <p>브라이어 점수는 질문마다 <strong>(예측 확률 − 실제 결과)²</strong>를 구한 뒤 평균을 냅니다. 확률은 0~1로 쓰고, 결과는 일어났으면 1, 일어나지 않았으면 0으로 씁니다.</p><ul><li><strong>90%라고 했고 일어났다</strong> — (0.9 − 1)² = 0.01. 거의 완벽한 점수입니다.</li><li><strong>90%라고 했는데 일어나지 않았다</strong> — (0.9 − 0)² = 0.81. 자신 있게 틀리면 크게 깎입니다.</li><li><strong>50%라고 했다</strong> — 결과와 상관없이 (0.5 − 1)² 또는 (0.5 − 0)², 즉 0.25입니다.</li></ul><p>그래서 <strong>0이 만점</strong>이고, 모든 질문에 ‘반반’이라고 답하는 사람은 늘 <strong>0.25</strong>를 받습니다. 0.25보다 낮으면 동전 던지기보다 나은 예측이고, 높으면 차라리 50%라고 하는 편이 나았다는 뜻입니다. 점수를 제곱으로 매기기 때문에 크게 자신하고 틀린 예측이 특히 무겁게 반영됩니다. 확신을 과장하면 손해를 보는 구조라서, 정직한 확률을 내는 쪽이 유리합니다.</p><p>주의할 점도 있습니다. 브라이어 점수는 <strong>질문이 쉬울수록 낮게</strong> 나옵니다. 하루 뒤에 끝나는 질문이나 이미 결과가 거의 정해진 질문만 모으면 누구라도 좋은 점수를 받습니다. 그래서 점수를 볼 때는 어떤 질문을, 마감 며칠 전 확률로 채점했는지를 함께 봐야 합니다.</p>
+      </section>
+      <section class="ip-sec art-sec" id="calibration">
+        <h2>보정(캘리브레이션) — ‘70%’라고 한 일이 정말 70%쯤 일어났나</h2>
+        <p>보정은 구간별로 확인합니다. 예를 들어 시장이 60~80%로 본 질문을 모두 모았을 때 실제로 그중 70% 안팎이 일어났다면 보정이 잘된 것입니다. 이 구간에서 90%가 일어났다면 시장이 겸손했던 것이고, 40%만 일어났다면 지나치게 자신했던 것입니다.</p><p>보정을 제대로 보려면 질문이 많이 필요합니다. 구간 하나에 질문이 다섯 개뿐이면 우연히 한두 개만 달라져도 비율이 20%p씩 흔들립니다. 통계적으로는 구간마다 수십 개 이상이 모여야 비율을 믿을 만합니다. 또 보정이 정말 시험받는 곳은 <strong>30~70% 사이</strong>입니다. 5%나 95%처럼 끝에 가까운 확률은 대부분 그대로 끝나기 때문에, 끝 구간만 보면 누구든 보정이 잘된 것처럼 보입니다.</p><p>예측판 이슈 페이지에 확률과 함께 24시간·1주·1개월 변동을 붙여 두는 것도 같은 이유입니다. 숫자 하나보다 그 숫자가 어떻게 움직여 왔는지가 판단에 더 많은 정보를 줍니다.</p>
+      </section>
+      <section class="ip-sec art-sec" id="our-data">
+        <h2>예측판 기록으로 계산한 첫 결과 — 25개 질문, 브라이어 점수 0.011</h2>
+        <p>예측판은 2026년 11월 20일부터 화면에 올린 질문의 확률을 <strong>하루에 한 번(그날 마지막 값)</strong> 저장해 왔습니다. 2026년 12월 21일 낮 기준으로 기록이 있는 질문은 288개이고, 그중 마감일이 지난 질문은 137개입니다. 137개 중 마지막 기록값이 <strong>95% 이상</strong>이거나 <strong>5% 이하</strong>로 끝나 결과를 추정할 수 있는 질문은 66개였습니다. 나머지는 마감 전에 화면 목록에서 빠져 마지막 값이 중간에 머문 질문입니다.</p><p>이 66개 가운데 마감 기록 하루 전 값이 남아 있는 질문은 <strong>25개</strong>였습니다. 하루 전 확률로 채점한 결과는 이렇습니다.</p><ul><li><strong>더 높게 본 쪽이 맞은 수</strong> — 25개 중 25개</li><li><strong>브라이어 점수</strong> — 0.011 (늘 50%라고 답할 때 0.25)</li><li><strong>구간별</strong> — 하루 전 20% 미만이던 17개는 모두 NO, 80% 이상이던 7개는 모두 YES, 20~50% 사이였던 1개(34.5%)는 NO</li></ul><p>같은 방식으로 마감 3일 전 값이 있는 11개는 11개 모두 맞았고 점수는 0.014, 7일 전 값이 있는 5개는 5개 모두 맞았고 0.022였습니다. 마감이 멀수록 점수가 조금씩 나빠지는 것은 자연스러운 모습입니다. 먼 미래일수록 바뀔 여지가 크기 때문입니다.</p><p>질문 종류로 보면 25개 중 18개가 코인 가격 질문(‘이번 주 비트코인이 ○○달러에 닿을까’ 같은 단기 질문), 6개가 미국 금리 질문, 1개가 지정학 질문이었습니다.</p>
+      </section>
+      <section class="ip-sec art-sec" id="limits">
+        <h2>이 숫자를 그대로 믿으면 안 되는 이유 네 가지</h2>
+        <ol><li><strong>결과를 추정했습니다</strong> — 공식 판정 기록이 아니라, 마지막 기록값이 95% 이상이면 YES, 5% 이하면 NO로 보았습니다. 마지막 값이 그날의 최종 판정과 다를 가능성은 작지만 0은 아닙니다.</li><li><strong>쉬운 질문이 대부분입니다</strong> — 25개 중 24개가 하루 전에 이미 20% 아래나 80% 위에 있었습니다. 이런 질문은 누가 채점해도 점수가 좋게 나옵니다.</li><li><strong>보정을 판단할 수 없습니다</strong> — 정말 중요한 30~70% 구간의 질문이 거의 없습니다. 지금 결과로는 ‘시장이 60%라고 하면 실제로 60%쯤 일어난다’는 말을 할 수 없습니다.</li><li><strong>기간이 짧고 한쪽에 몰렸습니다</strong> — 한 달 남짓한 기록이고, 단기 코인 가격 질문이 70% 이상입니다. 선거나 지정학처럼 성격이 다른 질문에 같은 결과를 기대하기는 어렵습니다.</li></ol><p><strong>예측판의 해석(의견)</strong> — 이 결과가 보여 주는 것은 ‘마감 직전의 시장 확률은 대체로 결과 쪽으로 이미 기울어 있다’는 정도입니다. 이는 시장 확률이 정보를 빠르게 반영한다는 신호일 수 있지만, 동시에 마감 직전 숫자는 예측이라기보다 결과의 중계에 가깝다는 뜻이기도 합니다. 확률이 정말 쓸모 있는지는 마감 2주, 한 달 전의 중간 확률을 채점해 봐야 알 수 있습니다.</p>
+      </section>
+      <section class="ip-sec art-sec" id="other-scores">
+        <h2>브라이어 점수 말고도 쓰는 채점 방법 — 적중률과 로그 점수</h2>
+        <p>가장 쉽게 떠올리는 방법은 <strong>적중률</strong>입니다. 50%보다 높게 본 쪽이 실제로 일어났는지만 세는 방식입니다. 이해하기 쉽지만 확률의 크기를 무시한다는 약점이 있습니다. 51%라고 하고 맞힌 것과 99%라고 하고 맞힌 것이 똑같이 한 번으로 세어지고, 반대로 51%로 틀린 것과 99%로 틀린 것도 똑같이 한 번입니다. 그래서 적중률만 보면 무조건 한쪽으로 세게 말하는 예측이 오히려 좋아 보일 수 있습니다.</p><p><strong>로그 점수</strong>는 실제로 일어난 쪽에 준 확률의 로그값을 씁니다. 일어난 일에 1%를 줬다면 아주 크게 깎이고, 0%를 줬다면 점수가 무한히 나빠집니다. 그래서 ‘절대 안 일어난다’고 단정하는 예측을 강하게 벌합니다. 브라이어 점수보다 극단적인 확률에 더 민감하다는 차이가 있습니다.</p><p>예측판이 브라이어 점수를 기본으로 쓰는 이유는 두 가지입니다. 0~1 사이로 나와 읽기 쉽고, ‘늘 50%’라는 기준선(0.25)이 분명해 독자가 비교하기 쉽습니다. 다만 어떤 점수를 쓰든 ‘어떤 질문을, 마감 며칠 전 확률로 채점했는가’를 함께 밝히지 않으면 숫자가 실제보다 좋아 보일 수 있다는 점은 같습니다.</p>
+      </section>
+      <section class="ip-sec art-sec" id="how-to-use">
+        <h2>독자가 확률을 쓸 때 기억할 세 가지</h2>
+        <ul><li><strong>숫자 하나를 결론으로 쓰지 않습니다</strong> — 80%는 다섯 번 중 한 번은 반대로 끝난다는 뜻입니다. 결과가 반대로 나와도 ‘시장이 틀렸다’고 단정하기 전에 그 확률이 얼마였는지부터 봅니다.</li><li><strong>마감까지 남은 기간을 함께 봅니다</strong> — 같은 70%라도 내일 끝나는 질문과 석 달 뒤에 끝나는 질문은 무게가 다릅니다. 먼 질문일수록 바뀔 여지가 큽니다.</li><li><strong>흐름을 봅니다</strong> — 하루 전보다 1주·1개월 변동이 더 많은 것을 알려 줍니다. 예측판 이슈 페이지의 ‘최근 확률 변화’와 하루 기록 표를 함께 보세요.</li></ul><p>예측판은 마감된 질문이 쌓이는 대로 이 글의 표를 같은 방식으로 다시 계산하고, 질문이 충분히 모이면 구간별 보정 표를 추가할 계획입니다. 방문자 투표가 30표 넘게 모인 질문은 주간 리포트에서 시장 확률과 같은 브라이어 점수로 나란히 채점합니다.</p><p>확률이 하루에 몇 %p 움직여야 의미 있는 변화인지는 <a href="/articles/prediction-probability-daily-move-how-much-matters.html">하루 변동 분석</a>에, 질문마다 판정 방식이 어떻게 다른지는 <a href="/articles/prediction-question-wording-touch-close-range-guide.html">질문 유형별 읽는 법</a>에 정리했습니다.</p>
+      </section>
+
+
+      <section class="ip-sec" id="ref-assets">
+        <h2>이 이슈와 같이 움직이는 참고 자산 <span class="ref-badge">투자 권유 아님</span></h2>
+        <p class="ref-why">금리·물가·고용 지표는 달러 유동성과 할인율을 통해 코인과 주식에 같은 재료로 번지기 쉽습니다. 지표 하나로 은행주와 성장주가 서로 반대로 움직이기도 합니다.</p>
+        <div class="ref-wrap">
+          <table class="ref-assets">
+            <caption>이 이슈와 같이 움직이는 참고 자산 (투자 권유 아님)</caption>
+            <thead><tr><th>코인</th><th>국내주</th><th>미국주</th></tr></thead>
+            <tbody><tr><td data-l="코인"><ul class="ref-list"><li><b>비트코인</b><span class="ref-tk">BTC</span><small>위험자산 대표</small></li><li><b>이더리움</b><span class="ref-tk">ETH</span><small>위험자산·유동성 민감</small></li></ul></td><td data-l="국내주"><ul class="ref-list"><li><b>KB금융</b><span class="ref-tk">105560</span><small>은행·금리 민감</small></li><li><b>신한지주</b><span class="ref-tk">055550</span><small>은행·금리 민감</small></li><li><b>KODEX 200</b><span class="ref-tk">069500</span><small>코스피 대표 ETF</small></li></ul></td><td data-l="미국주"><ul class="ref-list"><li><b>미국 20년 국채 ETF</b><span class="ref-tk">TLT</span><small>장기금리 방향</small></li><li><b>S&amp;P500 ETF</b><span class="ref-tk">SPY</span><small>미국 대표지수</small></li><li><b>JP모건</b><span class="ref-tk">JPM</span><small>은행·금리 민감</small></li></ul></td></tr></tbody>
+          </table>
+        </div>
+        <p class="ref-note">같은 뉴스에 반응하는 대표 자산을 참고용으로만 나열했으며, 매수·매도·보유 권유나 방향(오를지 내릴지) 예측이 아닙니다.</p>
+      </section>
+
+
+      <section class="ip-sec" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="art-faq">
+          <p class="faq-q">브라이어 점수 0.011은 좋은 점수인가요?</p>
+          <p class="faq-a">숫자만 보면 매우 낮아 좋은 점수입니다. 다만 하루 뒤에 끝나는 질문, 그것도 이미 한쪽으로 크게 기운 질문이 대부분이라 점수가 낮게 나오기 쉬운 조건이었습니다. 마감이 먼 질문을 채점하면 점수는 더 높아질(나빠질) 가능성이 큽니다.</p>
+          <p class="faq-q">결과는 어떻게 확인했나요?</p>
+          <p class="faq-a">공식 판정 기록이 아니라 예측판이 저장한 마지막 확률로 추정했습니다. 마지막 값이 95% 이상이면 YES, 5% 이하면 NO로 보고, 그 사이에서 기록이 끝난 질문은 채점에서 뺐습니다.</p>
+          <p class="faq-q">확률 80%인 일이 일어나지 않으면 시장이 틀린 건가요?</p>
+          <p class="faq-a">한 번만으로는 알 수 없습니다. 80%짜리 질문을 여러 개 모았을 때 일어난 비율이 80% 안팎이면 그 확률은 제 역할을 한 것입니다. 그래서 확률은 브라이어 점수나 구간별 보정처럼 여러 질문을 모아서 평가합니다.</p>
+          <p class="faq-q">브라이어 점수 0.25는 무슨 뜻인가요?</p>
+          <p class="faq-a">모든 질문에 50%라고 답했을 때 받는 점수입니다. 0.25보다 낮으면 동전 던지기보다 나은 예측이고, 높으면 차라리 50%라고 답하는 편이 나았다는 뜻입니다.</p>
+          <p class="faq-q">이 표는 앞으로도 갱신되나요?</p>
+          <p class="faq-a">네. 예측판은 하루 한 번 확률을 저장하고 있어, 마감된 질문이 쌓이면 같은 기준으로 다시 계산합니다. 30~70% 구간의 질문이 충분히 모이면 구간별 보정 표도 추가할 예정입니다.</p>
+        </div>
+      </section>
+
+      <section class="ip-sec" id="related-issues">
+        <h2>이 글에 나온 확률·이슈 페이지</h2>
+        <ul class="ip-related">
+        <li><a href="/issues/fed-jan-hike.html"><span class="ip-r-t">1월 FOMC, 추가 인상?</span><span class="ip-r-v"><span class="src-tag live" title="해외 공개 예측 데이터 · 1분마다 실시간 갱신">해외 1분</span> 84.5% <i class="up">+2.0%p</i></span></a></li>
+        <li><a href="/issues/kalshi-kxbtcminy-27jan01-40000-00.html"><span class="ip-r-t">비트코인, 연내 $40,000 아래로?</span><span class="ip-r-v"><span class="src-tag stored" title="해외 공개 예측 데이터 · 2시간마다 갱신되는 저장값">해외 2시간</span> 23.5% <i class="up">+2.5%p</i></span></a></li>
+        <li><a href="/issues/israel-iran-ceasefire.html"><span class="ip-r-t">이스라엘-이란 휴전, 연말까지 유지?</span><span class="ip-r-v"><span class="src-tag live" title="해외 공개 예측 데이터 · 1분마다 실시간 갱신">해외 1분</span> 93.5% <i class="up">+1.0%p</i></span></a></li>
+        <li><a href="/issues/best-model-google-dec.html"><span class="ip-r-t">2026년 말 최고 AI 모델은 구글?</span><span class="ip-r-v"><span class="src-tag live" title="해외 공개 예측 데이터 · 1분마다 실시간 갱신">해외 1분</span> 9.8% <i class="up">+4.0%p</i></span></a></li>
+        </ul>
+        <p class="art-src">확률 출처 · 해외 공개 예측 데이터 · 기준 2026-12-21 12:18 (KST) (이 페이지를 만든 시점의 저장값)</p>
+        <p class="ip-small">숫자를 누르면 실시간 확률 페이지로 이동합니다. 글에 적힌 값은 작성 시점의 저장값이고,
+          이슈 페이지에서는 1분 실시간 갱신 항목과 2시간 저장값 항목을 구분해 표시합니다.</p>
+      </section>
+
+      <section class="ip-sec">
+        <h2>다른 확률 리포트</h2>
+        <ul class="ip-related">
+        <li><a href="/articles/prediction-probability-daily-move-how-much-matters.html"><span class="ip-r-t">확률이 몇 %p 움직여야 의미가 있을까 — 예측판 163개 질문의 하루 변동 분석</span><span class="ip-r-v"><span class="art-tag">경제·금리</span> 2026-12-21</span></a></li>
+        <li><a href="/articles/prediction-question-wording-touch-close-range-guide.html"><span class="ip-r-t">같은 주제인데 확률이 다른 이유 — 터치형·시점형·구간형·경로형 질문 읽는 법</span><span class="ip-r-v"><span class="art-tag">코인·금융</span> 2026-12-21</span></a></li>
+        <li><a href="/articles/fomc-rate-hike-odds-guide.html"><span class="ip-r-t">FOMC 금리 인상 확률 읽는 법 — 82.5%라는 숫자가 뜻하는 것부터 발표 전후 해석까지</span><span class="ip-r-v"><span class="art-tag">경제·금리</span> 2026-12-19</span></a></li>
+        </ul>
+      </section>
+
+      <section class="ip-sec">
+        <h2>이 가이드를 읽는 기준</h2>
+        <p class="ip-small">이 글은 예측판이 매일 수집하는 해외 공개 예측 데이터(비베팅 정보 지표)를 어떻게 읽는지 설명하는 심층 가이드입니다. 본문에 든 확률 수치는 작성 시점의 예시이며 이후 달라질 수 있습니다. 특정 자산의 매수·매도나 베팅을 권유하지 않고, 예측시장으로 연결되는 링크도 제공하지 않습니다. 데이터 산출 방식과 한계는 <a href="/about.html">서비스 소개</a>, 책임 범위는 <a href="/disclaimer.html">면책 고지</a>에 밝혀 두었습니다.</p>
+        <div class="art-tags"><a class="art-chip" href="/articles/?cat=economy">#예측 확률 정확도</a><a class="art-chip" href="/articles/?cat=economy">#브라이어 점수</a><a class="art-chip" href="/articles/?cat=economy">#브라이어 점수 계산</a><a class="art-chip" href="/articles/?cat=economy">#캘리브레이션 뜻</a><a class="art-chip" href="/articles/?cat=economy">#확률 보정</a><a class="art-chip" href="/articles/?cat=economy">#예측시장 정확도</a></div>
+      </section>
+
+      <div class="ip-note">
+        <p><strong>안내</strong> · 예측판은 글로벌 공개 시장의 확률을 한국어로 정리하는 정보 사이트입니다.
+          회원가입·입금·베팅·거래 기능이 없습니다. 확률은 결과를 보장하지 않으며 투자 판단의 근거가 될 수 없습니다.</p>
+        <p class="ip-small">작성 예측판 운영자 · 발행 2026-12-21 · 최종 수정 2026-12-21 ·
+          데이터 기준 2026-12-21 12:18 (KST) · 오류 제보는 <a href="/contact.html">문의하기</a> 폼으로 보내 주세요.
+          편집 원칙과 정정 이력은 <a href="/about.html">서비스 소개</a>에 있습니다.</p>
+      </div>
+
+      <div class="sh-bar sh-bar-foot" data-share-bar data-share-kind="article" data-share-id="prediction-probability-accuracy-brier-score-guide"
+           data-share-title="예측 확률은 얼마나 맞을까 — 브라이어 점수와 보정, 예측판 기록으로 본 첫 결과" data-share-text="‘80%’라고 했던 일이 일어나지 않으면 그 숫자는 틀린 걸까요. 확률은 한 번의 결과가 아니라 여러 번을 모아 채점해야 합니다. 채점 도구인 브라이어 점수와 보정을 설명하고, 예측판이 직접 모은 기록으로 첫 결과를 계산해 봤습니다." data-share-url="https://yecheukpan.kr/articles/prediction-probability-accuracy-brier-score-guide.html"
+           role="group" aria-label="이 리포트가 도움이 됐다면">
+        <span class="sh-lb">이 리포트가 도움이 됐다면</span>
+        <button class="btn primary sm" type="button" data-share="summary">톡방에 요약+링크 복사</button>
+        <button class="btn sm" type="button" data-share="link">링크 복사</button>
+        <button class="btn sm" type="button" data-share="native">공유하기</button>
+        <button class="btn sm" type="button" data-share="x">X에 공유</button>
+      </div>
+
+      <p class="ip-actions">
+        <a class="btn primary" href="/#/live">홈에서 오늘의 확률 보기</a>
+        <a class="btn" href="/weekly/">이번 주 주간 리포트 — 투표 vs 시장</a>
+        <a class="btn" href="/articles/">확률 리포트 전체</a>
+        <a class="btn ghost" href="/issues/">이슈 전체 목록</a>
+        <a class="btn ghost" href="/#/talk">자유 수다방에서 의견 남기기</a>
+      </p>
+
+    </div>
+  </article>
+</main>
+
+<div class="wrap">
+<section class="subbar" id="subscribe" data-yp-subscribe data-source="article" aria-labelledby="subbar-t">
+  <div class="subbar-in">
+    <div class="subbar-lead">
+      <span class="subbar-lb">주간 확률 리포트</span>
+      <b id="subbar-t">매주 월요일, 주간 확률 리포트 받기 (무료)</b>
+      <span class="subbar-sub">지난주 방문자 투표와 시장 확률이 어디서 어긋났는지, 표본오차와 함께 월요일 아침에 정리합니다.</span>
+    </div>
+    <form class="subbar-form" novalidate>
+      <label class="sr-only" for="subbar-email">이메일 주소</label>
+      <input class="subbar-input" id="subbar-email" type="email" name="email" inputmode="email"
+             autocomplete="email" placeholder="이메일 주소" required>
+      <input class="subbar-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="subbar-btn" type="submit">주간 리포트 받기</button>
+    </form>
+  </div>
+  <p class="subbar-msg" role="status" aria-live="polite" hidden></p>
+  <p class="subbar-fine">광고·홍보 메일은 보내지 않습니다. 이메일 주소는 리포트 발송 목적으로만 저장하며, 요청하면 바로 삭제합니다.
+    신청 주소에는 발송이 시작되는 대로 먼저 안내드립니다.
+    <a href="/privacy.html">개인정보처리방침</a></p>
+</section>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="/">
+          <span class="logo-mark" aria-hidden="true">예</span>
+          <span class="logo-txt"><b>예측판</b><i>YECHEUKPAN</i></span>
+        </a>
+        <p>시장이 매긴 확률 데이터를 한국어 해설과 함께 정리하는 정보 커뮤니티입니다.
+          베팅·거래·투자 권유를 목적으로 하지 않습니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="사이트 정보">
+        <a href="/">홈</a>
+        <a href="/issues/">이슈 전체</a>
+        <a href="/articles/">확률 리포트</a>
+        <a href="/about.html">서비스 소개</a>
+        <a href="/contact.html">문의하기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <a href="/disclaimer.html">면책 고지</a>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <p><strong>데이터 출처</strong> · 해외 공개 예측 데이터(비베팅 정보 지표). 확률은 해당 시장 참가자들이 매긴 값이며,
+        예측판이 계산하거나 보증하는 값이 아닙니다. 이 콘텐츠는 정보 제공용이며, 투자나 베팅·특정 서비스 이용을 권유하지 않습니다.</p>
+      <p><strong>문의</strong> · 데이터 오류 제보와 해설 보완 요청은
+        <a href="/contact.html">문의하기</a> 폼으로 보내 주세요.</p>
+      <p>© 2026 YECHEUKPAN. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/share.js?v=20261207sh1" defer></script>
+<script src="/assets/config.js?v=20261128emb"></script>
+<script src="/assets/subscribe.js?v=20261211wk" defer></script>
+</body>
+</html>
