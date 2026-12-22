@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Tue, 22 Dec 2026 08:35:42 +0900</lastBuildDate>
-    <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Tue, 22 Dec 2026 10:12:43 +0900</lastBuildDate>
+    <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -34,6 +34,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>미 반도체 수출통제법·매치법 하원 통과 — 코스피 −1.83% 5,193.55, 삼성전자 −3.23%·SK하이닉스 −4.01%, 외국인 13거래일째 매도</title>
+      <link>https://yecheukpan.kr/articles/us-chip-export-controls-match-act-korea-samsung-sk-hynix-kospi.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/us-chip-export-controls-match-act-korea-samsung-sk-hynix-kospi.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>미국 하원이 12월 21일(현지) 대중 반도체 수출통제 강화 법안을 만장일치로 가결했습니다. 동맹국의 장비 수출통제를 미국 수준으로 맞추는 매치법(MATCH Act)이 포함되면서 12월 22일 코스피는 10시 5분 현재 1.83% 내린 5,193.55입니다. 삼성전자 −3.23%, SK하이닉스 −4.01%, 외국인 13거래일 연속 순매도입니다.</description>
+      <category>경제·금리</category>
+      <category>미국 반도체 수출통제법</category>
+      <category>매치법</category>
+      <category>MATCH Act</category>
+      <category>코스피 하락</category>
+      <category>코스피 5193</category>
+      <category>12월 22일 코스피</category>
+    </item>
+    <item>
+      <title>비트코인 44,875달러, 4만 5천 달러선 이탈 — 12월 $47,500 확률 56.0%(▼5.4p·24h ▼20.3p), 연내 $40,000 아래 27.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-44875-december-22-2026-47500-odds-560-40000-275.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-44875-december-22-2026-47500-odds-560-40000-275.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 22일 10시 5분(한국시간) 비트코인은 44,875달러로 24시간 전보다 2.19% 내렸습니다. &#x27;12월까지 47,500달러 도달&#x27; 확률은 56.0%(어젯밤 61.4% → −5.4%포인트, 24시간 −20.3%포인트), &#x27;연내 40,000달러 아래&#x27;는 27.5%, &#x27;이더리움 연내 1,250달러 아래&#x27;는 20.5%입니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 44875</category>
+      <category>비트코인 4만5천달러</category>
+      <category>비트코인 12월 22일</category>
+      <category>비트코인 하락 이유</category>
+      <category>비트코인 47500</category>
+      <category>비트코인 4만달러</category>
     </item>
     <item>
       <title>같은 주제인데 확률이 다른 이유 — 터치형·시점형·구간형·경로형 질문 읽는 법</title>
