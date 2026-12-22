@@ -8,7 +8,7 @@
   "updated_at": "2026-12-22T22:35:20+09:00",
   "updated_at_utc": "2026-12-22T13:35:20+00:00",
   "updated_label": "2026년 12월 22일 22:35 (KST)",
-  "generated_at": "2026-12-22T22:35:26+09:00",
+  "generated_at": "2026-12-22T22:39:25+09:00",
   "source": "해외 공개 예측 데이터 기반 · 매매·투자 권유 아님",
   "source_note": "해외 공개 예측 데이터(비베팅 정보 지표)를 한국어로 정리했습니다. 베팅·거래 기능은 제공하지 않습니다.",
   "disclaimer": "확률은 예측시장 참여자들이 매긴 가격이지 예측판의 전망이 아닙니다. 정보 제공 전용이며 투자·베팅 권유가 아닙니다.",
@@ -320,8 +320,8 @@
       "explain": "연말 시점 이더리움 가격이 어느 구간에 있을지를 묻는 해외 공개 예측 데이터입니다. 비트코인 마켓과 나란히 보면 알트코인의 상대 강도를 가늠할 수 있습니다.",
       "issue_url": null,
       "issue_path": null,
-      "article_url": null,
-      "article_title": null
+      "article_url": "https://yecheukpan.kr/articles/bitcoin-45208-december-22-2026-rebounds-45000-40000-odds-235-eth-1465.html",
+      "article_title": "비트코인 45,208달러 — 4만 5천 달러 회복, 연내 $40,000 아래 23.5%(▼4.0p)·이더리움 1,465달러로 밀렸다"
     },
     {
       "id": "auto-701503",
@@ -380,8 +380,8 @@
       "explain": "코인·금융 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will the price of Bitcoin be above $44,000 on December 22?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다. 최근 24시간 동안 YES 확률이 14.0%p 상승했습니다.",
       "issue_url": "https://yecheukpan.kr/issues/auto-7837776.html",
       "issue_path": "/issues/auto-7837776.html",
-      "article_url": null,
-      "article_title": null
+      "article_url": "https://yecheukpan.kr/articles/bitcoin-45208-december-22-2026-rebounds-45000-40000-odds-235-eth-1465.html",
+      "article_title": "비트코인 45,208달러 — 4만 5천 달러 회복, 연내 $40,000 아래 23.5%(▼4.0p)·이더리움 1,465달러로 밀렸다"
     },
     {
       "id": "best-model-google-dec",
@@ -666,6 +666,26 @@
       "headline": "−1.83%"
     },
     {
+      "title": "비트코인 45,208달러 — 4만 5천 달러 회복, 연내 $40,000 아래 23.5%(▼4.0p)·이더리움 1,465달러로 밀렸다",
+      "url": "https://yecheukpan.kr/articles/bitcoin-45208-december-22-2026-rebounds-45000-40000-odds-235-eth-1465.html",
+      "path": "/articles/bitcoin-45208-december-22-2026-rebounds-45000-40000-odds-235-eth-1465.html",
+      "summary": "화요일 밤 비트코인은 45,208달러로 4만 5천 달러를 되찾았다. 연내 40,000달러 아래 확률은 23.5%로 오전 27.5%에서 4.0%포인트 내렸다. 이더리움은 1,465달러로 1.2% 내리며 알트코인 약세가 이어졌고, 시장은 12월 23일 밤 11월 PCE를 기다린다.",
+      "category": "crypto",
+      "published": "2026-12-22",
+      "data_as_of": "2026-12-22 22:35 (KST)",
+      "headline": "23.5%"
+    },
+    {
+      "title": "코스피 5,173.41 마감(−2.21%) — 삼성전자 −3.61%·SK하이닉스 −5.21%, 외국인 1조1,357억 13거래일 연속 매도",
+      "url": "https://yecheukpan.kr/articles/us-chip-export-controls-act-kospi-close-221-samsung-sk-hynix-foreigners-13-days.html",
+      "path": "/articles/us-chip-export-controls-act-kospi-close-221-samsung-sk-hynix-foreigners-13-days.html",
+      "summary": "코스피가 미국의 대중 반도체 수출통제 강화법 통과 여파로 2.21% 내린 5,173.41에 마감했다. 외국인은 1조1,357억 원을 순매도하며 13거래일 연속 팔자였고, 삼성전자 −3.61%, SK하이닉스 −5.21%다. 밤에는 미국 선물 나스닥100이 1.2% 빠지며 반도체 프리마켓 약세가 이어졌다.",
+      "category": "economy",
+      "published": "2026-12-22",
+      "data_as_of": "2026-12-22 22:35 (KST)",
+      "headline": "−2.21%"
+    },
+    {
       "title": "예측 확률은 얼마나 맞을까 — 브라이어 점수와 보정, 예측판 기록으로 본 첫 결과",
       "url": "https://yecheukpan.kr/articles/prediction-probability-accuracy-brier-score-guide.html",
       "path": "/articles/prediction-probability-accuracy-brier-score-guide.html",
@@ -674,26 +694,6 @@
       "published": "2026-12-21",
       "data_as_of": "2026-12-21 12:18 (KST)",
       "headline": "0.011"
-    },
-    {
-      "title": "확률이 몇 %p 움직여야 의미가 있을까 — 예측판 163개 질문의 하루 변동 분석",
-      "url": "https://yecheukpan.kr/articles/prediction-probability-daily-move-how-much-matters.html",
-      "path": "/articles/prediction-probability-daily-move-how-much-matters.html",
-      "summary": "이슈 페이지의 ‘24시간 +4.0%p’는 큰 움직임일까요. 질문 종류와 확률 구간에 따라 답이 다릅니다. 예측판이 한 달 동안 직접 저장한 기록으로 기준을 만들었습니다.",
-      "category": "economy",
-      "published": "2026-12-21",
-      "data_as_of": "2026-12-21 12:18 (KST)",
-      "headline": "1.0%p"
-    },
-    {
-      "title": "같은 주제인데 확률이 다른 이유 — 터치형·시점형·구간형·경로형 질문 읽는 법",
-      "url": "https://yecheukpan.kr/articles/prediction-question-wording-touch-close-range-guide.html",
-      "path": "/articles/prediction-question-wording-touch-close-range-guide.html",
-      "summary": "확률이 서로 안 맞아 보일 때 대부분은 숫자가 아니라 질문이 다릅니다. ‘한 번이라도 닿는가’와 ‘그날 어디에 있는가’, ‘한 번의 회의’와 ‘세 번 연속’을 구분하면 숫자가 제자리를 찾습니다.",
-      "category": "crypto",
-      "published": "2026-12-21",
-      "data_as_of": "2026-12-21 12:18 (KST)",
-      "headline": "71.7% vs 31.4%"
     }
   ],
   "weekly_report": {

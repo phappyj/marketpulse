@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Tue, 22 Dec 2026 22:35:26 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 22:39:25 +0900</lastBuildDate>
     <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -48,6 +48,34 @@
       <category>코스피 하락</category>
       <category>코스피 5193</category>
       <category>12월 22일 코스피</category>
+    </item>
+    <item>
+      <title>코스피 5,173.41 마감(−2.21%) — 삼성전자 −3.61%·SK하이닉스 −5.21%, 외국인 1조1,357억 13거래일 연속 매도</title>
+      <link>https://yecheukpan.kr/articles/us-chip-export-controls-act-kospi-close-221-samsung-sk-hynix-foreigners-13-days.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/us-chip-export-controls-act-kospi-close-221-samsung-sk-hynix-foreigners-13-days.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 22일 코스피는 116.93포인트(2.21%) 내린 5,173.41, 코스닥은 1.97% 내린 744.27로 마감했습니다. 외국인은 1조1,357억 원을 순매도하며 13거래일 연속 팔자였고, 삼성전자 −3.61%·SK하이닉스 −5.21%입니다. 미국 하원의 반도체 수출통제 강화법 통과 여파로 밤사이 나스닥100 선물은 1.2% 하락했습니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 5173</category>
+      <category>코스피 12월 22일 마감</category>
+      <category>코스피 2% 하락</category>
+      <category>삼성전자 178900</category>
+      <category>SK하이닉스 1182000</category>
+      <category>외국인 순매도 13거래일</category>
+    </item>
+    <item>
+      <title>비트코인 45,208달러 — 4만 5천 달러 회복, 연내 $40,000 아래 23.5%(▼4.0p)·이더리움 1,465달러로 밀렸다</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-45208-december-22-2026-rebounds-45000-40000-odds-235-eth-1465.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-45208-december-22-2026-rebounds-45000-40000-odds-235-eth-1465.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 22일 22시 35분(한국시간) 비트코인은 45,208달러로 24시간 전보다 0.39% 올라 4만 5천 달러를 되찾았습니다. &#x27;연내 40,000달러 아래&#x27; 확률은 23.5%(오전 27.5% → −4.0%포인트, 24시간 −5.5%포인트)이고, 이더리움은 1,465.8달러로 1.21% 내렸습니다. 12월 CPI 3.3% 초과 확률은 42.5%, 1월 FOMC 25bp 인상은 83.5%입니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 45208</category>
+      <category>비트코인 4만5천달러</category>
+      <category>비트코인 12월 22일</category>
+      <category>비트코인 반등</category>
+      <category>연내 40000달러</category>
+      <category>이더리움 1466</category>
     </item>
     <item>
       <title>비트코인 44,875달러, 4만 5천 달러선 이탈 — 12월 $47,500 확률 56.0%(▼5.4p·24h ▼20.3p), 연내 $40,000 아래 27.5%</title>
