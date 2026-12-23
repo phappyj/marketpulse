@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 22:35:28 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 23:42:00 +0900</lastBuildDate>
     <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -36,6 +36,20 @@
       <category>주간 리포트</category>
     </item>
     <item>
+      <title>미 11월 근원 PCE 3.4% — 3년 만의 최고, 1월 인상 확률 86.5%… 코스피는 5,223.44 반등</title>
+      <link>https://yecheukpan.kr/articles/us-november-pce-core-34-three-year-high-january-hike-odds-865-kospi-5223-foreigners-return.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/us-november-pce-core-34-three-year-high-january-hike-odds-865-kospi-5223-foreigners-return.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 23일 밤 10시 30분(한국시간) 발표된 미국 11월 근원 PCE는 전년 대비 3.4%로 2023년 11월 이후 가장 높았습니다. 1월 FOMC 0.25%p 인상 확률은 86.5%로 올랐습니다. 같은 날 코스피는 0.97% 오른 5,223.44에 마감하며 5,200선을 되찾았고 외국인은 14거래일 만에 순매수로 돌아섰습니다.</description>
+      <category>경제·금리</category>
+      <category>미국 11월 PCE</category>
+      <category>근원 PCE 3.4%</category>
+      <category>1월 FOMC 금리 인상</category>
+      <category>3분기 GDP 4.3%</category>
+      <category>코스피 5223</category>
+      <category>코스피 마감</category>
+    </item>
+    <item>
       <title>스타십 Ship 43 발사대 포획 — 사상 첫 궤도 로켓 전면 회수, &#x27;142회&#x27; 확률 57.5%(▼8.5p)·코스피는 장중 +2.7% 반납</title>
       <link>https://yecheukpan.kr/articles/starship-double-catch-ship-43-first-orbital-rocket-recovery-spacex-142-launches-kospi.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/starship-double-catch-ship-43-first-orbital-rocket-recovery-spacex-142-launches-kospi.html</guid>
@@ -62,6 +76,20 @@
       <category>비트코인 급등</category>
       <category>앤트로픽 양자 연구</category>
       <category>비트코인 양자내성</category>
+    </item>
+    <item>
+      <title>비트코인 46,390달러 — 49,600달러 터치 하루 만에 반납, 연내 $40,000 아래 13.5%(▲2.0p)·근원 PCE 3.4%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-46390-december-23-2026-49600-fade-pce-core-34-40000-odds-135.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-46390-december-23-2026-49600-fade-pce-core-34-40000-odds-135.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 23일 밤 11시 40분(한국시간) 비트코인은 46,390달러입니다. 하루 전 49,600달러를 찍은 뒤 하루 만에 3% 넘게 밀렸고, &#x27;연내 40,000달러 아래&#x27; 확률은 13.5%로 오전 11시 6분(11.5%)보다 2.0%포인트 올랐습니다. 미국 11월 근원 PCE가 3.4%로 3년 만의 최고를 기록해 1월 금리 인상 확률이 86.5%로 올라선 날입니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 46390</category>
+      <category>비트코인 12월 23일</category>
+      <category>비트코인 4만9천달러</category>
+      <category>비트코인 4만 달러</category>
+      <category>근원 PCE 3.4%</category>
+      <category>11월 PCE</category>
     </item>
     <item>
       <title>미 반도체 수출통제법·매치법 하원 통과 — 코스피 −1.83% 5,193.55, 삼성전자 −3.23%·SK하이닉스 −4.01%, 외국인 13거래일째 매도</title>
