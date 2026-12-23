@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 11:08:37 +0900</lastBuildDate>
-    <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Wed, 23 Dec 2026 11:15:39 +0900</lastBuildDate>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -34,6 +34,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>스타십 Ship 43 발사대 포획 — 사상 첫 궤도 로켓 전면 회수, &#x27;142회&#x27; 확률 57.5%(▼8.5p)·코스피는 장중 +2.7% 반납</title>
+      <link>https://yecheukpan.kr/articles/starship-double-catch-ship-43-first-orbital-rocket-recovery-spacex-142-launches-kospi.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/starship-double-catch-ship-43-first-orbital-rocket-recovery-spacex-142-launches-kospi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 23일 새벽 4시 46분(한국시간) 스타십 16편의 Ship 43이 발사대 공중팔에 포획됐습니다. 궤도급 발사체가 발사대에서 온전히 회수된 것은 사상 처음입니다. 스페이스X의 올해 142회 이상 발사 확률은 57.5%로 24시간 전보다 8.5%포인트 내렸고, 코스피는 장중 5,312.77까지 오른 뒤 5,200선으로 되돌려졌습니다.</description>
+      <category>AI·테크</category>
+      <category>스타십 16편</category>
+      <category>Ship 43 포획</category>
+      <category>스타십 더블 캐치</category>
+      <category>스타십 전면 회수</category>
+      <category>스페이스X 142회</category>
+      <category>스페이스X 발사 횟수</category>
+    </item>
+    <item>
+      <title>비트코인 46,884달러 — 49,600달러 터치 후 반락, 연내 $40,000 아래 11.5%(▼15.5p)·숏 청산 $6.8억</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-46884-december-23-2026-49599-spike-anthropic-quantum-notes-40000-odds-115.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-46884-december-23-2026-49599-spike-anthropic-quantum-notes-40000-odds-115.html</guid>
+      <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 23일 오전 11시 15분(한국시간) 비트코인은 46,884달러로 24시간 전보다 3.96% 올랐습니다. 밤사이 49,600달러까지 치솟았다가 되돌려졌고, &#x27;연내 40,000달러 아래&#x27; 확률은 11.5%로 24시간 전보다 15.5%포인트 내렸습니다. Anthropic이 공개한 양자내성 암호 연구 노트와 6억 8천만 달러 규모 숏 청산이 배경으로 꼽힙니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 46884</category>
+      <category>비트코인 4만9천달러</category>
+      <category>비트코인 12월 23일</category>
+      <category>비트코인 급등</category>
+      <category>앤트로픽 양자 연구</category>
+      <category>비트코인 양자내성</category>
     </item>
     <item>
       <title>미 반도체 수출통제법·매치법 하원 통과 — 코스피 −1.83% 5,193.55, 삼성전자 −3.23%·SK하이닉스 −4.01%, 외국인 13거래일째 매도</title>

@@ -8,7 +8,7 @@
   "updated_at": "2026-12-23T11:08:32+09:00",
   "updated_at_utc": "2026-12-23T02:08:32+00:00",
   "updated_label": "2026년 12월 23일 11:08 (KST)",
-  "generated_at": "2026-12-23T11:08:37+09:00",
+  "generated_at": "2026-12-23T11:15:39+09:00",
   "source": "해외 공개 예측 데이터 기반 · 매매·투자 권유 아님",
   "source_note": "해외 공개 예측 데이터(비베팅 정보 지표)를 한국어로 정리했습니다. 베팅·거래 기능은 제공하지 않습니다.",
   "disclaimer": "확률은 예측시장 참여자들이 매긴 가격이지 예측판의 전망이 아닙니다. 정보 제공 전용이며 투자·베팅 권유가 아닙니다.",
@@ -240,8 +240,8 @@
       "explain": "경제·금리 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will the average Ornn B300 rental price in January 2027 be above $11.00?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다. 최근 24시간 동안 YES 확률이 8.0%p 상승했습니다.",
       "issue_url": "https://yecheukpan.kr/issues/auto-7277654.html",
       "issue_path": "/issues/auto-7277654.html",
-      "article_url": null,
-      "article_title": null
+      "article_url": "https://yecheukpan.kr/articles/starship-double-catch-ship-43-first-orbital-rocket-recovery-spacex-142-launches-kospi.html",
+      "article_title": "스타십 Ship 43 발사대 포획 — 사상 첫 궤도 로켓 전면 회수, '142회' 확률 57.5%(▼8.5p)·코스피는 장중 +2.7% 반납"
     },
     {
       "id": "satoshi-move",
@@ -360,8 +360,8 @@
       "explain": "코인·금융 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will Bitcoin dip to $32,500 in December?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다. 최근 24시간 동안 YES 확률이 1.8%p 하락했습니다.",
       "issue_url": "https://yecheukpan.kr/issues/auto-7612074.html",
       "issue_path": "/issues/auto-7612074.html",
-      "article_url": null,
-      "article_title": null
+      "article_url": "https://yecheukpan.kr/articles/bitcoin-46884-december-23-2026-49599-spike-anthropic-quantum-notes-40000-odds-115.html",
+      "article_title": "비트코인 46,884달러 — 49,600달러 터치 후 반락, 연내 $40,000 아래 11.5%(▼15.5p)·숏 청산 $6.8억"
     },
     {
       "id": "auto-7957378",
@@ -380,8 +380,8 @@
       "explain": "코인·금융 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will Bitcoin dip to $42,000 December 21-27?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다. 최근 24시간 동안 YES 확률이 13.5%p 하락했습니다.",
       "issue_url": "https://yecheukpan.kr/issues/auto-7957378.html",
       "issue_path": "/issues/auto-7957378.html",
-      "article_url": null,
-      "article_title": null
+      "article_url": "https://yecheukpan.kr/articles/bitcoin-46884-december-23-2026-49599-spike-anthropic-quantum-notes-40000-odds-115.html",
+      "article_title": "비트코인 46,884달러 — 49,600달러 터치 후 반락, 연내 $40,000 아래 11.5%(▼15.5p)·숏 청산 $6.8억"
     },
     {
       "id": "best-model-google-dec",
@@ -440,8 +440,8 @@
       "explain": "오픈AI가 AI 시장에서 차지하는 점유율이 특정 수준을 넘는지를 묻는 마켓입니다.",
       "issue_url": null,
       "issue_path": null,
-      "article_url": null,
-      "article_title": null
+      "article_url": "https://yecheukpan.kr/articles/bitcoin-46884-december-23-2026-49599-spike-anthropic-quantum-notes-40000-odds-115.html",
+      "article_title": "비트코인 46,884달러 — 49,600달러 터치 후 반락, 연내 $40,000 아래 11.5%(▼15.5p)·숏 청산 $6.8억"
     },
     {
       "id": "auto-7277467",
@@ -646,6 +646,26 @@
   ],
   "latest_articles": [
     {
+      "title": "비트코인 46,884달러 — 49,600달러 터치 후 반락, 연내 $40,000 아래 11.5%(▼15.5p)·숏 청산 $6.8억",
+      "url": "https://yecheukpan.kr/articles/bitcoin-46884-december-23-2026-49599-spike-anthropic-quantum-notes-40000-odds-115.html",
+      "path": "/articles/bitcoin-46884-december-23-2026-49599-spike-anthropic-quantum-notes-40000-odds-115.html",
+      "summary": "수요일 아침 비트코인은 46,884달러다. 밤사이 49,600달러를 찍은 뒤 되돌려졌다. Anthropic이 양자내성 암호 연구 노트 222개를 공개하자 숏 청산 6억 8천만 달러가 터지며 두 시간 만에 4,000달러 넘게 뛰었고, 연내 40,000달러 아래 확률은 11.5%로 하룻밤에 반토막 났다.",
+      "category": "crypto",
+      "published": "2026-12-23",
+      "data_as_of": "2026-12-23 11:15 (KST)",
+      "headline": "11.5%"
+    },
+    {
+      "title": "스타십 Ship 43 발사대 포획 — 사상 첫 궤도 로켓 전면 회수, '142회' 확률 57.5%(▼8.5p)·코스피는 장중 +2.7% 반납",
+      "url": "https://yecheukpan.kr/articles/starship-double-catch-ship-43-first-orbital-rocket-recovery-spacex-142-launches-kospi.html",
+      "path": "/articles/starship-double-catch-ship-43-first-orbital-rocket-recovery-spacex-142-launches-kospi.html",
+      "summary": "수요일 새벽 4시 46분, 스타십 Ship 43이 22시간 반의 궤도 비행을 마치고 발사대 팔에 안겼다. 부스터와 우주선을 같은 임무에서 모두 회수한 것은 사상 처음이다. 그런데 '올해 142회 이상' 확률은 57.5%로 9%포인트 내려갔다. 남은 3회 중 2회가 성공해야 한다.",
+      "category": "ai",
+      "published": "2026-12-23",
+      "data_as_of": "2026-12-23 11:15 (KST)",
+      "headline": "57.5%"
+    },
+    {
       "title": "비트코인 44,875달러, 4만 5천 달러선 이탈 — 12월 $47,500 확률 56.0%(▼5.4p·24h ▼20.3p), 연내 $40,000 아래 27.5%",
       "url": "https://yecheukpan.kr/articles/bitcoin-44875-december-22-2026-47500-odds-560-40000-275.html",
       "path": "/articles/bitcoin-44875-december-22-2026-47500-odds-560-40000-275.html",
@@ -674,26 +694,6 @@
       "published": "2026-12-22",
       "data_as_of": "2026-12-22 22:35 (KST)",
       "headline": "23.5%"
-    },
-    {
-      "title": "코스피 5,173.41 마감(−2.21%) — 삼성전자 −3.61%·SK하이닉스 −5.21%, 외국인 1조1,357억 13거래일 연속 매도",
-      "url": "https://yecheukpan.kr/articles/us-chip-export-controls-act-kospi-close-221-samsung-sk-hynix-foreigners-13-days.html",
-      "path": "/articles/us-chip-export-controls-act-kospi-close-221-samsung-sk-hynix-foreigners-13-days.html",
-      "summary": "코스피가 미국의 대중 반도체 수출통제 강화법 통과 여파로 2.21% 내린 5,173.41에 마감했다. 외국인은 1조1,357억 원을 순매도하며 13거래일 연속 팔자였고, 삼성전자 −3.61%, SK하이닉스 −5.21%다. 밤에는 미국 선물 나스닥100이 1.2% 빠지며 반도체 프리마켓 약세가 이어졌다.",
-      "category": "economy",
-      "published": "2026-12-22",
-      "data_as_of": "2026-12-22 22:35 (KST)",
-      "headline": "−2.21%"
-    },
-    {
-      "title": "예측 확률은 얼마나 맞을까 — 브라이어 점수와 보정, 예측판 기록으로 본 첫 결과",
-      "url": "https://yecheukpan.kr/articles/prediction-probability-accuracy-brier-score-guide.html",
-      "path": "/articles/prediction-probability-accuracy-brier-score-guide.html",
-      "summary": "‘80%’라고 했던 일이 일어나지 않으면 그 숫자는 틀린 걸까요. 확률은 한 번의 결과가 아니라 여러 번을 모아 채점해야 합니다. 채점 도구인 브라이어 점수와 보정을 설명하고, 예측판이 직접 모은 기록으로 첫 결과를 계산해 봤습니다.",
-      "category": "economy",
-      "published": "2026-12-21",
-      "data_as_of": "2026-12-21 12:18 (KST)",
-      "headline": "0.011"
     }
   ],
   "weekly_report": {
