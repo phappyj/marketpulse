@@ -115,7 +115,13 @@ def page_slug(key: str) -> str:
 
     build_issue_pages.slug_of() 와 같은 규칙이다. markets.json 의 `slug` 필드는 해외 시장 쪽
     식별자라 이슈 페이지 주소가 아니므로(404) 절대 URL 에 쓰지 않는다(2026-12-19 수정).
+    2026-12-24: 코드형 key(kalshi-…, auto-…)는 검색어형 주소를 쓴다(scripts/issue_slugs.py).
     """
+    try:
+        import issue_slugs  # 같은 scripts/ 폴더
+        return issue_slugs.slug_for_key(key) or ""
+    except Exception:  # noqa: BLE001
+        pass
     s = re.sub(r"[^a-z0-9]+", "-", str(key or "").strip().lower()).strip("-")
     return s or ""
 

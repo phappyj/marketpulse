@@ -127,11 +127,15 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-  // scripts/build_issue_pages.py · assets/app.js 의 issueSlug() 와 같은 규칙
+  // 옛 규칙(key 를 소문자·하이픈으로) — 예전에 퍼간 임베드 코드의 ?id= 와 맞추는 데 쓴다.
   function issueSlug(key) {
     var s = String(key == null ? "" : key).trim().toLowerCase()
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     return s || "issue";
+  }
+  // 지금 이슈 페이지 주소 — markets.json 의 "page"(scripts/issue_slugs.py), 없으면 옛 규칙
+  function pageOf(it) {
+    return (it && it.page) ? String(it.page) : issueSlug(it && it.key);
   }
   function num1(v) {
     var n = Number(v);
@@ -175,7 +179,7 @@
 
   function render() {
     var data = ST.data, it = ST.item;
-    var slug = issueSlug(it.key);
+    var slug = pageOf(it);
     var d = delta(it.change_24h);
     var src = it.source || "polymarket";
     var isStored = String(src).toLowerCase().indexOf("kalshi") === 0;
@@ -223,7 +227,7 @@
       var items = (data && data.items) || [];
       var hit = null;
       for (var i = 0; i < items.length; i++) {
-        if (issueSlug(items[i].key) === id) { hit = items[i]; break; }
+        if (pageOf(items[i]) === id || issueSlug(items[i].key) === id) { hit = items[i]; break; }
       }
       if (!hit) {
         fail("이 이슈는 지금 목록에 없습니다.", "마감·교체로 내려간 이슈일 수 있습니다. 예측판에서 다른 이슈를 볼 수 있습니다.");

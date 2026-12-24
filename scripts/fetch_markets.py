@@ -1446,6 +1446,15 @@ def build_static_pages() -> None:
     (워크플로우 파일을 고치지 않고도 매 갱신마다 페이지가 최신으로 유지된다.)
     """
     ensure_pillow()
+    # 지난 날짜형 시황 글은 색인에서 뺀다 — 아티클을 새로 쓰지 않고 robots 메타만 맞춘다.
+    # (sitemap 은 아래 build_issue_pages.py 가 같은 규칙 articles_lib.is_indexable 로 다시 쓴다)
+    try:
+        import build_articles  # 같은 scripts/ 폴더
+        n = build_articles.sync_robots()
+        if n:
+            print(f"  · 아티클 robots 전환 {n}개(지난 시황 noindex · 기간 규칙 articles_lib)")
+    except Exception as e:  # noqa: BLE001 — 실패해도 이슈 갱신은 계속한다
+        print(f"  ! 아티클 robots 정리 실패: {e}", file=sys.stderr)
     script = Path(__file__).resolve().parent / "build_issue_pages.py"
     if not script.exists():
         print("  · 이슈 페이지 생성 스크립트가 없어 건너뜁니다.", file=sys.stderr)
@@ -1481,7 +1490,11 @@ def build_static_pages() -> None:
             # data/markets.json 은 일부러 스테이징하지 않는다. 워크플로우가 그 파일의
             # 변경 여부로 커밋 여부를 판단하므로, 미리 stage 하면 '변경 없음'으로 조기 종료된다.
             # weekly/ : build_issue_pages.py 가 주간 리포트의 옛 이슈 링크를 고쳐 둔다(404 방지)
-            paths = ["issues", "og", "sitemap.xml", "index.html", "weekly"] + extra
+            # articles/ : 지난 날짜형 시황 글의 robots(noindex) 자동 전환(build_articles.sync_robots)
+            paths = ["issues", "og", "sitemap.xml", "index.html", "weekly", "articles"] + extra
+            # 코드형 이슈 → 검색어형 주소 기록(scripts/issue_slugs.py)
+            if (ROOT / "data" / "issue_slugs.json").exists():
+                paths.append("data/issue_slugs.json")
             if (ROOT / "data" / "vote_tally.json").exists():
                 paths.append("data/vote_tally.json")
             # 이슈별 하루 확률 기록(build_issue_pages.py 가 매번 갱신) — 마감 기록 페이지의 재료
@@ -1570,6 +1583,15 @@ def main() -> int:
         return 1
 
     data = build(items, len(pool))
+    # 이슈 상세 페이지 주소 — 홈(app.js)·임베드(embed.html)가 이 값으로 링크한다(2026-12-24).
+    # 코드형 key(kalshi-…, auto-…)는 검색어형 주소, 나머지는 key 를 정리한 옛 주소와 같다.
+    try:
+        import issue_slugs  # 같은 scripts/ 폴더
+        rec = issue_slugs.load_map()
+        for it in data.get("items") or []:
+            it["page"] = issue_slugs.slug_for(it, rec)
+    except Exception as e:  # noqa: BLE001 — 주소 계산 실패가 데이터 갱신을 막지는 않는다
+        print(f"  ! 이슈 주소(page) 계산 실패: {e}", file=sys.stderr)
     print(f"[5/5] {len(items)}개 항목 / TOP3: {', '.join(data['featured'])}")
     print("  → 출처: " + ", ".join(f"{s['label']} {s['count']}개" for s in data["sources"]))
 

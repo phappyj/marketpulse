@@ -16,8 +16,15 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  // 이슈별 정적 페이지(/issues/{slug}.html) 파일명 — scripts/build_issue_pages.py 와 같은 규칙
+  // 이슈별 정적 페이지(/issues/{slug}.html) 파일명 — markets.json 의 "page"(scripts/issue_slugs.py)를
+  // 먼저 쓰고, 없으면 옛 규칙(key 를 소문자·하이픈으로). 2026-12-24부터 코드형 key 는 검색어형 주소.
   function issueSlug(key) {
+    try {
+      var its = (state && state.data && state.data.items) || [];
+      for (var i = 0; i < its.length; i++) {
+        if (its[i].key === key && its[i].page) return String(its[i].page);
+      }
+    } catch (e) { /* state 준비 전 */ }
     var s = String(key == null ? "" : key).trim().toLowerCase()
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
     return s || "issue";

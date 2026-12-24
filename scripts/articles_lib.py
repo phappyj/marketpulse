@@ -53,9 +53,13 @@ def articles() -> list:
 
 
 def slug_of(key: str) -> str:
-    """이슈 key → 파일명. build_issue_pages.slug_of() 와 같은 규칙."""
-    s = re.sub(r"[^a-z0-9]+", "-", str(key or "").strip().lower()).strip("-")
-    return s or "issue-0"
+    """이슈 key → 파일명. build_issue_pages.slug_of() 와 같은 주소(scripts/issue_slugs.py)."""
+    try:
+        import issue_slugs  # 같은 scripts/ 폴더
+        return issue_slugs.slug_for_key(key) or "issue-0"
+    except Exception:  # noqa: BLE001
+        s = re.sub(r"[^a-z0-9]+", "-", str(key or "").strip().lower()).strip("-")
+        return s or "issue-0"
 
 
 # ---------------------------------------------------------------------------
@@ -106,6 +110,87 @@ def is_daily(a: dict) -> bool:
     if ODDS_CHECK_RE.match(slug) and DAY_DATE_RE.search(slug):
         return True
     return False
+
+
+# ---------------------------------------------------------------------------
+# 지난 날짜형 시황 글 색인 규칙 — 2026-12-24 AdSense 재심사 전 색인 정리
+# ---------------------------------------------------------------------------
+# 날짜가 박힌 뉴스·시황 해설은 그 일이 지나면 검색에서 찾을 이유가 줄고, 쌓이면 사이트 전체가
+# '지난 시황 모음'처럼 보인다. 그래서 하루 기록(is_daily)이 아닌 글도 아래 기간이 지나면
+#   1) 개별 페이지를 noindex,follow 로 바꾸고 sitemap 에서 뺀다(주소·내용·링크는 그대로 남긴다),
+#   2) 오래 두고 읽을 해설(가이드)만 계속 색인한다.
+# 판정 순서
+#   - "evergreen": true/false 가 있으면 그 값(운영자 지정). format 이 guide 면 상시 색인.
+#   - "index_until": "YYYY-MM-DD" 가 있으면 그날까지 색인(운영자 지정).
+#   - 아니면 '사건 날짜' + NEWS_FRESH_DAYS 일까지 색인한다. 사건 날짜는 다음 중 가장 늦은 날:
+#       발행일 · "event_date" · slug 의 날짜(december-21-2026) · year-end-2026(→ 12월 31일)
+#       · week-ahead-…(→ 그 주 일요일)
+# 2시간 갱신(fetch_markets.py → build_articles.sync_robots)이 날짜가 지난 글의 robots 를 바꾸므로
+# 새로 올리는 시황 글도 따로 손대지 않아도 같은 규칙을 따른다.
+NEWS_FRESH_DAYS = 3     # 사건 날짜 뒤 이만큼(일) 색인을 유지
+DIGEST_FRESH_DAYS = 7   # 주간 시황 기록 묶음은 그 주가 끝난 뒤 이만큼(일)까지만 색인
+FULL_DATE_RE = re.compile(rf"(?:^|-)({MONTHS})-(\d{{1,2}})-(20\d\d)(?=-|$)")
+YEAR_END_RE = re.compile(r"(?:^|-)year-end-(20\d\d)(?=-|$)")
+_MONTH_NO = {m: i + 1 for i, m in enumerate(MONTHS.split("|"))}
+
+
+def _kst_today() -> date:
+    from datetime import datetime, timezone
+    return datetime.now(timezone(timedelta(hours=9))).date()
+
+
+def _iso(v) -> date | None:
+    try:
+        return date.fromisoformat(str(v or "")[:10])
+    except ValueError:
+        return None
+
+
+def is_evergreen(a: dict) -> bool:
+    flag = a.get("evergreen")
+    if isinstance(flag, bool):
+        return flag
+    return a.get("format") == "guide"
+
+
+def event_day(a: dict) -> date | None:
+    """글이 다루는 일의 날짜(가장 늦은 후보). 못 정하면 발행일."""
+    slug = str(a.get("slug") or "")
+    cands = [d for d in (_iso(a.get("published")), _iso(a.get("event_date"))) if d]
+    for m in FULL_DATE_RE.finditer(slug):
+        try:
+            d = date(int(m.group(3)), _MONTH_NO[m.group(1)], int(m.group(2)))
+        except ValueError:
+            continue
+        if slug.startswith("week-ahead-"):
+            d = d + timedelta(days=6 - d.weekday())     # 그 주 일요일까지
+        cands.append(d)
+    for m in YEAR_END_RE.finditer(slug):
+        cands.append(date(int(m.group(1)), 12, 31))
+    return max(cands) if cands else None
+
+
+def index_until(a: dict) -> date | None:
+    """색인을 유지하는 마지막 날(KST). None = 기한 없음(상시 색인)."""
+    if is_evergreen(a):
+        return None
+    d = _iso(a.get("index_until"))
+    if d:
+        return d
+    ev = event_day(a)
+    return ev + timedelta(days=NEWS_FRESH_DAYS) if ev else None
+
+
+def is_indexable(a: dict, today: date | None = None) -> bool:
+    """개별 아티클 페이지를 색인할지(robots index + sitemap)."""
+    if is_daily(a):
+        return False
+    if is_evergreen(a):
+        return True
+    until = index_until(a)
+    if until is None:
+        return False   # 날짜를 못 읽는 뉴스형 글은 보수적으로 색인하지 않는다
+    return (today or _kst_today()) <= until
 
 
 SERIES = [
@@ -159,7 +244,9 @@ def daily_weeks(items: list | None = None) -> list:
     for w in out:
         w["items"].sort(key=lambda a: (str(a.get("published") or ""), str(a.get("data_as_of") or ""),
                                        str(a.get("slug"))))
-        w["indexable"] = len(w["items"]) >= DIGEST_MIN
+        # 하루 기록이 충분하고, 그 주가 끝난 지 DIGEST_FRESH_DAYS 일이 안 지난 묶음만 색인(2026-12-24)
+        w["indexable"] = (len(w["items"]) >= DIGEST_MIN
+                          and _kst_today() <= w["end"] + timedelta(days=DIGEST_FRESH_DAYS))
     return out
 
 
@@ -179,15 +266,17 @@ def sitemap_entries() -> list:
     """[(loc, changefreq, priority, lastmod)] — /articles/, 색인 아티클, 주간 시황 묶음.
 
     하루 시황 기록(is_daily)은 noindex,follow 라 넣지 않고, 대신 주간 묶음 페이지를 넣는다.
+    지난 날짜형 시황 글(is_indexable 거짓)도 넣지 않는다.
     """
     items = articles()
     if not items:
         return []
     last = max(str(a.get("updated") or a.get("published") or "") for a in items)[:10]
     out = [(SITE + "/articles/", "weekly", "0.7", last)]
+    today = _kst_today()
     for a in items:
-        if is_daily(a):
-            continue
+        if not is_indexable(a, today):
+            continue   # 하루 기록·지난 날짜형 시황 글(noindex,follow)은 넣지 않는다
         mod = str(a.get("updated") or a.get("published") or "")[:10]
         out.append((f"{SITE}/articles/{a['slug']}.html", "monthly", "0.7", mod))
     for w in daily_weeks(items):
