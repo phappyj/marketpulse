@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "note": "이슈 key → /issues/{slug}.html. 한 번 정한 주소는 바꾸지 않는다(scripts/issue_slugs.py).",
+ "map": {
+  "auto-1339768": "bitcoin-below-40000-by-2026-dec-31-odds",
+  "auto-2264328": "russia-ukraine-ceasefire-by-2026-dec-31-odds",
+  "auto-7277467": "b300-gpu-rental-price-2026-dec-above-10-5-odds",
+  "auto-7277657": "b300-gpu-rental-price-2027-jan-above-9-5-odds",
+  "auto-7277948": "b200-gpu-rental-price-2027-mar-above-10-odds",
+  "auto-7278008": "h100-gpu-rental-price-2027-jan-above-2-6-odds",
+  "auto-7729422": "bitcoin-reach-50000-2026-dec-odds",
+  "auto-7957367": "bitcoin-reach-50000-2026-dec-21-27-odds",
+  "kalshi-kxbtcminy-27jan01-40000.00": "bitcoin-below-40000-2026-odds",
+  "kalshi-kxbtcy-27jan0100-b47500": "bitcoin-price-end-2026-45000-50000-odds",
+  "kalshi-kxcpiyoy-26dec-t3.3": "us-cpi-2026-dec-above-3-3-percent-odds",
+  "kalshi-kxethminy-27jan01-1250": "ethereum-below-1250-2026-odds",
+  "kalshi-kxfeddecision-27jan-h25": "fed-2027-jan-hike-25bp-odds",
+  "kalshi-kxgdp-27jan28-t1.5": "us-gdp-q4-2026-above-1-5-percent-odds",
+  "kalshi-kxhormuznorm-26mar17-b270601": "hormuz-strait-reopen-by-2027-jun-1-odds",
+  "kalshi-kxopenshare-26dec28-16.6": "openai-market-share-2026-dec-28-above-16-6-percent-odds",
+  "kalshi-kxspacexcount-26b-141": "spacex-launches-2026-above-141-odds",
+  "kalshi-kxtrumpout27-27-28": "trump-leave-office-before-2028-odds",
+  "kalshi-kxusairanagreement-27-27oct": "us-iran-nuclear-deal-by-2027-oct-odds"
+ }
+}

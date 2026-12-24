@@ -62,6 +62,15 @@ def slug_of_key(key: str) -> str:
     return s or "issue-0"
 
 
+def page_of_key(key: str) -> str:
+    """이슈 key → 지금 이슈 페이지 주소(코드형 key 는 검색어형 주소, scripts/issue_slugs.py)."""
+    try:
+        import issue_slugs  # 같은 scripts/ 폴더
+        return issue_slugs.slug_for_key(key) or slug_of_key(key)
+    except Exception:  # noqa: BLE001
+        return slug_of_key(key)
+
+
 def _is_stub_file(path: pathlib.Path) -> bool:
     try:
         return 'name="yp-redirect-target"' in path.read_text(encoding="utf-8", errors="replace")[:4000]
@@ -455,7 +464,7 @@ def build_questions(markets: dict, tally_: dict, period_start: date, period_end:
             "change_1w": it.get("change_1w"),
             "change_24h": it.get("change_24h"),
             "source": SL.tag(it.get("source")),
-            "url": f"/issues/{slug_of_key(key)}.html",
+            "url": f"/issues/{page_of_key(key)}.html",
         })
     order_rank = {"gap": 0, "similar": 1, "insufficient": 2}
     rows.sort(key=lambda r: (order_rank[r["verdict"]],
@@ -662,7 +671,7 @@ def low_box(rows: list[dict]) -> str:
 def movers_block(mv: dict) -> str:
     def row(x, up: bool):
         cls = "up" if up else "down"
-        href = "/issues/" + slug_of_key(x["key"]) + ".html"  # 3.11 호환: f-string 안에 같은 따옴표 금지
+        href = "/issues/" + page_of_key(x["key"]) + ".html"  # 3.11 호환: f-string 안에 같은 따옴표 금지
         return (f'<li>{issue_anchor(href, x["title"])}'
                 f'<span class="mv {cls}">{delta_txt(x["change_1w"])}</span>'
                 f'<span class="pv">{fmt(x["yes"])}</span></li>')
@@ -685,7 +694,7 @@ def rates_block(r: dict) -> str:
     if not r["items"]:
         return ""
     rows = "".join(
-        f'<tr><td class="q">{issue_anchor("/issues/" + slug_of_key(x["key"]) + ".html", x["title"])}</td>'
+        f'<tr><td class="q">{issue_anchor("/issues/" + page_of_key(x["key"]) + ".html", x["title"])}</td>'
         f'<td class="num">{fmt(x["yes"])}</td>'
         f'<td class="num">{delta_txt(x["change_1w"])}</td>'
         f'<td class="muted">{E(x["source"])}</td></tr>'

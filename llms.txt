@@ -24,7 +24,7 @@
   - 읽는 순서: `updated_at` → `headline_issues` → 필요한 항목만 `issues` 에서 찾기 → 상세 해설은 `article_url`/`issue_url`
 - `https://yecheukpan.kr/data/markets.json` — 전체 마켓 확률 데이터. 2시간마다 자동 갱신
   - 상위: `updated_at` (KST, ISO 8601), `updated_at_utc`, `source` ("해외 공개 예측 데이터"), `count`, `categories`, `featured`, `items`
-  - `items[]`: `key`(이슈 ID), `title`(한국어 제목), `question`(원문 질문), `source`(내부 구분자 — 화면에는 "해외 1분"·"해외 2시간"으로 표기), `yes`/`no`(확률 %), `change_24h`/`change_1w`/`change_1m`(퍼센트포인트), `volume_24h`, `volume_total`, `liquidity`(USD), `end_date`, `explain`(한국어 해설), `slug`(해외 시장 식별자 — 이슈 페이지 주소는 `key`를 소문자·하이픈으로 정리한 `/issues/{key}.html`이며 `api/today.json`의 `issue_path` 참고)
+  - `items[]`: `key`(이슈 ID), `title`(한국어 제목), `question`(원문 질문), `source`(내부 구분자 — 화면에는 "해외 1분"·"해외 2시간"으로 표기), `yes`/`no`(확률 %), `change_24h`/`change_1w`/`change_1m`(퍼센트포인트), `volume_24h`, `volume_total`, `liquidity`(USD), `end_date`, `explain`(한국어 해설), `slug`(해외 시장 식별자 — 이슈 페이지 주소가 아님), `page`(이슈 페이지 주소 `/issues/{page}.html` — `api/today.json`의 `issue_path`와 같음)
 - `https://yecheukpan.kr/data/articles.json` — 발행된 확률 리포트 목록 (제목·요약·slug·발행 시각)
 - `https://yecheukpan.kr/data/vote_tally.json` — 방문자 투표 집계 (yes/no 표 수)
 

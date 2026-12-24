@@ -45,6 +45,7 @@ except Exception:  # noqa: BLE001
 import issue_history  # noqa: E402  (data/issue_history.json — 이슈별 하루 한 점 확률 기록)
 import issue_families as FAM  # noqa: E402  (같은 주제 이슈 묶음 · 이슈별 고유 문장)
 import issue_depth as DEPTH  # noqa: E402  (대표 이슈·허브 정책과 심층 보강 문장)
+import issue_slugs  # noqa: E402  (코드형 key → 검색어형 주소 · 검색형 제목, 2026-12-24)
 DATA_PATH = ROOT / "data" / "markets.json"
 ISSUES_DIR = ROOT / "issues"
 OG_DIR = ROOT / "og"
@@ -180,12 +181,9 @@ def days_left(iso: str) -> str:
 
 
 def slug_of(item: dict) -> str:
-    """이슈 key → 파일명. app.js의 issueSlug()와 같은 규칙."""
-    raw = str(item.get("key") or "").strip().lower()
-    s = re.sub(r"[^a-z0-9]+", "-", raw).strip("-")
-    if not s:
-        s = "issue-" + str(item.get("mid") or "0")
-    return s
+    """이슈 → 파일명. 2026-12-24부터 코드형 key(kalshi-…, auto-…)는 검색어형 주소를 쓴다
+    (scripts/issue_slugs.py · data/issue_slugs.json). app.js 는 markets.json 의 "page" 값을 읽는다."""
+    return issue_slugs.slug_for(item)
 
 
 def pretty_title(t: str) -> str:
@@ -202,7 +200,7 @@ def pretty_title(t: str) -> str:
 # 같은 이슈의 새 주소(없으면 /issues/ 목록)로 넘기는 얇은 안내 페이지를 남긴다.
 STUB_TARGET_META = 'name="yp-redirect-target"'
 STUB_LABEL_META = 'name="yp-redirect-label"'
-MAX_REDIRECT_STUBS = 200
+MAX_REDIRECT_STUBS = 400   # 2026-12-24: 200 → 400 (코드형 주소 → 검색어형 주소 안내 페이지가 더해짐)
 
 
 def stub_target_of(doc: str) -> str | None:
@@ -763,7 +761,8 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
     og_url = f"{SITE}/og/{slug}.png?v={og_stamp or num1(yes)}"
     updated_day = (data.get("updated_at") or "")[:10]
 
-    page_title = f"{title} — 시장 확률 {num1(yes)}% | 예측판"
+    # 검색형 제목(2026-12-24) — '2027년 1월 FOMC 금리 인상 확률 87.5% | 예측판'
+    page_title = f"{issue_slugs.search_title(it) or title} {num1(yes)}% | 예측판"
     d24, d1w, d1m = it.get("change_24h"), it.get("change_1w"), it.get("change_1m")
     desc = (
         f"{title.rstrip('?').strip()}에 대해 시장 참여자들이 매긴 확률은 현재 {num1(yes)}%입니다. "
@@ -1297,19 +1296,63 @@ def group_change_summary(members: list) -> str:
     return " ".join(parts)
 
 
+# 주제 허브(group-*)에 거는 상시 해설(가이드) — 묶음에 맞는 글을 먼저, 나머지 가이드를 뒤에.
+FAMILY_GUIDES = {
+    "fed-rates": ("fomc-rate-hike-odds-guide",),
+    "us-macro": ("fomc-rate-hike-odds-guide", "prediction-question-wording-touch-close-range-guide"),
+    "coin-price": ("prediction-question-wording-touch-close-range-guide",),
+    "gpu-rental": ("prediction-question-wording-touch-close-range-guide",),
+}
+GUIDES_MAX = 4
+
+
+def group_guides(fid: str) -> str:
+    """묶음 허브의 '먼저 읽어 볼 해설' — 상시 색인 가이드(articles_lib.is_evergreen)만 건다."""
+    if articles_lib is None:
+        return ""
+    try:
+        guides = [a for a in articles_lib.articles() if articles_lib.is_evergreen(a)]
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! 가이드 목록 실패: {e}", file=sys.stderr)
+        return ""
+    if not guides:
+        return ""
+    first = FAMILY_GUIDES.get(fid, ())
+    guides.sort(key=lambda a: (first.index(a["slug"]) if a["slug"] in first else len(first),
+                               str(a.get("published") or "")))
+    rows = "\n".join(
+        f'        <li><a href="/articles/{E(a["slug"])}.html">'
+        f'<span class="ip-r-t">{E(a.get("title") or "")}</span>'
+        f'<span class="ip-r-v"><span class="art-tag">해설</span></span></a></li>'
+        for a in guides[:GUIDES_MAX])
+    return f"""      <section class="ip-sec" id="guides">
+        <h2>먼저 읽어 볼 해설</h2>
+        <ul class="ip-related">
+{rows}
+        </ul>
+        <p class="ip-small">확률을 읽는 기본 방법을 정리한 글입니다. 날짜가 지나도 그대로 쓸 수 있는 내용만 모았습니다.</p>
+      </section>"""
+
+
 def group_reports(members: list) -> str:
-    """주제 묶음에 걸린 확률 리포트(아티클) 역링크. 없으면 같은 분야 최신 글로 대신한다."""
+    """주제 묶음에 걸린 확률 리포트(아티클) 역링크 — 지금 색인 중인 글만(지난 시황은 빼고).
+    없으면 같은 분야 최신 글로 대신하고, 그것도 없으면 칸을 만들지 않는다."""
     keys = {str(m.get("key")) for m in members}
+    live = (articles_lib.is_indexable if articles_lib is not None else (lambda a: True))
     per: dict[str, dict] = {}
     for k in keys:
         for a in articles_by_issue().get(k) or []:
-            per[a["slug"]] = a
-    arts = sorted(per.values(), key=lambda a: str(a.get("published") or ""), reverse=True)[:4]
-    label = "이 묶음을 다룬 확률 리포트"
+            if live(a) and not articles_lib.is_evergreen(a):
+                per[a["slug"]] = a
+    cat0 = members[0].get("category") if members else ""
+    arts = sorted(per.values(), key=lambda a: (a.get("category") == cat0, str(a.get("published") or "")),
+                  reverse=True)[:4]
+    label = "이 묶음을 다룬 최근 확률 리포트"
     if not arts and articles_lib is not None:
         cat = members[0].get("category") if members else ""
-        arts = [a for a in articles_lib.articles() if a.get("category") == cat][:3]
-        label = "같은 분야 최신 확률 리포트"
+        arts = [a for a in articles_lib.articles()
+                if a.get("category") == cat and live(a) and not articles_lib.is_evergreen(a)][:3]
+        label = "같은 분야 최근 확률 리포트"
     if not arts:
         return ""
     rows = "\n".join(
@@ -1332,9 +1375,9 @@ def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
     _, name, page_h1, intro = FAM.FAMILY_BY_ID[fid]
     slug = FAM.group_slug(fid)
     canonical = f"{SITE}/issues/{slug}.html"
-    page_title = f"{page_h1} — 시장 확률 {len(members)}개 | 예측판"
-    desc = (f"{name} 관련 시장 확률 질문 {len(members)}개를 한 표로 모았습니다. "
-            "기준선·마감·판정 방식별 YES 확률과 24시간 변동을 비교합니다.")
+    page_title = f"{name} 확률 — 지금 열린 질문 {len(members)}개 모아보기 | 예측판"
+    desc = (f"{name} 관련 시장 확률 질문 {len(members)}개를 한 곳에 모은 주제 허브입니다. "
+            "질문별 YES 확률·마감·판정 방식과 확률을 읽는 해설을 함께 정리했습니다.")
     today = str(data.get("updated_at") or "")[:10]
     updated_day = today or "—"
     ms = sorted(members, key=lambda m: -(float(m.get("yes") or 0)))
@@ -1346,7 +1389,6 @@ def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
             f'<td>{num1(m.get("yes"))}%</td><td>{E(delta_txt(m.get("change_24h")))}</td>'
             f'<td>{E(group_end(m.get("end_date", ""), today))}</td><td>{E(kl or "—")}</td>'
             f'<td>{E(SL.tag(source_of(m)))}</td></tr>')
-    obs = "".join(f"<li>{E(x)}</li>" for x in group_observations(members, today))
     kinds = []
     for kl in dict.fromkeys(FAM.question_kind(m)[0] for m in members):
         if kl:
@@ -1373,7 +1415,9 @@ def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
              "name": pretty_title(m.get("title", ""))} for i, m in enumerate(ms)]},
     }
     guide_txt = DEPTH.family_guide(fid)
-    change_txt = group_change_summary(members)
+    # 2026-12-24 허브 개편: 숫자를 다시 문장으로 늘어놓던 '읽히는 것'·'최근 확률 변화' 칸은 빼고
+    # (표와 같은 내용), 소개 한 문단 → 질문 목록 → 해설 링크 → 판정 방식 → 읽는 법 순서로 둔다.
+    guides_sec = group_guides(fid)
     reports_sec = group_reports(members)
     body = f"""
 <main class="wrap">
@@ -1394,8 +1438,8 @@ def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
 
       <p>{E(intro)}</p>
 
-      <section class="ip-sec">
-        <h2>질문별 확률 한눈에 보기</h2>
+      <section class="ip-sec" id="questions">
+        <h2>지금 열려 있는 질문 {len(members)}개</h2>
         <div class="ref-wrap">
         <table class="ip-hist ip-group">
           <caption>{E(name)} 질문 — YES 확률 높은 순</caption>
@@ -1407,10 +1451,7 @@ def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
           같은 질문을 두 출처가 따로 집계하면 두 줄 모두 같은 이슈 페이지로 연결됩니다.</p>
       </section>
 
-      <section class="ip-sec">
-        <h2>이 묶음에서 읽히는 것</h2>
-        <ul class="ip-list">{obs}</ul>
-      </section>
+{guides_sec}
 
       <section class="ip-sec">
         <h2>{kinds_h2}</h2>
@@ -1422,13 +1463,6 @@ def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
         <h2>이 묶음을 읽는 법</h2>
         <p>{E(guide_txt)}</p>
         <p>{E(DEPTH.family_background(fid))}</p>
-      </section>
-
-      <section class="ip-sec" id="recent">
-        <h2>이 묶음의 최근 확률 변화</h2>
-        <p>{E(change_txt)}</p>
-        <p class="ip-small">숫자는 데이터 기준 시각의 저장값이며 하루에도 여러 번 바뀔 수 있습니다. 각 질문의 상세 기록은
-          질문 이름을 눌러 확인하세요.</p>
       </section>
 
 {reports_sec}
@@ -2034,16 +2068,11 @@ def main() -> int:
     items.sort(key=lambda x: (order.get(x.get("category"), 9), x.get("rank", 90),
                               -(float(x.get("volume_24h") or 0))))
 
-    # slug 충돌 방지
-    slug_map, used = {}, set()
-    for it in items:
-        s = slug_of(it)
-        base, n = s, 2
-        while s in used:
-            s = f"{base}-{n}"
-            n += 1
-        used.add(s)
-        slug_map[it["key"]] = s
+    # 이슈 주소 — 코드형 key 는 검색어형 주소(한 번 정하면 data/issue_slugs.json 에 고정), 충돌 시 -2 …
+    slug_map, slug_rec = issue_slugs.assign(items)
+    # 옛 주소(코드형) 파일 → 새 주소. 아래 '사라진 이슈 페이지 정리'가 안내 페이지로 바꿀 때 쓴다.
+    legacy_to_new = {f"{issue_slugs.legacy_slug(k)}.html": f"{s}.html"
+                     for k, s in slug_map.items() if issue_slugs.legacy_slug(k) != s}
 
     # 같은 질문, 다른 출처 — 따라가는 쪽 이슈는 대표 이슈 페이지로 합친다(FAM.SAME_QUESTION).
     #   link_map : 링크용 주소표(따라가는 쪽 key → 대표 이슈 주소). 페이지 파일 이름은 slug_map 을 쓴다.
@@ -2051,6 +2080,10 @@ def main() -> int:
     link_map = dict(slug_map)
     for dup, primary in dup_of.items():
         link_map[dup] = slug_map[primary]
+        # 합친 이슈의 옛 주소는 대표 이슈로 바로 넘긴다(안내 페이지를 두 번 거치지 않게)
+        old = f"{issue_slugs.legacy_slug(dup)}.html"
+        if old in legacy_to_new:
+            legacy_to_new[old] = f"{slug_map[primary]}.html"
     twins_of: dict[str, list] = {}
     for dup, primary in dup_of.items():
         twins_of.setdefault(primary, []).append(next(x for x in items if x["key"] == dup))
@@ -2117,6 +2150,7 @@ def main() -> int:
         return 0
 
     issue_history.save(hist)
+    issue_slugs.save_map(slug_rec)
     ISSUES_DIR.mkdir(parents=True, exist_ok=True)
     for name, html_doc in pages.items():
         (ISSUES_DIR / name).write_text(html_doc, encoding="utf-8")
@@ -2132,7 +2166,12 @@ def main() -> int:
     stubs: list[pathlib.Path] = []
     removed = 0
 
-    def stub_target(label: str, prev: str | None) -> str:
+    def stub_target(label: str, prev: str | None, name: str = "") -> str:
+        # 코드형 옛 주소 → 검색어형 새 주소(제목이 바뀌어도 정확히 넘긴다)
+        if name in legacy_to_new and legacy_to_new[name] in pages:
+            return legacy_to_new[name]
+        if prev and prev in legacy_to_new and legacy_to_new[prev] in pages:
+            return legacy_to_new[prev]      # 예전 안내 페이지가 가리키던 코드형 주소도 새 주소로
         t = by_title.get(pretty_title(label))
         if t and f"{t}.html" in pages:
             return f"{t}.html"
@@ -2150,7 +2189,7 @@ def main() -> int:
         prev = stub_target_of(doc)
         raw_label = stub_label_of(doc) if prev is not None else issue_title_of(doc)
         label = clean_stub_label(raw_label)
-        target = stub_target(label, prev)
+        target = stub_target(label, prev, p.name)
         # 제목을 아예 못 읽은 빈 페이지만 지운다. 제목이 있던 페이지는 라벨을 다듬지
         # 못했더라도(영문 → '') 구 주소가 404 되지 않도록 안내 페이지로 남긴다.
         if not label and not raw_label and prev is None:
@@ -2162,7 +2201,9 @@ def main() -> int:
 
     # 쌓인 안내 페이지는 최대 개수까지만 남긴다(오래된 것부터 정리).
     if len(stubs) > MAX_REDIRECT_STUBS:
-        stubs.sort(key=lambda x: x.stat().st_mtime)
+        # 매 실행마다 모든 안내 페이지를 다시 쓰므로 수정 시각은 사실상 이름순이다.
+        # 주소를 옮긴 이슈(코드형 → 검색어형)의 옛 주소 안내 페이지는 맨 나중에 지운다.
+        stubs.sort(key=lambda x: (x.name in legacy_to_new, x.stat().st_mtime))
         cut = len(stubs) - MAX_REDIRECT_STUBS
         for p in stubs[:cut]:
             p.unlink()

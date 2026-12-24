@@ -594,7 +594,8 @@ def render_article(a: dict, doc: dict, others: dict, idx: dict, og_url: str,
         published=str(a.get("published") or ""),
         jsonld=[ld_article],
         # 하루 시황 기록은 개별 페이지를 색인하지 않고 주간 묶음 페이지를 색인한다(articles_lib.is_daily).
-        robots=("noindex,follow" if daily else "index,follow,max-image-preview:large"),
+        # 지난 날짜형 시황 글도 noindex,follow(articles_lib.is_indexable — 2026-12-24).
+        robots=robots_of(a),
     ) + header("articles") + f"""
 <main class="wrap">
   <nav class="ip-crumb" aria-label="페이지 위치">
@@ -1155,11 +1156,79 @@ def sync_sitemap() -> None:
         print(f"  ! sitemap 갱신 실패(코드 {r.returncode})", file=sys.stderr)
 
 
+INDEX_ROBOTS = "index,follow,max-image-preview:large"
+NOINDEX_ROBOTS = "noindex,follow"
+ROBOTS_META_RE = re.compile(r'<meta name="robots" content="[^"]*">')
+
+
+def robots_of(a: dict) -> str:
+    return INDEX_ROBOTS if articles_lib.is_indexable(a) else NOINDEX_ROBOTS
+
+
+def _final_issue_slug(slug: str) -> str:
+    """새 주소가 다시 안내 페이지(같은 질문을 합친 경우)면 최종 페이지 주소로."""
+    p = ROOT / "issues" / f"{slug}.html"
+    try:
+        m = re.search(r'<meta name="yp-redirect-target" content="([^"]+)\.html"',
+                      p.read_text(encoding="utf-8", errors="replace")[:4000])
+    except OSError:
+        return slug
+    return m.group(1) if m else slug
+
+
+def sync_robots(dry_run: bool = False) -> int:
+    """이미 만들어진 articles/*.html 의 robots 메타와 옮긴 이슈 링크만 지금 규칙에 맞춘다.
+    바꾼 파일 수를 돌려준다.
+
+    2시간 갱신(fetch_markets.py)이 부른다. 페이지를 통째로 다시 만들지 않으므로 본문은 그대로고,
+    사건 날짜가 지난 시황 글과 지난주 묶음이 자동으로 noindex,follow 로 바뀐다(sitemap 은
+    build_issue_pages.py 가 같은 규칙으로 다시 쓴다).
+    """
+    items = articles_lib.articles()
+    want = {f"{a['slug']}.html": robots_of(a) for a in items}
+    for w in articles_lib.daily_weeks(items):
+        want[f"{articles_lib.digest_slug(w['id'])}.html"] = INDEX_ROBOTS if w["indexable"] else NOINDEX_ROBOTS
+    # 코드형 이슈 옛 주소 → 검색어형 새 주소(scripts/issue_slugs.py). 옛 주소도 안내 페이지로
+    # 넘어가지만, 내부 링크는 처음부터 새 주소를 가리키게 고친다.
+    moved = {}
+    try:
+        import issue_slugs  # 같은 scripts/ 폴더
+        for k, v in issue_slugs.load_map().items():
+            old = issue_slugs.legacy_slug(k)
+            if old and old != v:
+                moved[old] = _final_issue_slug(v)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  ! 이슈 주소 기록을 못 읽어 링크는 그대로 둡니다: {exc}", file=sys.stderr)
+    link_re = (re.compile(r"(/issues/)(" + "|".join(re.escape(o) for o in sorted(moved, key=len, reverse=True))
+                          + r")(\.html)") if moved else None)
+    changed = 0
+    for p in sorted(articles_lib.ARTICLES_DIR.glob("*.html")):
+        doc = p.read_text(encoding="utf-8")
+        new = doc
+        robots = want.get(p.name)
+        if robots:
+            new = ROBOTS_META_RE.sub(f'<meta name="robots" content="{robots}">', new, count=1)
+        if link_re is not None:
+            new = link_re.sub(lambda m: m.group(1) + moved[m.group(2)] + m.group(3), new)
+        if new != doc:
+            changed += 1
+            if not dry_run:
+                p.write_text(new, encoding="utf-8")
+    return changed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="파일을 쓰지 않고 결과만 확인")
+    ap.add_argument("--sync-robots", action="store_true",
+                    help="페이지는 그대로 두고 robots 메타·옮긴 이슈 링크만 맞춘다(2시간 갱신용)")
     ap.add_argument("--no-sitemap", action="store_true", help="sitemap.xml 갱신 생략")
     args = ap.parse_args()
+
+    if args.sync_robots:
+        n = sync_robots(args.dry_run)
+        print(f"  · robots 메타 {n}개 {'바꿀 예정' if args.dry_run else '바꿈'}")
+        return 0
 
     doc = articles_lib.load()
     items = articles_lib.articles()
@@ -1198,7 +1267,8 @@ def main() -> int:
     pages["index.html"] = render_index(items, doc, idx, weeks)
 
     n_daily = sum(1 for a in items if articles_lib.is_daily(a))
-    print(f"아티클 {len(items)}편(하루 시황 기록 {n_daily}편 noindex · 주간 묶음 {len(weeks)}개) "
+    n_old = sum(1 for a in items if not articles_lib.is_daily(a) and not articles_lib.is_indexable(a))
+    print(f"아티클 {len(items)}편(하루 시황 기록 {n_daily}편 · 지난 시황 {n_old}편 noindex · 주간 묶음 {len(weeks)}개) "
           f"→ 페이지 {len(pages)}개 ({today})")
     for a in items:
         body = re.sub(r"<[^>]+>", "", a.get("lead", "") + "".join(s.get("html", "") for s in a.get("sections") or []))
