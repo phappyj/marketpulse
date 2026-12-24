@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Thu, 24 Dec 2026 22:35:38 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 23:46:41 +0900</lastBuildDate>
     <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -48,6 +48,34 @@
       <category>코스피 장중</category>
       <category>삼성전자 182700</category>
       <category>SK하이닉스 1178000</category>
+    </item>
+    <item>
+      <title>비트코인 옵션 만기일 — 데리빗 08:00 UTC(한국시간 17:00), 맥스페인·풋/콜 비율 읽는 법</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-options-expiry-deribit-max-pain-put-call-ratio-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-options-expiry-deribit-max-pain-put-call-ratio-guide.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>비트코인 옵션은 매월 마지막 금요일 08:00 UTC(한국시간 17:00)에 데리빗에서 만기됩니다. 12월 25일 만기는 데리빗·OKX·바이비트를 합쳐 약 116억 4,000만 달러입니다. 맥스페인·풋/콜 비율·내재변동성을 읽는 법과 만기 전후 가격이 흔들리는 이유를 2026년 12월 24일 수치로 정리했습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 옵션 만기</category>
+      <category>데리빗 옵션 만기</category>
+      <category>비트코인 옵션 만기 시간</category>
+      <category>비트코인 맥스페인</category>
+      <category>풋콜 비율</category>
+      <category>비트코인 옵션 만기일</category>
+    </item>
+    <item>
+      <title>비트코인 48,288달러 — 성탄 전야 48,764달러 터치, 연내 $50,000 도달 64.5%(▲19.0p)·$40,000 아래 6.0%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-48288-december-24-2026-48764-christmas-eve-50000-odds-645-40000-odds-60.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-48288-december-24-2026-48764-christmas-eve-50000-odds-645-40000-odds-60.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 24일 밤 11시 37분(한국시간) 비트코인은 48,288달러입니다. 유가 하락과 양자 우려 완화, 기술주 반등에 성탄 전야 48,764달러까지 올랐습니다. 해외 공개 예측 데이터에서 &#x27;12월까지 50,000달러 도달&#x27; 확률은 64.5%로 오전(45.5%)보다 19.0%포인트 올랐고 &#x27;연내 40,000달러 아래&#x27;는 6.0%입니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 48288</category>
+      <category>비트코인 12월 24일</category>
+      <category>비트코인 크리스마스 이브</category>
+      <category>비트코인 4만8천달러</category>
+      <category>비트코인 5만달러</category>
+      <category>연내 50000달러 도달</category>
     </item>
     <item>
       <title>비트코인 47,173달러 — 4만 6천 달러 지지 뒤 반등, 연내 $40,000 아래 10.5%·1월 인상 87.5%</title>
