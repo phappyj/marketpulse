@@ -1018,7 +1018,9 @@ KALSHI_SERIES = [
     ),
     dict(
         ticker="KXSPACEXCOUNT", cat="ai", pick="ladder",
-        title=lambda ev, mk: f"스페이스X 올해 발사 횟수, {k_above(mk.get('yes_sub_title') or '')}회 이상?",
+        # Kalshi 원문 'Above N'은 규칙상 'more than N'(N회 초과 = N+1회 이상)이다.
+        # 라벨을 'N회 이상'으로 쓰면 1회 어긋나므로 'N회 초과?'로 표기한다(2026-12-24 67회차 점검).
+        title=lambda ev, mk: f"스페이스X 올해 발사 횟수, {k_above(mk.get('yes_sub_title') or '')}회 초과?",
         explain=("스페이스X가 올해 몇 번 발사할지를 묻는 마켓입니다. 발사 횟수는 위성 인터넷·우주 수송 사업의 "
                  "진행 속도를 보여 주는 지표입니다."),
         watch=("누적 발사 횟수가 임계값에 가까워질수록 확률이 0 또는 100으로 빠르게 수렴합니다."),
