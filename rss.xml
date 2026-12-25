@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Fri, 25 Dec 2026 22:35:24 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 23:39:37 +0900</lastBuildDate>
     <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -48,6 +48,34 @@
       <category>대중 반도체 규제</category>
       <category>엔비디아 블랙웰 수출</category>
       <category>H200 중국 수출</category>
+    </item>
+    <item>
+      <title>비트코인 숏 스퀴즈란? 강제 청산·펀딩비·미결제약정 읽는 법 — 12월 25일 청산 4.6억 달러 사례</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-short-squeeze-liquidation-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-short-squeeze-liquidation-guide.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <description>숏 스퀴즈는 숏 포지션의 강제 청산이 연쇄 매수로 이어지며 가격을 밀어올리는 현상입니다. 12월 25일 비트코인이 장중 5만 달러를 넘을 때 24시간 청산 4억 6,000만 달러 중 74%가 숏이었습니다. 숏 스퀴즈의 원리와 펀딩비·미결제약정·롱숏 비율·청산 데이터를 읽는 법, 흔한 오해를 정리했습니다.</description>
+      <category>코인·금융</category>
+      <category>숏 스퀴즈</category>
+      <category>비트코인 숏 스퀴즈</category>
+      <category>강제 청산</category>
+      <category>청산 데이터</category>
+      <category>펀딩비</category>
+      <category>미결제약정</category>
+    </item>
+    <item>
+      <title>비트코인 50,710달러 — 만기 15분 전 5만 달러 돌파, 정산가 49,697달러·12월 $52,500 40.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-50710-december-25-2026-50000-breakout-settlement-49697-52500-odds-405.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-50710-december-25-2026-50000-breakout-settlement-49697-52500-odds-405.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 25일 밤 비트코인은 장중 50,710달러까지 올라 12월 10일 이후 처음 5만 달러를 넘었습니다. 데리빗 옵션 만기 정산가는 49,697달러로 5만 달러를 303달러 밑돌았고, 현재는 49,458달러입니다. 해외 공개 예측 데이터에서 &#x27;12월 50,000달러 도달&#x27;은 YES로 해소됐고, 다음 문턱인 &#x27;12월 $52,500 도달&#x27;은 40.5%, &#x27;2027년 1월 1일 $50,000~$55,000&#x27;은 39.1%입니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 5만 달러</category>
+      <category>비트코인 50710</category>
+      <category>비트코인 12월 25일</category>
+      <category>성탄절 비트코인</category>
+      <category>비트코인 옵션 만기 정산가</category>
+      <category>데리빗 정산가 49697</category>
     </item>
     <item>
       <title>비트코인 49,587달러 — 성탄절 아침 49,975달러 터치, 연내 $50,000 도달 85.9%(▲21.4p)·오늘 17시 옵션 만기</title>

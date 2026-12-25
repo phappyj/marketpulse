@@ -8,7 +8,6 @@
   <url><loc>https://yecheukpan.kr/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://yecheukpan.kr/disclaimer.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://yecheukpan.kr/issues/fed-jan-hike.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://yecheukpan.kr/issues/crude-ath.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yecheukpan.kr/issues/fed-hike-hike-hike.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yecheukpan.kr/issues/fed-cuts-2026-zero.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yecheukpan.kr/issues/us-cpi-2026-dec-above-3-3-percent-odds.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
@@ -17,6 +16,7 @@
   <url><loc>https://yecheukpan.kr/issues/bitcoin-below-40000-2026-odds.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yecheukpan.kr/issues/ethereum-below-1250-2026-odds.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yecheukpan.kr/issues/best-model-google-dec.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://yecheukpan.kr/issues/openai-market-share-2026-dec-28-above-16-6-percent-odds.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yecheukpan.kr/issues/israel-iran-ceasefire.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yecheukpan.kr/issues/lepen-france.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://yecheukpan.kr/issues/spacex-ipo.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.8</priority></url>
@@ -32,6 +32,7 @@
   <url><loc>https://yecheukpan.kr/issues/group-elections.html</loc><lastmod>2026-12-25</lastmod><changefreq>hourly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yecheukpan.kr/articles/</loc><lastmod>2026-12-25</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yecheukpan.kr/articles/us-chip-export-control-modernization-act-s6088-blackwell-h200-korea-semiconductor.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://yecheukpan.kr/articles/bitcoin-short-squeeze-liquidation-guide.html</loc><lastmod>2026-12-25</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yecheukpan.kr/articles/us-china-trade-truce-six-month-extension-kospi-5250-samsung-sk-hynix.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yecheukpan.kr/articles/bitcoin-options-expiry-deribit-max-pain-put-call-ratio-guide.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://yecheukpan.kr/articles/us-november-pce-core-34-three-year-high-january-hike-odds-865-kospi-5223-foreigners-return.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
