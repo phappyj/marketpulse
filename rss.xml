@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Fri, 25 Dec 2026 10:35:25 +0900</lastBuildDate>
-    <pubDate>Thu, 24 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Fri, 25 Dec 2026 11:12:39 +0900</lastBuildDate>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -34,6 +34,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>미국 반도체 수출통제 현대화법(S.6088) — &#x27;제한&#x27; 블랙웰·&#x27;커버드&#x27; H200, 1월 1일 서명 시한과 한국 반도체</title>
+      <link>https://yecheukpan.kr/articles/us-chip-export-control-modernization-act-s6088-blackwell-h200-korea-semiconductor.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/us-chip-export-control-modernization-act-s6088-blackwell-h200-korea-semiconductor.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <description>미국 의회가 12월 20~21일 만장일치로 통과시킨 반도체 수출통제 현대화법(S.6088)은 엔비디아 블랙웰 같은 &#x27;제한&#x27; 칩의 대중 수출을 막고 H200 등 &#x27;커버드&#x27; 칩은 의회 통보 뒤 허가하도록 합니다. 트럼프 대통령은 거부권 없이 서명하겠다고 했고 서명 시한은 1월 1일입니다. 법안 구조와 한국 반도체·코스피에 미치는 경로를 정리했습니다.</description>
+      <category>AI·테크</category>
+      <category>반도체 수출통제법</category>
+      <category>S.6088</category>
+      <category>수출통제 현대화법</category>
+      <category>대중 반도체 규제</category>
+      <category>엔비디아 블랙웰 수출</category>
+      <category>H200 중국 수출</category>
+    </item>
+    <item>
+      <title>비트코인 49,587달러 — 성탄절 아침 49,975달러 터치, 연내 $50,000 도달 85.9%(▲21.4p)·오늘 17시 옵션 만기</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-49587-december-25-2026-49975-christmas-50000-odds-859-deribit-options-expiry.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-49587-december-25-2026-49975-christmas-50000-odds-859-deribit-options-expiry.html</guid>
+      <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 25일(금) 오전 11시 7분(한국시간) 비트코인은 49,587달러입니다. 성탄절 새벽 24시간 고가 49,974.9달러로 5만 달러까지 25달러를 남긴 뒤 숨을 고르고 있습니다. 해외 공개 예측 데이터에서 &#x27;12월까지 50,000달러 도달&#x27; 확률은 85.9%로 어젯밤(64.5%)보다 21.4%포인트 올랐습니다. 오늘 17시 데리비트 옵션 약 110억 달러가 만기되고, &#x27;연내 40,000달러 아래&#x27; 확률은 3.5%입니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 49587</category>
+      <category>비트코인 12월 25일</category>
+      <category>성탄절 비트코인</category>
+      <category>비트코인 5만달러</category>
+      <category>비트코인 49975</category>
+      <category>연내 50000달러 도달</category>
     </item>
     <item>
       <title>미·중 무역휴전 6개월 연장 — 코스피 5,250선, 반도체 랠리에 기관 순매수</title>
