@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H200 GPU 임대료 급락 이유 — Ornn 임대 지수(OCPI) 읽는 법과 엔비디아·SK하이닉스·삼성전자 영향 | 예측판</title>
+<meta name="description" content="H200 GPU 임대 시세가 12월 한 달에 30% 넘게 빠졌습니다. Ornn GPU 임대 가격 지수(OCPI)가 무엇을 재고 어떻게 계산되는지, &#x27;H200 12월 평균 5.50달러 이상&#x27; 확률이 5.3%까지 내려간 이유, AI 반도체와 국내 반도체주에 남기는 의미를 정리했습니다.">
+<meta name="keywords" content="GPU 임대 시세, H200 GPU 임대료, H200 가격, H200 임대 지수, Ornn GPU 지수, OCPI-H200, B200 임대 가격, AI 컴퓨트 가격, GPU 렌탈 가격, 엔비디아 H200, SK하이닉스 HBM, 삼성전자 HBM">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="예측판 운영자">
+<meta name="theme-color" content="#F3F5F8">
+<meta name="google-site-verification" content="ThA5brScxksH1QMuJqSvX_Ec9ifUwkPqka6uS9mI-PQ" />
+<meta name="naver-site-verification" content="cc59fdda09927e7f07209eee2b067ef3844a3022" />
+<link rel="canonical" href="https://yecheukpan.kr/articles/gpu-rental-price-index-h200-b200-ornn-ocpi-guide.html">
+<link rel="alternate" type="application/rss+xml" title="예측판 확률 리포트" href="https://yecheukpan.kr/rss.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="예측판 YECHEUKPAN">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="H200 GPU 임대료 급락 이유 — Ornn 임대 지수(OCPI) 읽는 법과 엔비디아·SK하이닉스·삼성전자 영향 | 예측판">
+<meta property="og:description" content="H200 GPU 임대 시세가 12월 한 달에 30% 넘게 빠졌습니다. Ornn GPU 임대 가격 지수(OCPI)가 무엇을 재고 어떻게 계산되는지, &#x27;H200 12월 평균 5.50달러 이상&#x27; 확률이 5.3%까지 내려간 이유, AI 반도체와 국내 반도체주에 남기는 의미를 정리했습니다.">
+<meta property="og:url" content="https://yecheukpan.kr/articles/gpu-rental-price-index-h200-b200-ornn-ocpi-guide.html">
+<meta property="og:image" content="https://yecheukpan.kr/og/art-gpu-rental-price-index-h200-b200-ornn-ocpi-guide.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="H200 GPU 임대료 급락 이유 — Ornn 임대 지수(OCPI) 읽는 법과 엔비디아·SK하이닉스·삼성전자 영향 | 예측판">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yecheukpan.kr/og/art-gpu-rental-price-index-h200-b200-ornn-ocpi-guide.png">
+<meta property="article:published_time" content="2026-12-26T09:00:00+09:00">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css?v=20261207w2">
+<link rel="stylesheet" href="/assets/articles.css?v=20261219b">
+<link rel="stylesheet" href="/assets/share.css?v=20261207sh1">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3318185141094112" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D0QGKN71ZE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-D0QGKN71ZE');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://yecheukpan.kr/articles/gpu-rental-price-index-h200-b200-ornn-ocpi-guide.html#article",
+      "headline": "H200·B200 GPU 임대 시세 급락 — Ornn 지수(OCPI) 읽는 법과 엔비디아·SK하이닉스 영향",
+      "description": "H200 GPU 임대 시세가 12월 한 달에 30% 넘게 빠졌습니다. Ornn GPU 임대 가격 지수(OCPI)가 무엇을 재고 어떻게 계산되는지, 'H200 12월 평균 5.50달러 이상' 확률이 5.3%까지 내려간 이유, AI 반도체와 국내 반도체주에 남기는 의미를 정리했습니다.",
+      "datePublished": "2026-12-26T09:00:00+09:00",
+      "dateModified": "2026-12-26T09:00:00+09:00",
+      "inLanguage": "ko-KR",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://yecheukpan.kr/articles/gpu-rental-price-index-h200-b200-ornn-ocpi-guide.html"
+      },
+      "isAccessibleForFree": true,
+      "articleSection": "AI·테크",
+      "keywords": "GPU 임대 시세, H200 GPU 임대료, H200 가격, H200 임대 지수, Ornn GPU 지수, OCPI-H200, B200 임대 가격, AI 컴퓨트 가격, GPU 렌탈 가격, 엔비디아 H200, SK하이닉스 HBM, 삼성전자 HBM",
+      "image": "https://yecheukpan.kr/og/art-gpu-rental-price-index-h200-b200-ornn-ocpi-guide.png",
+      "author": {
+        "@type": "Person",
+        "name": "예측판 운영자",
+        "url": "https://yecheukpan.kr/about.html"
+      },
+      "editor": {
+        "@type": "Person",
+        "name": "예측판 운영자",
+        "url": "https://yecheukpan.kr/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "YECHEUKPAN",
+        "url": "https://yecheukpan.kr/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "예측판",
+          "item": "https://yecheukpan.kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "확률 리포트",
+          "item": "https://yecheukpan.kr/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "H200·B200 GPU 임대 시세 급락 — Ornn 지수(OCPI) 읽는 법과 엔비디아·SK하이닉스 영향",
+          "item": "https://yecheukpan.kr/articles/gpu-rental-price-index-h200-b200-ornn-ocpi-guide.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://yecheukpan.kr/articles/gpu-rental-price-index-h200-b200-ornn-ocpi-guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ornn GPU 임대 지수(OCPI)란 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "클라우드 사업자가 실제로 체결한 GPU 임대 거래 가격을 거래량으로 가중해 매일 정산하는 지수입니다. 호가·정가가 아닌 거래 가격을 쓰고, 극단값을 눌러 계산합니다. H200·B200·B300·H100 등 모델별 지수가 공개됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "H200 임대료가 왜 떨어졌나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "11월 19일 미국 수출 규정으로 중국 고객용 해외 데이터센터 물량이 임대 시장에 풀렸다는 분석, 일부 네오클라우드의 가동 축소 보도, 장기 임대 계약 재협상 보도가 거론됩니다. 모두 업계 분석·보도이며 단일 원인으로 단정되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "'H200 12월 평균 5.50달러 이상' 확률은 어떻게 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "지수는 12월 1~25일 평균 5.60달러입니다. 31일 평균이 5.50달러를 넘으려면 남은 6일 평균이 5.08달러를 넘어야 합니다. 최근 6일 평균이 4.84달러였기 때문에 예측 데이터의 확률은 5.3%까지 내려왔습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 지표가 국내 반도체주에 어떤 의미인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HBM을 포함한 AI 메모리 수요 기대에 간접적으로 영향을 줍니다. 다만 임대 가격은 세대 교체나 일시적 공급 과잉으로도 움직이고, 주가를 직접 결정하지는 않습니다. 투자 권유가 아닙니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap hd-top">
+    <a class="logo" href="/" aria-label="예측판 홈">
+      <span class="logo-mark" aria-hidden="true">예</span>
+      <span class="logo-txt"><b>예측판</b><i>YECHEUKPAN</i></span>
+    </a>
+    <nav class="hd-tabs" aria-label="예측판 메뉴">
+      <a class="tab" href="/#/live">오늘의 확률</a>
+      <a class="tab" href="/articles/" aria-current="page">확률 리포트</a>
+      <a class="tab" href="/#/talk">자유 수다방</a>
+      <a class="tab" href="/#/guide">이슈 해설</a>
+    </nav>
+    <div class="hd-right">
+      <a class="btn sm" href="/issues/">이슈 전체</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="ip-crumb" aria-label="페이지 위치">
+    <a href="/">예측판 홈</a><span aria-hidden="true">›</span><a href="/articles/">확률 리포트</a>
+    <span aria-hidden="true">›</span><em>AI·테크</em>
+  </nav>
+
+  <article class="page ip-page art-page">
+    <div class="page-in">
+
+      <header class="ip-head">
+        <span class="ctag ai">🤖 AI·테크</span>
+        <span class="art-tag">심층 가이드</span>
+        <h1>H200·B200 GPU 임대 시세 급락 — Ornn 지수(OCPI) 읽는 법과 엔비디아·SK하이닉스 영향</h1>
+        <p class="art-dek">GPU 임대 가격은 AI 데이터센터 원가를 가장 빠르게 보여 주는 숫자다. Ornn이 매일 정산하는 H200 지수는 12월 25일 4.57달러로 한 달 새 31.7% 내렸다. &#x27;H200 12월 평균 5.50달러 이상&#x27; 확률이 5.3%까지 내려앉은 배경과 이 지표를 읽는 법을 정리한다.</p>
+        <p class="ip-meta-line">
+          <span>작성 <b>예측판 운영자</b></span>
+          <span>발행 <b>2026-12-26</b></span>
+          <span>최종 수정 <b>2026-12-26</b></span>
+          <span>데이터 기준 <b>2026-12-26 23:44 (KST)</b></span>
+          <span>읽기 약 <b>3분</b></span>
+          <span>출처 <b>Ornn Compute Price Index 공개 데이터(시세·지표), 해외 공개 예측 데이터(확률)</b></span>
+        </p>
+      </header>
+
+
+
+      <div class="sh-bar" data-share-bar data-share-kind="article" data-share-id="gpu-rental-price-index-h200-b200-ornn-ocpi-guide"
+           data-share-title="H200·B200 GPU 임대 시세 급락 — Ornn 지수(OCPI) 읽는 법과 엔비디아·SK하이닉스 영향" data-share-text="GPU 임대 가격은 AI 데이터센터 원가를 가장 빠르게 보여 주는 숫자다. Ornn이 매일 정산하는 H200 지수는 12월 25일 4.57달러로 한 달 새 31.7% 내렸다. &#x27;H200 12월 평균 5.50달러 이상&#x27; 확률이 5.3%까지 내려앉은 배경과 이 지표를 읽는 법을 정리한다." data-share-url="https://yecheukpan.kr/articles/gpu-rental-price-index-h200-b200-ornn-ocpi-guide.html"
+           role="group" aria-label="이 리포트 퍼가기">
+        <span class="sh-lb">이 리포트 퍼가기</span>
+        <button class="btn primary sm" type="button" data-share="summary">톡방에 요약+링크 복사</button>
+        <button class="btn sm" type="button" data-share="link">링크 복사</button>
+        <button class="btn sm" type="button" data-share="native">공유하기</button>
+        <button class="btn sm" type="button" data-share="x">X에 공유</button>
+      </div>
+
+      <div class="art-flash">
+        <div>
+          <span class="art-flash-lb">Ornn H200 임대 지수(OCPI-H200) 2026년 12월 25일 정산값 — 한 달 −31.7%</span>
+          <div class="art-flash-num">$4.57</div>
+          <p class="art-flash-src">출처 Ornn Compute Price Index 공개 데이터 · 2026-12-26 확인 · 데이터 기준 2026-12-26 23:44 (KST)</p>
+        </div>
+        <div class="art-flash-side">
+          <p>숫자는 시장 참가자들이 매긴 기대값이며 결과를 보장하지 않습니다.</p>
+          <a class="btn primary sm" href="/issues/h200-gpu-rental-price-2026-dec-above-5-5-odds.html">실시간 확률 보기 →</a>
+        </div>
+      </div>
+
+      <p class="art-lead">엔비디아 H200 GPU의 임대 가격이 빠르게 내려가고 있습니다. Ornn Compute Price Index(OCPI-H200)는 2026년 12월 25일 1GPU·1시간당 4.57달러로 정산됐습니다. 30일 전(6.69달러)보다 31.7%, 7일 전보다 7.5% 낮습니다. 해외 공개 예측 데이터에서 &#x27;2026년 12월 H200 평균 임대 시세가 5.50달러 이상?&#x27; 확률은 5.3%로 하루 만에 18.1%포인트 내렸습니다. 이 글은 OCPI 지수의 정의, 12월 급락의 배경, 관련 자산이 무엇을 봐야 하는지 정리합니다.</p>
+
+      <div class="art-points">
+        <span class="art-points-h">핵심 요약</span>
+        <ul><li>Ornn Compute Price Index(OCPI): 네오클라우드가 실제로 체결한 GPU 임대 거래 가격을 거래량으로 가중·극단값 조정해 매일 정산하는 가격 지수</li><li>OCPI-H200 12/25 정산값 $4.57 · 전일 −1.3% · 7일 −7.5% · 30일 −31.7%</li><li>12월 1~25일 평균 $5.60 · 11월 말 $6.70 · 10월 말 $5.64 (11월 월평균 +18.8% 뒤 12월 반전)</li><li>월평균 $5.50을 넘으려면 남은 6일(12/26~31) 평균 $5.08 초과 필요 · 최근 6일(12/20~25) 평균 $4.84</li><li>12월 일별: 1일 $6.76 → 10일 $6.55 → 15일 $5.20 → 20일 $5.21 → 25일 $4.57</li><li>B200 지수: 12/1 $8.95 → 12/21 $7.84 (−12.4%) · H200 12월 1일 $6.76 → 21일 $4.63</li><li>&#x27;H200 12월 $5.50 이상&#x27; 5.3% (24h −18.1p·1주 −54.3p) · &#x27;2027년 1월 $5.50 이상&#x27; 11.5% (−7.0p·1주 −28.0p)</li><li>&#x27;H100 2027년 2월 $2.60 이상&#x27; 56.5% (−3.0p) · &#x27;B300 2027년 1월 $9.50 이상&#x27; 67.5% (+1.0p)</li><li>배경(보도·분석): 11/19 미국 수출 규정으로 중국 고객용 해외 데이터센터 H200 물량이 임대 시장에 풀렸다는 분석</li><li>배경(보도): 일부 네오클라우드 사업자의 가동 축소 · 대형 AI 기업 장기 임대 재협상으로 2~3년 임대료 30~40% 하락 보도</li><li>제프리스(12/22 보도): 추적 중인 엔비디아 GPU 5종 평균 임대료가 12월 들어 7.4% 하락 — 2월 이후 첫 월간 하락</li><li>미국 증시 12/24 마감: 필라델피아 반도체 지수 9,743.2 (−0.90%) · 엔비디아 $141.83 (+0.72%) · SK하이닉스 ADR $124.43 (−2.40%) · 마이크론 −1.41%</li><li>참고 자산: 엔비디아 · AMD · 브로드컴(AI 칩), 마이크론 · SK하이닉스 · 삼성전자(HBM·메모리), GPU 클라우드 사업자 — 투자 권유 아님</li></ul>
+        <p class="art-src">출처 · Ornn Compute Price Index 공개 데이터(시세·지표), 해외 공개 예측 데이터(확률) · 데이터 기준 2026-12-26 23:44 (KST)</p>
+      </div>
+
+      <nav class="art-toc" aria-label="목차">
+        <span class="art-toc-h">목차</span>
+        <ol><li><a href="#what">Ornn GPU 임대 지수(OCPI)란 — 정가표가 아니라 거래된 가격</a></li><li><a href="#numbers">12월 숫자 — 4.57달러, 한 달 −31.7%, 월평균 5.60달러</a></li><li><a href="#why">왜 내려갔나 — 수요 붕괴보다 &#x27;풀린 공급&#x27; 이야기</a></li><li><a href="#meaning">AI 반도체·국내 증시와의 연결 — 무엇이 먼저 움직이나</a></li><li><a href="#odds">예측 데이터가 보는 경로 — 12월 5.3%, 1월 11.5%, B300 67.5%</a></li><li><a href="#checklist">읽는 방법 — 이 지표를 볼 때 확인할 것</a></li></ol>
+      </nav>
+
+      <div class="art-table">
+        <table>
+          <caption>Ornn GPU 임대 지수와 확률 — 2026년 12월 26일 23:44 (KST) 확인</caption>
+          <thead><tr><th>구분</th><th>값</th><th>시점·비교</th></tr></thead>
+          <tbody>
+          <tr><td>OCPI-H200</td><td>$4.57/GPU·시간</td><td>12/25 정산 · 전일 −1.3% · 7일 −7.5% · 30일 −31.7%</td></tr>
+          <tr><td>12월 OCPI-H200 평균</td><td>$5.60</td><td>12/1~25 · 11월 말 $6.70 · 10월 말 $5.64</td></tr>
+          <tr><td>월평균 $5.50 조건</td><td>남은 6일 평균 $5.08 초과</td><td>최근 6일(12/20~25) 평균 $4.84</td></tr>
+          <tr><td>B200 지수</td><td>$7.84 (12/21)</td><td>12/1 $8.95 대비 −12.4% (보도)</td></tr>
+          <tr><td>H200 12월 평균 $5.50 이상</td><td>5.3%</td><td>24h −18.1p · 1주 −54.3p</td></tr>
+          <tr><td>H200 2027년 1월 평균 $5.50 이상</td><td>11.5%</td><td>24h −7.0p · 1주 −28.0p</td></tr>
+          <tr><td>H100 2027년 2월 평균 $2.60 이상</td><td>56.5%</td><td>24h −3.0p · 1주 +6.5p</td></tr>
+          <tr><td>B300 2027년 1월 평균 $9.50 이상</td><td>67.5%</td><td>24h +1.0p · 1주 −6.0p</td></tr>
+          <tr><td>엔비디아 (12/24 종가)</td><td>$141.83</td><td>+0.72% · 필라델피아 반도체 지수 −0.90%</td></tr>
+          <tr><td>SK하이닉스 ADR (12/24 종가)</td><td>$124.43</td><td>−2.40% · AI·반도체 펀드 $100억 투자 발표</td></tr>
+          <tr><td>마이크론 (12/24 종가)</td><td>$760.19</td><td>−1.41% · AMD −1.34% · 브로드컴 −0.32%</td></tr>
+          </tbody>
+        </table>
+        <p class="art-note">지수·가격은 공개 자료와 보도를 정리한 값입니다. 투자 권유가 아닙니다.</p>
+        <p class="art-src">표 출처 · Ornn Compute Price Index 공개 데이터(시세·지표), 해외 공개 예측 데이터(확률) · 데이터 기준 2026-12-26 23:44 (KST)</p>
+      </div>
+
+      <section class="ip-sec art-sec" id="what">
+        <h2>Ornn GPU 임대 지수(OCPI)란 — 정가표가 아니라 거래된 가격</h2>
+        <p>OCPI는 클라우드 사업자가 실제로 체결한 GPU 임대 거래를 모아 계산한 가격 지수입니다. 호가나 정가표가 아니라 거래 가격을 거래량으로 가중하고 극단값을 눌러(winsorized) 매일 미국 동부시간 자정에 정산합니다. H200 외에 B200·B300·H100 등 모델별 지수와 월평균이 공개됩니다.</p><p>이 지수는 AI 데이터센터 원가를 가장 빠르게 보여 주는 숫자라, GPU 클라우드 사업자의 마진과 AI 기업의 컴퓨트 비용, 나아가 AI 반도체 수요 기대를 읽는 선행 지표로 쓰입니다.</p>
+      </section>
+      <section class="ip-sec art-sec" id="numbers">
+        <h2>12월 숫자 — 4.57달러, 한 달 −31.7%, 월평균 5.60달러</h2>
+        <p>12월 25일 OCPI-H200은 4.57달러입니다. 11월 말 6.70달러, 10월 말 5.64달러와 비교하면 한 달에 30% 넘게 빠졌습니다. 12월 1일 6.76달러에서 25일 4.57달러까지 내려갔고, 1~25일 평균은 5.60달러입니다.</p><p>같은 기간 B200 지수는 12월 1일 8.95달러에서 21일 7.84달러로 약 12% 내렸습니다. 지수가 실제 체결 가격을 쓰기 때문에, 특정 사업자가 재고를 털어낼 때 빠르게 움직일 수 있습니다.</p>
+      </section>
+      <section class="ip-sec art-sec" id="why">
+        <h2>왜 내려갔나 — 수요 붕괴보다 &#x27;풀린 공급&#x27; 이야기</h2>
+        <p>시장에서 거론되는 원인은 세 가지입니다. 첫째, 11월 19일 시행된 미국의 수출 규정으로 중국 고객을 위해 해외 데이터센터에 들어간 H200에 허가 요건이 붙으면서 그 물량이 임대 시장에 풀렸다는 분석이 있습니다. 둘째, 일부 네오클라우드 사업자가 대형 계약을 조정하며 가동을 줄였다는 보도가 나왔습니다. 셋째, 대형 AI 기업이 장기 임대 계약을 다시 협상하면서 2~3년 임대 가격이 몇 주 사이에 30~40% 내려갔다는 보도도 있습니다.</p><p>제프리스는 추적 중인 엔비디아 GPU 5종의 평균 임대료가 12월 들어 7.4% 하락해 2월 이후 첫 월간 하락을 기록했다고 전했습니다. 확인된 사실과 업계 분석·보도가 섞여 있어 인용할 때 주의가 필요합니다.</p>
+      </section>
+      <section class="ip-sec art-sec" id="meaning">
+        <h2>AI 반도체·국내 증시와의 연결 — 무엇이 먼저 움직이나</h2>
+        <p>GPU 임대료 하락은 두 얼굴입니다. AI 연구소와 서비스 기업에는 컴퓨트 원가가 내려가는 호재이고, GPU를 빌려주는 사업자와 임대 가격을 전제로 수익을 계산하는 투자에는 압박입니다.</p><p>엔비디아·AMD·브로드컴 같은 AI 칩과 마이크론·SK하이닉스·삼성전자의 HBM 수요 기대에도 영향이 갈립니다. 다만 임대 시세는 새 모델(B300 등)로 수요가 옮겨가는 '세대 교체'성 하락일 수도 있어 수요 붕괴로 단정하기는 이릅니다. 12월 24일 필라델피아 반도체 지수는 0.90% 내렸고, SK하이닉스 ADR은 2.40% 하락했습니다.</p>
+      </section>
+      <section class="ip-sec art-sec" id="odds">
+        <h2>예측 데이터가 보는 경로 — 12월 5.3%, 1월 11.5%, B300 67.5%</h2>
+        <p>해외 공개 예측 데이터에서 'H200 12월 평균 5.50달러 이상?'은 5.3%(24시간 −18.1%포인트, 1주 −54.3%포인트), '2027년 1월 5.50달러 이상?'은 11.5%(−7.0%포인트)입니다.</p><p>반면 'B300 2027년 1월 9.50달러 이상?'은 67.5%, 'H100 2027년 2월 2.60달러 이상?'은 56.5%로, 오래된 모델 H100의 낮은 기준선과 최신 모델 B300이 갈리는 모습입니다. 12월 월평균 5.50달러를 넘으려면 남은 6일 평균이 5.08달러를 넘어야 하는데, 최근 6일 평균은 4.84달러였습니다.</p>
+      </section>
+      <section class="ip-sec art-sec" id="checklist">
+        <h2>읽는 방법 — 이 지표를 볼 때 확인할 것</h2>
+        <p>첫째, 일별 정산값과 월평균을 구분해 보세요. 월평균은 지나간 날짜가 쌓이기 때문에 남은 날짜의 조건부 기준선(위 5.08달러)을 계산해야 현재 확률을 이해할 수 있습니다.</p><p>둘째, 모델별로 나눠 보세요. H200이 내려가도 B300 같은 최신 모델의 가격이 유지되면 수요 붕괴보다 세대 교체에 가깝습니다. 셋째, 임대 가격은 계약 기간에 따라 다르니 같은 기간끼리 비교해야 합니다. 이 글은 정보 정리이며 투자 권유가 아닙니다.</p><p class='disclaimer'>영향받는 섹터·참고 자산 · 투자 권유 아님. 엔비디아·AMD·브로드컴 등 AI 칩, 마이크론·SK하이닉스·삼성전자 등 HBM·메모리주, 코스피와 나스닥, 비트코인 등 위험자산이 GPU 임대 시세와 AI 투자 기대에 영향을 받을 수 있습니다. 공개 자료를 정리한 참고 글이며 매수·매도 판단을 권하지 않습니다.</p>
+      </section>
+
+
+      <section class="ip-sec" id="ref-assets">
+        <h2>이 이슈와 같이 움직이는 참고 자산 <span class="ref-badge">투자 권유 아님</span></h2>
+        <p class="ref-why">AI 투자 사이클은 칩 수요·메모리 가격·전력 인프라로 이어집니다. 같은 발표가 칩 설계사와 메모리 공급사에 다르게 작용하기도 합니다.</p>
+        <div class="ref-wrap">
+          <table class="ref-assets">
+            <caption>이 이슈와 같이 움직이는 참고 자산 (투자 권유 아님)</caption>
+            <thead><tr><th>코인</th><th>국내주</th><th>미국주</th></tr></thead>
+            <tbody><tr><td data-l="코인"><ul class="ref-list"><li><b>비트텐서</b><span class="ref-tk">TAO</span><small>탈중앙 AI 네트워크</small></li><li><b>렌더</b><span class="ref-tk">RENDER</span><small>GPU·AI 인프라</small></li><li><b>페치AI</b><span class="ref-tk">FET</span><small>AI 에이전트 토큰</small></li></ul></td><td data-l="국내주"><ul class="ref-list"><li><b>삼성전자</b><span class="ref-tk">005930</span><small>메모리·파운드리</small></li><li><b>SK하이닉스</b><span class="ref-tk">000660</span><small>HBM·D램</small></li><li><b>삼성에스디에스</b><span class="ref-tk">018260</span><small>AI·클라우드</small></li></ul></td><td data-l="미국주"><ul class="ref-list"><li><b>엔비디아</b><span class="ref-tk">NVDA</span><small>AI 가속기</small></li><li><b>AMD</b><span class="ref-tk">AMD</span><small>AI 가속기·CPU</small></li><li><b>마이크론</b><span class="ref-tk">MU</span><small>HBM·메모리</small></li></ul></td></tr></tbody>
+          </table>
+        </div>
+        <p class="ref-note">같은 뉴스에 반응하는 대표 자산을 참고용으로만 나열했으며, 매수·매도·보유 권유나 방향(오를지 내릴지) 예측이 아닙니다.</p>
+      </section>
+
+
+      <section class="ip-sec" id="faq">
+        <h2>자주 묻는 질문</h2>
+        <div class="art-faq">
+          <p class="faq-q">Ornn GPU 임대 지수(OCPI)란 무엇인가요?</p>
+          <p class="faq-a">클라우드 사업자가 실제로 체결한 GPU 임대 거래 가격을 거래량으로 가중해 매일 정산하는 지수입니다. 호가·정가가 아닌 거래 가격을 쓰고, 극단값을 눌러 계산합니다. H200·B200·B300·H100 등 모델별 지수가 공개됩니다.</p>
+          <p class="faq-q">H200 임대료가 왜 떨어졌나요?</p>
+          <p class="faq-a">11월 19일 미국 수출 규정으로 중국 고객용 해외 데이터센터 물량이 임대 시장에 풀렸다는 분석, 일부 네오클라우드의 가동 축소 보도, 장기 임대 계약 재협상 보도가 거론됩니다. 모두 업계 분석·보도이며 단일 원인으로 단정되지 않습니다.</p>
+          <p class="faq-q">&#x27;H200 12월 평균 5.50달러 이상&#x27; 확률은 어떻게 계산되나요?</p>
+          <p class="faq-a">지수는 12월 1~25일 평균 5.60달러입니다. 31일 평균이 5.50달러를 넘으려면 남은 6일 평균이 5.08달러를 넘어야 합니다. 최근 6일 평균이 4.84달러였기 때문에 예측 데이터의 확률은 5.3%까지 내려왔습니다.</p>
+          <p class="faq-q">이 지표가 국내 반도체주에 어떤 의미인가요?</p>
+          <p class="faq-a">HBM을 포함한 AI 메모리 수요 기대에 간접적으로 영향을 줍니다. 다만 임대 가격은 세대 교체나 일시적 공급 과잉으로도 움직이고, 주가를 직접 결정하지는 않습니다. 투자 권유가 아닙니다.</p>
+        </div>
+      </section>
+
+      <section class="ip-sec" id="related-issues">
+        <h2>이 글에 나온 확률·이슈 페이지</h2>
+        <ul class="ip-related">
+        <li><a href="/issues/h200-gpu-rental-price-2026-dec-above-5-5-odds.html"><span class="ip-r-t">H200 GPU 평균 임대 시세, 2026년 12월 $5.50 이상?</span><span class="ip-r-v"><span class="src-tag live" title="해외 공개 예측 데이터 · 1분마다 실시간 갱신">해외 1분</span> 5.3% <i class="down">−18.1%p</i></span></a></li>
+        <li><a href="/issues/h200-gpu-rental-price-2027-jan-above-5-5-odds.html"><span class="ip-r-t">H200 GPU 평균 임대 시세, 2027년 1월 $5.50 이상?</span><span class="ip-r-v"><span class="src-tag live" title="해외 공개 예측 데이터 · 1분마다 실시간 갱신">해외 1분</span> 11.5% <i class="down">−7.0%p</i></span></a></li>
+        <li><a href="/issues/h100-gpu-rental-price-2027-feb-above-2-6-odds.html"><span class="ip-r-t">H100 GPU 평균 임대 시세, 2027년 2월 $2.60 이상?</span><span class="ip-r-v"><span class="src-tag live" title="해외 공개 예측 데이터 · 1분마다 실시간 갱신">해외 1분</span> 56.5% <i class="down">−3.0%p</i></span></a></li>
+        <li><a href="/issues/b300-gpu-rental-price-2027-jan-above-9-5-odds.html"><span class="ip-r-t">B300 GPU 평균 임대 시세, 2027년 1월 $9.50 이상?</span><span class="ip-r-v"><span class="src-tag live" title="해외 공개 예측 데이터 · 1분마다 실시간 갱신">해외 1분</span> 67.5% <i class="up">+1.0%p</i></span></a></li>
+        <li><a href="/issues/best-model-google-dec.html"><span class="ip-r-t">2026년 말 최고 AI 모델은 구글?</span><span class="ip-r-v"><span class="src-tag live" title="해외 공개 예측 데이터 · 1분마다 실시간 갱신">해외 1분</span> 5.3% <i class="up">+1.7%p</i></span></a></li>
+        <li><a href="/issues/openai-market-share-2026-dec-28-above-17-1-percent-odds.html"><span class="ip-r-t">오픈AI 시장점유율 17.1% 이상?</span><span class="ip-r-v"><span class="src-tag stored" title="해외 공개 예측 데이터 · 2시간마다 갱신되는 저장값">해외 2시간</span> 68.0% <i class="up">+37.0%p</i></span></a></li>
+        <li><a href="/issues/fed-jan-hike.html"><span class="ip-r-t">1월 FOMC, 추가 인상?</span><span class="ip-r-v"><span class="src-tag live" title="해외 공개 예측 데이터 · 1분마다 실시간 갱신">해외 1분</span> 88.5% <i class="flat">변동 없음</i></span></a></li>
+        </ul>
+        <p class="art-src">확률 출처 · 해외 공개 예측 데이터 · 기준 2026-12-26 23:51 (KST) (이 페이지를 만든 시점의 저장값)</p>
+        <p class="ip-small">숫자를 누르면 실시간 확률 페이지로 이동합니다. 글에 적힌 값은 작성 시점의 저장값이고,
+          이슈 페이지에서는 1분 실시간 갱신 항목과 2시간 저장값 항목을 구분해 표시합니다.</p>
+      </section>
+
+      <section class="ip-sec">
+        <h2>다른 확률 리포트</h2>
+        <ul class="ip-related">
+        <li><a href="/articles/samsung-sk-hynix-china-fab-us-equipment-license-veu-annual-permit-guide.html"><span class="ip-r-t">삼성전자·SK하이닉스 중국 공장 미국 장비 라이선스란? VEU 철회·연간 허가와 12월 31일 만료</span><span class="ip-r-v"><span class="art-tag">AI·테크</span> 2026-12-26</span></a></li>
+        <li><a href="/articles/us-chip-export-control-modernization-act-s6088-blackwell-h200-korea-semiconductor.html"><span class="ip-r-t">미국 반도체 수출통제 현대화법(S.6088) — &#x27;제한&#x27; 블랙웰·&#x27;커버드&#x27; H200, 1월 1일 서명 시한과 한국 반도체</span><span class="ip-r-v"><span class="art-tag">AI·테크</span> 2026-12-25</span></a></li>
+        <li><a href="/articles/bitcoin-49394-december-26-2026-50000-second-rejection-new-year-odds-430.html"><span class="ip-r-t">비트코인 49,394달러 — 5만 달러 두 번째 거절, 새해 첫날 확률 50.0% → 43.0%</span><span class="ip-r-v"><span class="art-tag">코인·금융</span> 2026-12-26</span></a></li>
+        <li><a href="/articles/bitcoin-options-expiry-deribit-max-pain-put-call-ratio-guide.html"><span class="ip-r-t">비트코인 옵션 만기일 — 데리빗 08:00 UTC(한국시간 17:00), 맥스페인·풋/콜 비율 읽는 법</span><span class="ip-r-v"><span class="art-tag">코인·금융</span> 2026-12-24</span></a></li>
+        </ul>
+      </section>
+
+      <section class="ip-sec">
+        <h2>이 가이드를 읽는 기준</h2>
+        <p class="ip-small">이 글은 예측판이 매일 수집하는 해외 공개 예측 데이터(비베팅 정보 지표)를 어떻게 읽는지 설명하는 심층 가이드입니다. 본문에 든 확률 수치는 작성 시점의 예시이며 이후 달라질 수 있습니다. 특정 자산의 매수·매도나 베팅을 권유하지 않고, 예측시장으로 연결되는 링크도 제공하지 않습니다. 데이터 산출 방식과 한계는 <a href="/about.html">서비스 소개</a>, 책임 범위는 <a href="/disclaimer.html">면책 고지</a>에 밝혀 두었습니다.</p>
+        <div class="art-tags"><a class="art-chip" href="/articles/?cat=ai">#GPU 임대 시세</a><a class="art-chip" href="/articles/?cat=ai">#H200 GPU 임대료</a><a class="art-chip" href="/articles/?cat=ai">#H200 가격</a><a class="art-chip" href="/articles/?cat=ai">#H200 임대 지수</a><a class="art-chip" href="/articles/?cat=ai">#Ornn GPU 지수</a><a class="art-chip" href="/articles/?cat=ai">#OCPI-H200</a></div>
+      </section>
+
+      <div class="ip-note">
+        <p><strong>안내</strong> · 예측판은 글로벌 공개 시장의 확률을 한국어로 정리하는 정보 사이트입니다.
+          회원가입·입금·베팅·거래 기능이 없습니다. 확률은 결과를 보장하지 않으며 투자 판단의 근거가 될 수 없습니다.</p>
+        <p class="ip-small">작성 예측판 운영자 · 발행 2026-12-26 · 최종 수정 2026-12-26 ·
+          데이터 기준 2026-12-26 23:44 (KST) · 오류 제보는 <a href="/contact.html">문의하기</a> 폼으로 보내 주세요.
+          편집 원칙과 정정 이력은 <a href="/about.html">서비스 소개</a>에 있습니다.</p>
+      </div>
+
+      <div class="sh-bar sh-bar-foot" data-share-bar data-share-kind="article" data-share-id="gpu-rental-price-index-h200-b200-ornn-ocpi-guide"
+           data-share-title="H200·B200 GPU 임대 시세 급락 — Ornn 지수(OCPI) 읽는 법과 엔비디아·SK하이닉스 영향" data-share-text="GPU 임대 가격은 AI 데이터센터 원가를 가장 빠르게 보여 주는 숫자다. Ornn이 매일 정산하는 H200 지수는 12월 25일 4.57달러로 한 달 새 31.7% 내렸다. &#x27;H200 12월 평균 5.50달러 이상&#x27; 확률이 5.3%까지 내려앉은 배경과 이 지표를 읽는 법을 정리한다." data-share-url="https://yecheukpan.kr/articles/gpu-rental-price-index-h200-b200-ornn-ocpi-guide.html"
+           role="group" aria-label="이 리포트가 도움이 됐다면">
+        <span class="sh-lb">이 리포트가 도움이 됐다면</span>
+        <button class="btn primary sm" type="button" data-share="summary">톡방에 요약+링크 복사</button>
+        <button class="btn sm" type="button" data-share="link">링크 복사</button>
+        <button class="btn sm" type="button" data-share="native">공유하기</button>
+        <button class="btn sm" type="button" data-share="x">X에 공유</button>
+      </div>
+
+      <p class="ip-actions">
+        <a class="btn primary" href="/#/live">홈에서 오늘의 확률 보기</a>
+        <a class="btn" href="/weekly/">이번 주 주간 리포트 — 투표 vs 시장</a>
+        <a class="btn" href="/articles/">확률 리포트 전체</a>
+        <a class="btn ghost" href="/issues/">이슈 전체 목록</a>
+        <a class="btn ghost" href="/#/talk">자유 수다방에서 의견 남기기</a>
+      </p>
+
+    </div>
+  </article>
+</main>
+
+<div class="wrap">
+<section class="subbar" id="subscribe" data-yp-subscribe data-source="article" aria-labelledby="subbar-t">
+  <div class="subbar-in">
+    <div class="subbar-lead">
+      <span class="subbar-lb">주간 확률 리포트</span>
+      <b id="subbar-t">매주 월요일, 주간 확률 리포트 받기 (무료)</b>
+      <span class="subbar-sub">지난주 방문자 투표와 시장 확률이 어디서 어긋났는지, 표본오차와 함께 월요일 아침에 정리합니다.</span>
+    </div>
+    <form class="subbar-form" novalidate>
+      <label class="sr-only" for="subbar-email">이메일 주소</label>
+      <input class="subbar-input" id="subbar-email" type="email" name="email" inputmode="email"
+             autocomplete="email" placeholder="이메일 주소" required>
+      <input class="subbar-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="subbar-btn" type="submit">주간 리포트 받기</button>
+    </form>
+  </div>
+  <p class="subbar-msg" role="status" aria-live="polite" hidden></p>
+  <p class="subbar-fine">광고·홍보 메일은 보내지 않습니다. 이메일 주소는 리포트 발송 목적으로만 저장하며, 요청하면 바로 삭제합니다.
+    신청 주소에는 발송이 시작되는 대로 먼저 안내드립니다.
+    <a href="/privacy.html">개인정보처리방침</a></p>
+</section>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo" href="/">
+          <span class="logo-mark" aria-hidden="true">예</span>
+          <span class="logo-txt"><b>예측판</b><i>YECHEUKPAN</i></span>
+        </a>
+        <p>시장이 매긴 확률 데이터를 한국어 해설과 함께 정리하는 정보 커뮤니티입니다.
+          베팅·거래·투자 권유를 목적으로 하지 않습니다.</p>
+      </div>
+      <nav class="footer-links" aria-label="사이트 정보">
+        <a href="/">홈</a>
+        <a href="/issues/">이슈 전체</a>
+        <a href="/articles/">확률 리포트</a>
+        <a href="/about.html">서비스 소개</a>
+        <a href="/contact.html">문의하기</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <a href="/disclaimer.html">면책 고지</a>
+      </nav>
+    </div>
+    <div class="footer-legal">
+      <p><strong>데이터 출처</strong> · 해외 공개 예측 데이터(비베팅 정보 지표). 확률은 해당 시장 참가자들이 매긴 값이며,
+        예측판이 계산하거나 보증하는 값이 아닙니다. 이 콘텐츠는 정보 제공용이며, 투자나 베팅·특정 서비스 이용을 권유하지 않습니다.</p>
+      <p><strong>문의</strong> · 데이터 오류 제보와 해설 보완 요청은
+        <a href="/contact.html">문의하기</a> 폼으로 보내 주세요.</p>
+      <p>© 2026 YECHEUKPAN. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/share.js?v=20261207sh1" defer></script>
+<script src="/assets/config.js?v=20261128emb"></script>
+<script src="/assets/subscribe.js?v=20261211wk" defer></script>
+</body>
+</html>

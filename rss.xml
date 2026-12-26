@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 22:35:31 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 23:53:24 +0900</lastBuildDate>
     <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -50,6 +50,20 @@
       <category>VEU 검증된 최종사용자</category>
     </item>
     <item>
+      <title>H200·B200 GPU 임대 시세 급락 — Ornn 지수(OCPI) 읽는 법과 엔비디아·SK하이닉스 영향</title>
+      <link>https://yecheukpan.kr/articles/gpu-rental-price-index-h200-b200-ornn-ocpi-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/gpu-rental-price-index-h200-b200-ornn-ocpi-guide.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <description>H200 GPU 임대 시세가 12월 한 달에 30% 넘게 빠졌습니다. Ornn GPU 임대 가격 지수(OCPI)가 무엇을 재고 어떻게 계산되는지, &#x27;H200 12월 평균 5.50달러 이상&#x27; 확률이 5.3%까지 내려간 이유, AI 반도체와 국내 반도체주에 남기는 의미를 정리했습니다.</description>
+      <category>AI·테크</category>
+      <category>GPU 임대 시세</category>
+      <category>H200 GPU 임대료</category>
+      <category>H200 가격</category>
+      <category>H200 임대 지수</category>
+      <category>Ornn GPU 지수</category>
+      <category>OCPI-H200</category>
+    </item>
+    <item>
       <title>비트코인 49,969달러 — 새해 첫날 5만 달러 확률 50.0%, 중국 S.6088 &#x27;단호히 반격&#x27; 경고</title>
       <link>https://yecheukpan.kr/articles/bitcoin-49969-december-26-2026-new-year-50000-odds-500-china-s6088.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-49969-december-26-2026-new-year-50000-odds-500-china-s6088.html</guid>
@@ -62,6 +76,20 @@
       <category>새해 첫날 비트코인</category>
       <category>2027년 비트코인 전망</category>
       <category>비트코인 50000 확률</category>
+    </item>
+    <item>
+      <title>비트코인 49,394달러 — 5만 달러 두 번째 거절, 새해 첫날 확률 50.0% → 43.0%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-49394-december-26-2026-50000-second-rejection-new-year-odds-430.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-49394-december-26-2026-50000-second-rejection-new-year-odds-430.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 26일 밤 비트코인은 49,394달러입니다. 오전 7시 50,293달러를 찍은 뒤 저녁 7시 48,667달러까지 밀렸다가 되돌아왔습니다. 해외 공개 예측 데이터에서 &#x27;2027년 1월 1일 비트코인 50,000달러 이상&#x27; 확률은 오전 50.0%에서 43.0%로, &#x27;12월 27일 50,000달러 이상&#x27;은 49.8%에서 30.2%로 내렸습니다. H200 GPU 12월 임대 시세 5.50달러 이상 확률은 하루 만에 18.1%포인트 급락한 5.3%입니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 5만 달러</category>
+      <category>비트코인 49394</category>
+      <category>비트코인 12월 26일</category>
+      <category>비트코인 12월 26일 밤</category>
+      <category>새해 첫날 비트코인</category>
+      <category>2027년 비트코인 전망</category>
     </item>
     <item>
       <title>미국 반도체 수출통제 현대화법(S.6088) — &#x27;제한&#x27; 블랙웰·&#x27;커버드&#x27; H200, 1월 1일 서명 시한과 한국 반도체</title>
