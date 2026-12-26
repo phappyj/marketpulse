@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 10:35:48 +0900</lastBuildDate>
-    <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Sat, 26 Dec 2026 11:21:42 +0900</lastBuildDate>
+    <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -34,6 +34,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>삼성전자·SK하이닉스 중국 공장 미국 장비 라이선스란? VEU 철회·연간 허가와 12월 31일 만료</title>
+      <link>https://yecheukpan.kr/articles/samsung-sk-hynix-china-fab-us-equipment-license-veu-annual-permit-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/samsung-sk-hynix-china-fab-us-equipment-license-veu-annual-permit-guide.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <description>미국은 삼성전자 시안, SK하이닉스 우시·다롄 공장의 미국산 반도체 장비 반입을 해마다 연간 허가로 심사합니다. 2025년 9월 검증된 최종사용자(VEU) 지위가 철회된 뒤 바뀐 구조와, 2026년 12월 31일 만료·2027년분 심사가 한국 반도체에 남기는 의미를 정리했습니다.</description>
+      <category>AI·테크</category>
+      <category>삼성전자 중국 라이선스</category>
+      <category>SK하이닉스 중국 라이선스</category>
+      <category>삼성전자 시안</category>
+      <category>SK하이닉스 우시</category>
+      <category>SK하이닉스 다롄</category>
+      <category>VEU 검증된 최종사용자</category>
+    </item>
+    <item>
+      <title>비트코인 49,969달러 — 새해 첫날 5만 달러 확률 50.0%, 중국 S.6088 &#x27;단호히 반격&#x27; 경고</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-49969-december-26-2026-new-year-50000-odds-500-china-s6088.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-49969-december-26-2026-new-year-50000-odds-500-china-s6088.html</guid>
+      <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 26일 오전 비트코인은 49,969달러로 5만 달러 아래에서 오르내리고 있습니다. 해외 공개 예측 데이터에서 &#x27;2027년 1월 1일 비트코인 50,000달러 이상&#x27; 확률은 50.0%, 12월 31일은 50.5%, 12월 24~27일 48,000달러 이탈 확률은 하루 만에 28%포인트 내렸습니다. 중국 상무부의 S.6088 &#x27;단호히 반격&#x27; 경고와 12월 31일 삼성전자·SK하이닉스 중국 장비 라이선스 만료, 1월 FOMC 인상 88.5%를 함께 정리했습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 5만 달러</category>
+      <category>비트코인 49969</category>
+      <category>비트코인 12월 26일</category>
+      <category>새해 첫날 비트코인</category>
+      <category>2027년 비트코인 전망</category>
+      <category>비트코인 50000 확률</category>
     </item>
     <item>
       <title>미국 반도체 수출통제 현대화법(S.6088) — &#x27;제한&#x27; 블랙웰·&#x27;커버드&#x27; H200, 1월 1일 서명 시한과 한국 반도체</title>
