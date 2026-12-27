@@ -7,7 +7,9 @@
   "use strict";
 
   var CFG = (window.YP && window.YP.supabase) || {};
-  if (!CFG.url || !CFG.key) return;
+  // 연결 설정(config.js)이 없어도 폼은 붙여 둔다. 그래야 브라우저 기본 전송으로
+  // 이메일이 주소창(URL)에 실리는 일이 없다. 저장 시도 없이 안내만 보여 준다.
+  var READY = !!(CFG.url && CFG.key);
 
   function lsGet(k) {
     try { return localStorage.getItem(k); } catch (e) { return null; }
@@ -46,6 +48,11 @@
   }
 
   function send(email, source, honeypot) {
+    if (!READY) {
+      var e0 = new Error("etc");
+      e0.code = "etc";
+      return Promise.reject(e0);
+    }
     var url = CFG.url + "/rest/v1/rpc/yp_add_subscriber";
     var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 15000) : null;

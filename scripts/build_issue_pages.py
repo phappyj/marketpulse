@@ -420,7 +420,9 @@ def head(title: str, desc: str, canonical: str, og_type: str = "article",
 """
 
 
-FOOT = """
+import subscribe_box  # noqa: E402  (주간 리포트 구독 칸 — 홈·아티클과 같은 문구, 2026-12-27)
+
+FOOT = subscribe_box.bar("issue") + """
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-top">
@@ -452,7 +454,7 @@ FOOT = """
   </div>
 </footer>
 
-</body>
+""" + subscribe_box.SCRIPTS + """</body>
 </html>
 """
 

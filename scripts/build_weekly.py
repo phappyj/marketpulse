@@ -147,6 +147,8 @@ def repair_archive(verbose: bool = True) -> tuple[int, int, int]:
         except OSError:
             continue
         new, f1, u1 = repair_weekly_html(doc)
+        # 2026-12-27: 구독 칸이 생기기 전에 만든 호에도 같은 칸을 한 번만 넣는다.
+        new, _added = subscribe_box.inject(new, "weekly")
         if new != doc:
             p.write_text(new, encoding="utf-8")
             pages += 1
@@ -325,7 +327,9 @@ HEAD = """<!DOCTYPE html>
 </header>
 """
 
-FOOT = """
+import subscribe_box  # noqa: E402  (주간 리포트 구독 칸, 2026-12-27)
+
+FOOT = subscribe_box.bar("weekly") + """
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <div class="footer-top">
@@ -359,7 +363,7 @@ FOOT = """
   </div>
 </footer>
 
-</body>
+""" + subscribe_box.SCRIPTS + """</body>
 </html>
 """
 
