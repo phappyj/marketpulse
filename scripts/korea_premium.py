@@ -404,6 +404,10 @@ th{font-size:12px;color:var(--muted);font-weight:700}td.n{text-align:right;white
 .kp-line{fill:none;stroke:var(--accent);stroke-width:2}.kp-zero{stroke:#B0B8C1;stroke-dasharray:4 4}
 .kp-zl{font-size:11px;fill:#6B7684}.kp-note{font-size:13px;color:var(--muted)}
 .kp-stale{background:#FFF7E6;border:1px solid #F5D9A8;border-radius:10px;padding:10px 12px;font-size:14px}
+@media (max-width:640px){.kp-t thead{display:none}.kp-t tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+.kp-t td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}
+.kp-t td::before{content:attr(data-l);color:var(--muted);font-size:12.5px;text-align:left}
+.kp-t td:first-child{display:block;text-align:left;font-weight:700}.kp-t td:first-child::before{content:none}}
 footer{margin-top:30px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
 """
 
@@ -443,27 +447,34 @@ def render(store: dict, markets: dict, now: datetime) -> str:
 
     # 2) 추이
     trend = []
+    try:
+        span_days = (now - parse_t(hist[0]["t"])).total_seconds() / 86400 if hist else 0
+    except (KeyError, ValueError):
+        span_days = 0
+    show30 = span_days > 8
     for sym in ASSETS:
         key = sym.lower()
         s7 = window_stats(hist, key, now, 7)
         s30 = window_stats(hist, key, now, 30)
         if not s7:
             continue
-        cells = [f"<td>{NAMES[sym]}</td>"]
-        for s in (s7, s30):
-            if s:
-                cells.append(f'<td class="n">{pct(s["avg"])}</td><td class="n">{pct(s["min"])} to {pct(s["max"])}</td>')
+        cells = [f'<td data-l="Asset">{NAMES[sym]}</td>']
+        for label, st in (("7-day", s7), ("30-day", s30))[: 2 if show30 else 1]:
+            if st:
+                cells.append(f'<td class="n" data-l="{label} average">{pct(st["avg"])}</td>'
+                             f'<td class="n" data-l="{label} low to high">{pct(st["min"])} to {pct(st["max"])}</td>')
             else:
-                cells.append('<td class="n">—</td><td class="n">—</td>')
+                cells.append(f'<td class="n" data-l="{label} average">—</td><td class="n" data-l="{label} low to high">—</td>')
         trend.append("<tr>" + "".join(cells) + "</tr>")
     n_hist = len(hist)
     first = fmt_kst(hist[0]["t"]) if hist else ""
     trend_html = ""
     if trend:
         trend_html = (
-            '<div class="kp-card kp-wrap"><table><thead><tr><th>Asset</th><th class="n">7-day average</th>'
-            '<th class="n">7-day low to high</th><th class="n">30-day average</th><th class="n">30-day low to high</th>'
-            f'</tr></thead><tbody>{"".join(trend)}</tbody></table>'
+            '<div class="kp-card"><table class="kp-t"><thead><tr><th>Asset</th><th class="n">7-day average</th>'
+            '<th class="n">7-day low to high</th>'
+            + ('<th class="n">30-day average</th><th class="n">30-day low to high</th>' if show30 else '')
+            + f'</tr></thead><tbody>{"".join(trend)}</tbody></table>'
             f'{sparkline(hist, "btc", now)}'
             f'<p class="kp-note">Based on {n_hist} readings taken every 2 hours since {E(first)}. '
             'The line shows the Bitcoin premium; the dashed line is 0% (no premium).</p></div>')
@@ -489,12 +500,14 @@ def render(store: dict, markets: dict, now: datetime) -> str:
         if r["href"]:
             q = f'<a href="{E(r["href"])}" lang="en">{q}</a> <span class="kp-note">(Korean page)</span>'
         mrows.append(
-            f'<tr><td>{q}</td><td class="n">{r["yes"]:.1f}%</td><td class="n">{E(level_usd)}</td>'
-            f'<td class="n">{E(level_krw)}</td><td class="n">{pct(dist)} from now</td></tr>')
+            f'<tr><td data-l="Question">{q}</td><td class="n" data-l="Market odds (yes)">{r["yes"]:.1f}%</td>'
+            f'<td class="n" data-l="Price level (USD)">{E(level_usd)}</td>'
+            f'<td class="n" data-l="Same level on Upbit">{E(level_krw)}</td>'
+            f'<td class="n" data-l="Distance">{pct(dist)} from now</td></tr>')
     m_upd = fmt_kst(str(markets.get("updated_at") or "")) if markets.get("updated_at") else ""
     if mrows:
         markets_html = (
-            '<div class="kp-card kp-wrap"><table><thead><tr><th>Market question</th><th class="n">Market odds (yes)</th>'
+            '<div class="kp-card"><table class="kp-t"><thead><tr><th>Market question</th><th class="n">Market odds (yes)</th>'
             '<th class="n">Price level (global, USD)</th><th class="n">Same level on Upbit (KRW)</th>'
             f'<th class="n">Distance</th></tr></thead><tbody>{"".join(mrows)}</tbody></table>'
             f'<p class="kp-note">Odds as of {E(m_upd)}. "Same level on Upbit" applies today\'s exchange rate and today\'s '
