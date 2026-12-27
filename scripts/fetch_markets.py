@@ -1485,13 +1485,27 @@ def build_static_pages() -> None:
         except (OSError, subprocess.SubprocessError) as e:
             print(f"  ! {name} 실패: {e} — 기존 {out} 유지", file=sys.stderr)
 
+    # 영문 카드 1개(/en/korea-premium.html) — 업비트 김치 프리미엄 + 예측 확률의 원화 환산.
+    # 바깥 시세를 못 가져와도 마지막 값으로 페이지를 만들고, 실패해도 이슈 갱신은 계속한다.
+    kp = Path(__file__).resolve().parent / "korea_premium.py"
+    if kp.exists():
+        try:
+            r = subprocess.run([sys.executable, str(kp)], cwd=str(ROOT), timeout=120)
+            if r.returncode == 0:
+                extra += ["en", "data/korea_premium.json"]
+            else:
+                print(f"  ! korea_premium.py 실패(코드 {r.returncode}) — 기존 영문 페이지 유지", file=sys.stderr)
+        except (OSError, subprocess.SubprocessError) as e:
+            print(f"  ! korea_premium.py 실패: {e} — 기존 영문 페이지 유지", file=sys.stderr)
+
     if os.environ.get("GITHUB_ACTIONS") == "true":
         try:
             # data/markets.json 은 일부러 스테이징하지 않는다. 워크플로우가 그 파일의
             # 변경 여부로 커밋 여부를 판단하므로, 미리 stage 하면 '변경 없음'으로 조기 종료된다.
             # weekly/ : build_issue_pages.py 가 주간 리포트의 옛 이슈 링크를 고쳐 둔다(404 방지)
             # articles/ : 지난 날짜형 시황 글의 robots(noindex) 자동 전환(build_articles.sync_robots)
-            paths = ["issues", "og", "sitemap.xml", "index.html", "weekly", "articles"] + extra
+            paths = ["issues", "og", "sitemap.xml", "index.html", "weekly", "articles"] + \
+                [x for x in extra if (ROOT / x).exists()]
             # 코드형 이슈 → 검색어형 주소 기록(scripts/issue_slugs.py)
             if (ROOT / "data" / "issue_slugs.json").exists():
                 paths.append("data/issue_slugs.json")
