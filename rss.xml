@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sun, 27 Dec 2026 10:35:25 +0900</lastBuildDate>
-    <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Sun, 27 Dec 2026 11:13:54 +0900</lastBuildDate>
+    <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -34,6 +34,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>오픈AI 시장점유율 확률 읽는 법 — 오픈라우터 주간 점유율 기준</title>
+      <link>https://yecheukpan.kr/articles/openai-openrouter-market-share-weekly-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/openai-openrouter-market-share-weekly-guide.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <description>오픈AI의 오픈라우터(OpenRouter) 주간 텍스트 요청 점유율을 기준으로 하는 예측 데이터가 있습니다. 12월 14~20일 주간 오픈AI는 17.4%, 딥시크가 38.8%였습니다. 12월 21~27일 주간 &#x27;오픈AI 17.6% 이상&#x27; 확률은 하룻밤 7.0%에서 41.0%로 뛰었습니다. 지표의 정의·판정 기준·읽는 법과 주의점을 정리합니다.</description>
+      <category>AI·테크</category>
+      <category>오픈AI 시장점유율</category>
+      <category>오픈라우터 순위</category>
+      <category>OpenRouter 점유율</category>
+      <category>딥시크 점유율</category>
+      <category>AI 모델 점유율</category>
+      <category>오픈AI 17.6%</category>
+    </item>
+    <item>
+      <title>비트코인 49,414달러 — 5만 달러까지 586달러, 새해 첫날 41.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-49414-december-27-2026-50000-586-dollars-year-end-odds-415.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-49414-december-27-2026-50000-586-dollars-year-end-odds-415.html</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 27일 오전 비트코인은 49,414달러입니다. 24시간 전보다 1.26% 낮고, 장중 50,147달러까지 올랐다가 48,667달러까지 밀렸습니다. &#x27;2027년 1월 1일 50,000달러 이상&#x27; 확률은 41.5%(24시간 −8.5%포인트), &#x27;12월 27일&#x27;은 18.2%입니다. 밤사이 오픈AI 오픈라우터 주간 점유율 17.6% 이상 확률은 7%에서 41%로 뛰었고, 스페이스X 141회 초과는 69.5%입니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 49414</category>
+      <category>비트코인 12월 27일</category>
+      <category>비트코인 5만 달러</category>
+      <category>비트코인 50000 확률</category>
+      <category>2027년 비트코인 전망</category>
+      <category>새해 첫날 비트코인</category>
     </item>
     <item>
       <title>삼성전자·SK하이닉스 중국 공장 미국 장비 라이선스란? VEU 철회·연간 허가와 12월 31일 만료</title>
