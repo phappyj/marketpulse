@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Mon, 28 Dec 2026 10:35:27 +0900</lastBuildDate>
-    <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Mon, 28 Dec 2026 11:12:44 +0900</lastBuildDate>
+    <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -42,6 +42,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>2027년 FOMC 회의 일정과 금리 전망 — 1월 27일 첫 회의, 25bp 인상 확률 89.5%</title>
+      <link>https://yecheukpan.kr/articles/fomc-2027-meeting-calendar-rate-hike-outlook-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/fomc-2027-meeting-calendar-rate-hike-outlook-guide.html</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2027년 FOMC는 1월 26~27일 회의를 시작으로 3월 16~17일, 4월 27~28일, 6월 8~9일, 7월 27~28일, 9월 14~15일, 10월 26~27일(전략회의), 11월 16~17일 열립니다. 기준금리는 4.00~4.25%, 점도표 중간값은 4.6%입니다. 시장 확률은 1월 25bp 인상 89.5%, 3월까지 연속 인상 52.5%입니다.</description>
+      <category>경제·금리</category>
+      <category>FOMC 일정</category>
+      <category>2027 FOMC</category>
+      <category>FOMC 회의 일정</category>
+      <category>1월 FOMC</category>
+      <category>1월 FOMC 날짜</category>
+      <category>연준 금리 인상</category>
+    </item>
+    <item>
+      <title>비트코인 48,771달러 — 배당 마지막 매수일 서울 개장, 5만 달러 확률 34.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-48771-december-28-2026-seoul-open-dividend-last-buy-day-50000-odds-345.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-48771-december-28-2026-seoul-open-dividend-last-buy-day-50000-odds-345.html</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 28일 오전 11시(한국시간) 비트코인은 48,771달러로 24시간 전보다 1.20% 내렸습니다. 새벽 50,436달러에서 오전 48,750달러까지 밀렸습니다. &#x27;1월 1일 50,000달러 이상&#x27; 확률은 34.5%(24시간 −7.0%포인트), 오늘 마감 질문은 17.0%입니다. 코스피는 5,173.20(−1.40%)으로 출발해 5,180.50입니다. H200 12월 임대 5.50달러 이상 확률은 35.3%로 뛰었습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 48771</category>
+      <category>비트코인 12월 28일</category>
+      <category>비트코인 5만 달러</category>
+      <category>비트코인 50000 확률</category>
+      <category>비트코인 오전 시황</category>
+      <category>배당 마지막 매수일</category>
     </item>
     <item>
       <title>연말 배당락일·배당 마지막 매수일 계산법 — 2026년 12월 29일 배당락과 기준일 확인</title>
