@@ -528,14 +528,14 @@ def flow_section(it: dict, pts: list, asof: str = "") -> str:
         rec = f"""
         <table class="ip-hist">
           <caption>예측판 하루 기록 (그날 마지막 값, 최근 {min(len(pts), 10)}일)</caption>
-          <thead><tr><th>날짜</th><th>YES</th><th>전날 대비</th></tr></thead>
+          <thead><tr><th>날짜</th><th>시장이 본 확률</th><th>전날 대비</th></tr></thead>
           <tbody>{history_rows(pts)}</tbody>
         </table>"""
     return f"""
       <section class="ip-sec" id="flow">
         <h2>확률 흐름</h2>
         <table class="ip-flow">
-          <caption>YES 확률 — 지금과 이전 시점</caption>
+          <caption>시장이 본 확률 — 지금과 이전 시점</caption>
           <thead><tr>{head_row}</tr></thead>
           <tbody><tr>{val_row}</tr></tbody>
         </table>
@@ -607,7 +607,7 @@ def summary_line(it: dict) -> str:
         tone = "가능성은 낮게 보지만 변수는 남아 있는 구간입니다"
     else:
         tone = "시장은 사실상 어렵다고 보고 있는 구간입니다"
-    return (f"<strong>{E(title)}</strong> — 시장이 매긴 YES 확률은 "
+    return (f"<strong>{E(title)}</strong> — 시장이 본 확률은 "
             f"<strong data-live-pct>{num1(yes)}%</strong>로, {tone}. "
             f"24시간 <span data-live-d24t>{delta_txt(it.get('change_24h'))}</span>, "
             f"마감 {E(end_kr(it.get('end_date', '')))}.")
@@ -727,7 +727,7 @@ def twin_section(it: dict, twins: list, data: dict) -> str:
             f'<td>{src_tag(x)} {E(SL.label(source_of(x)))} · {E(SL.fresh(source_of(x)))} · {E(asof)} 기준</td></tr>')
     try:
         gap = abs(float(it.get("yes") or 0) - float(twins[0].get("yes") or 0))
-        gap_txt = (f"두 출처의 YES 확률 차이는 {num1(gap)}%p입니다. 같은 질문이라도 참가자와 갱신 주기가 달라 "
+        gap_txt = (f"두 출처에서 시장이 본 확률 차이는 {num1(gap)}%p입니다. 같은 질문이라도 참가자와 갱신 주기가 달라 "
                    "값이 조금씩 다를 수 있으므로, 차이가 크게 벌어질 때는 기준 시각을 먼저 확인해 주세요.")
     except (TypeError, ValueError):
         gap_txt = ""
@@ -737,8 +737,8 @@ def twin_section(it: dict, twins: list, data: dict) -> str:
         <p>같은 질문을 다른 공개 예측 데이터도 따로 집계하고 있어, 페이지를 둘로 나누지 않고 이 페이지에서 함께 보여 줍니다.</p>
         <div class="ref-wrap">
         <table class="ip-hist ip-group">
-          <caption>같은 질문의 출처별 YES 확률</caption>
-          <thead><tr><th>질문</th><th>YES</th><th>24시간</th><th>출처 · 기준 시각</th></tr></thead>
+          <caption>같은 질문, 출처별로 시장이 본 확률</caption>
+          <thead><tr><th>질문</th><th>시장이 본 확률</th><th>24시간</th><th>출처 · 기준 시각</th></tr></thead>
           <tbody>{"".join(rows)}</tbody>
         </table>
         </div>
@@ -931,7 +931,7 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
       </section>"""
 
     # 퍼가기 바 — 확률 숫자와 24시간 변동을 그대로 요약해 복사한다.
-    share_txt = f"시장이 매긴 YES 확률 {num1(yes)}%"
+    share_txt = f"시장이 본 확률 {num1(yes)}%"
     if d24 is not None:
         share_txt += f" · 24시간 {delta_txt(d24)}"
     sh_bar = share_bar(title, share_txt, canonical, ident=slug)
@@ -961,7 +961,7 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
 
       <div class="ip-prob"{live_attr}>
         <div class="ip-prob-main">
-          <span class="ip-lb">🌐 글로벌 시장 확률 · YES</span>
+          <span class="ip-lb">🌐 시장이 본 확률</span>
           <span class="fresh-tag {fresh_cls}" data-live-fresh>{E(fresh)}</span>
           <div class="ip-num"><span data-live-yes>{num1(yes)}</span><small>%</small></div>
           <span class="ip-no">NO <b data-live-no>{num1(no)}%</b></span>
@@ -1056,7 +1056,7 @@ def render_issue(it: dict, items: list, data: dict, slug_map: dict, hist: dict |
 """
     return head(page_title, desc, canonical, "article",
                 json.dumps(ld, ensure_ascii=False, indent=2),
-                og_image=og_url, og_alt=f"{title} — 글로벌 시장 확률 {num1(yes)}%",
+                og_image=og_url, og_alt=f"{title} — 시장이 본 확률 {num1(yes)}%",
                 robots=robots_doc) + body + FOOT
 
 
@@ -1142,7 +1142,7 @@ def render_ended(key: str, slug: str, ent: dict, items: list, slug_map: dict, da
         </p>
       </header>
 
-      <p class="ip-summary">마지막 기록({E(short_date(last[0]))})의 YES 확률은 <strong>{num1(last[1])}%</strong>였습니다.
+      <p class="ip-summary">마지막 기록({E(short_date(last[0]))})에 시장이 본 확률은 <strong>{num1(last[1])}%</strong>였습니다.
         {E(last_price_note(float(last[1])))}. 실제 결과는 원문 시장의 판정을 따르며, 예측판은 결과를 판정하지 않습니다.</p>
 
       <section class="ip-sec">
@@ -1150,7 +1150,7 @@ def render_ended(key: str, slug: str, ent: dict, items: list, slug_map: dict, da
         <p>{E(history_sentence(pts))}</p>
         <table class="ip-hist">
           <caption>예측판 하루 기록 (그날 마지막 값, 최근 {min(len(pts), 10)}일)</caption>
-          <thead><tr><th>날짜</th><th>YES</th><th>전날 대비</th></tr></thead>
+          <thead><tr><th>날짜</th><th>시장이 본 확률</th><th>전날 대비</th></tr></thead>
           <tbody>{history_rows(pts)}</tbody>
         </table>
       </section>
@@ -1200,7 +1200,7 @@ def group_observations(members: list, today: str = "") -> list:
     out = []
     ranked = sorted(members, key=lambda m: -(float(m.get("yes") or 0)))
     hi, lo = ranked[0], ranked[-1]
-    out.append(f"YES 확률이 가장 높은 질문은 '{pretty_title(hi.get('title', '')).rstrip('?')}' {num1(hi.get('yes'))}%, "
+    out.append(f"시장이 본 확률이 가장 높은 질문은 '{pretty_title(hi.get('title', '')).rstrip('?')}' {num1(hi.get('yes'))}%, "
                f"가장 낮은 질문은 '{pretty_title(lo.get('title', '')).rstrip('?')}' {num1(lo.get('yes'))}%입니다.")
     movers = [m for m in members if m.get("change_24h") is not None]
     if movers:
@@ -1294,7 +1294,7 @@ def group_change_summary(members: list) -> str:
             parts.append(f"1주 변동이 가장 큰 질문은 '{tt}'{FAM.josa(tt, '으로', '로')} {delta_txt(mw[1])}입니다.")
     ys = [f(m.get("yes")) for m in members if f(m.get("yes")) is not None]
     if ys:
-        parts.append(f"이 묶음의 YES 확률 평균은 {sum(ys) / len(ys):.1f}%입니다.")
+        parts.append(f"이 묶음에서 시장이 본 확률 평균은 {sum(ys) / len(ys):.1f}%입니다.")
     return " ".join(parts)
 
 
@@ -1373,13 +1373,13 @@ def group_reports(members: list) -> str:
       </section>"""
 
 
-def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
+def render_group(fid: str, members: list, data: dict, slug_map: dict, noindex: bool = False) -> str:
     _, name, page_h1, intro = FAM.FAMILY_BY_ID[fid]
     slug = FAM.group_slug(fid)
     canonical = f"{SITE}/issues/{slug}.html"
     page_title = f"{name} 확률 — 지금 열린 질문 {len(members)}개 모아보기 | 예측판"
     desc = (f"{name} 관련 시장 확률 질문 {len(members)}개를 한 곳에 모은 주제 허브입니다. "
-            "질문별 YES 확률·마감·판정 방식과 확률을 읽는 해설을 함께 정리했습니다.")
+            "질문별로 시장이 본 확률·마감·판정 방식과 확률을 읽는 해설을 함께 정리했습니다.")
     today = str(data.get("updated_at") or "")[:10]
     updated_day = today or "—"
     ms = sorted(members, key=lambda m: -(float(m.get("yes") or 0)))
@@ -1444,8 +1444,8 @@ def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
         <h2>지금 열려 있는 질문 {len(members)}개</h2>
         <div class="ref-wrap">
         <table class="ip-hist ip-group">
-          <caption>{E(name)} 질문 — YES 확률 높은 순</caption>
-          <thead><tr><th>질문</th><th>YES</th><th>24시간</th><th>마감</th><th>판정 방식</th><th>출처</th></tr></thead>
+          <caption>{E(name)} 질문 — 시장이 본 확률 높은 순</caption>
+          <thead><tr><th>질문</th><th>시장이 본 확률</th><th>24시간</th><th>마감</th><th>판정 방식</th><th>출처</th></tr></thead>
           <tbody>{"".join(rows)}</tbody>
         </table>
         </div>
@@ -1486,7 +1486,8 @@ def render_group(fid: str, members: list, data: dict, slug_map: dict) -> str:
   </article>
 </main>
 """
-    return head(page_title, desc, canonical, "website", json.dumps(ld, ensure_ascii=False, indent=2)) + body + FOOT
+    return head(page_title, desc, canonical, "website", json.dumps(ld, ensure_ascii=False, indent=2),
+                robots=("noindex,follow" if noindex else "index,follow,max-image-preview:large")) + body + FOOT
 
 
 def groups_hub_block(fam_groups: dict) -> str:
@@ -1527,10 +1528,10 @@ def ended_hub_block(ended: list) -> str:
 def render_hub(items: list, data: dict, slug_map: dict, ended: list | None = None,
                fam_groups: dict | None = None, reps: set[str] | None = None) -> str:
     canonical = f"{SITE}/issues/"
-    title = "이슈 전체 — 금리·코인·AI·글로벌 시장 확률 목록 | 예측판"
+    title = "이슈 전체 — 금리·코인·AI, 시장이 본 확률 목록 | 예측판"
     desc = (
         f"예측판이 정리한 시장 확률 이슈 {len(items)}개의 목록입니다. "
-        "미국 금리, 비트코인·이더리움, AI 기업가치, 중동·유럽 이슈를 주제별 허브로 묶어 "
+        "미국 금리·물가, 비트코인·이더리움, AI·GPU 시세, 스페이스X 이슈를 주제별 허브로 묶어 "
         "공개 확률과 24시간 변동을 한눈에 보고 상세 해설로 이동하세요."
     )
     ld = {
@@ -1600,7 +1601,7 @@ def render_hub(items: list, data: dict, slug_map: dict, ended: list | None = Non
         </p>
       </header>
 
-      <p>금리·코인·AI·글로벌 이슈마다 해외 공개 예측 데이터(글로벌 예측시장 참가자들이 매긴 값)의 YES 확률과 24시간 변동을 정리했습니다.
+      <p>금리·코인·AI·글로벌 이슈마다 해외 공개 예측 데이터(글로벌 예측시장 참가자들이 매긴 값)에서 시장이 본 확률과 24시간 변동을 정리했습니다.
         이슈를 누르면 배경 해설, 1주·1개월 변화, 마감일, 원문 질문까지 담은 상세 페이지로 이동합니다.
         홈(<a href="/">yecheukpan.kr</a>)에서는 같은 이슈를 1분 단위 실시간 확률과 한줄 투표로 볼 수 있습니다.</p>
       {fam_note}
@@ -1677,7 +1678,8 @@ def articles_by_issue() -> dict:
     out: dict = {}
     if articles_lib is not None:
         try:
-            for a in articles_lib.articles():
+            # 2026-12-28: 색인하는 심층 가이드만 잇는다(날짜형 시황 글은 noindex 라 목록·역링크에서 뺀다)
+            for a in articles_lib.guides():
                 for k in a.get("related_keys") or []:
                     out.setdefault(str(k), []).append(a)
         except Exception as e:  # noqa: BLE001
@@ -1710,7 +1712,7 @@ def reports_section(it: dict) -> str:
     more = (f'<p class="ip-small">해설 아티클 {len(arts)}편 중 {min(4, len(arts))}편입니다. '
             '<a href="/articles/">확률 리포트 전체 보기 →</a></p>')
     return f"""      <section class="ip-sec" id="reports">
-        <h2>이 이슈를 다룬 확률 리포트 <span class="ip-cnt">{len(arts)}편</span></h2>
+        <h2>이 이슈와 관련된 심층 가이드 <span class="ip-cnt">{len(arts)}편</span></h2>
         <ul class="ip-related">
 {rows}
         </ul>
@@ -1736,8 +1738,8 @@ def _read_minutes(a: dict) -> int:
 
 
 def home_reports_strip(items: list) -> str:
-    """홈 첫 화면(주간 배너 아래) 한 줄 짜리 '오늘의 리포트' 띠."""
-    arts = articles_lib.articles() if articles_lib is not None else []
+    """홈 첫 화면(주간 배너 아래) 한 줄 짜리 '심층 가이드' 띠 — 2026-12-28부터 가이드만."""
+    arts = articles_lib.guides() if articles_lib is not None else []
     if not arts:
         return "<!-- HOME_REPORTS_START --><!-- HOME_REPORTS_END -->"
     links = []
@@ -1749,8 +1751,8 @@ def home_reports_strip(items: list) -> str:
         )
     return (
         '<!-- HOME_REPORTS_START -->\n'
-        '        <div class="hrep" aria-label="최신 확률 리포트">\n'
-        '          <span class="hrep-lb">오늘의 리포트</span>\n'
+        '        <div class="hrep" aria-label="심층 가이드">\n'
+        '          <span class="hrep-lb">심층 가이드</span>\n'
         '          <div class="hrep-list">' + "".join(links) +
         f'\n            <a class="hrep-all" href="/articles/" data-yp-link="home_top_all">전체 {len(arts)}편 →</a>\n'
         '          </div>\n'
@@ -1760,8 +1762,8 @@ def home_reports_strip(items: list) -> str:
 
 
 def home_reads_block(items: list, count: int) -> str:
-    """홈 목록 아래 — 주제가 다른 리포트 3편 + 주간 리포트·수다방·이슈 전체."""
-    arts = articles_lib.articles() if articles_lib is not None else []
+    """홈 목록 아래 — 주제가 다른 심층 가이드 3편 + 주간 리포트·수다방·이슈 전체."""
+    arts = articles_lib.guides() if articles_lib is not None else []
     if not arts:
         return "<!-- HOME_READS_START --><!-- HOME_READS_END -->"
     picked, seen = [], set()
@@ -1791,7 +1793,7 @@ def home_reads_block(items: list, count: int) -> str:
         '<!-- HOME_READS_START -->\n'
         '        <section class="hreads" aria-labelledby="hreads-t">\n'
         '          <div class="hreads-head">\n'
-        '            <h2 id="hreads-t">확률 리포트 — 숫자의 배경까지</h2>\n'
+        '            <h2 id="hreads-t">심층 가이드 — 숫자를 읽는 법</h2>\n'
         '            <a href="/articles/" data-yp-link="home_reads_all">리포트 전체 →</a>\n'
         '          </div>\n'
         '          <ul class="hreads-list">' + "".join(cards) + '\n          </ul>\n'
@@ -1835,12 +1837,12 @@ def home_grid_static(items: list, slug_map: dict, data: dict) -> str:
             continue
         rows.append(
             f'<li><a href="issues/{E(slug)}.html"><span>{E(pretty_title(it.get("title", "")))}</span>'
-            f'<b>YES {num1(float(it.get("yes") or 0))}%</b></a></li>'
+            f'<b>{num1(float(it.get("yes") or 0))}%</b></a></li>'
         )
     label = data.get("updated_label") or ""
     return (
         '<!-- HOME_GRID_START -->'
-        f'<p class="ip-small">시장 확률 기준 {E(label)} · 이슈 {len(rows)}개</p>'
+        f'<p class="ip-small">시장이 본 확률 · {E(label)} 기준 · 이슈 {len(rows)}개</p>'
         '<ul class="pgrid-static">' + "".join(rows) + '</ul>'
         '<!-- HOME_GRID_END -->'
     )
@@ -1866,7 +1868,7 @@ def home_hot_static(items: list, slug_map: dict) -> str:
     return "<!-- HOME_HOT_START -->" + "".join(
         f'<li><span class="rk">{i}</span><span class="hot-t">'
         f'<a class="ti" href="issues/{E(slug_map[x["key"]])}.html">{E(pretty_title(x.get("title", "")))}</a>'
-        f'<span class="mt">{E(CAT_LABEL.get(x.get("category"), "기타"))} · YES <b>{num1(x.get("yes"))}%</b></span>'
+        f'<span class="mt">{E(CAT_LABEL.get(x.get("category"), "기타"))} · 시장이 본 확률 <b>{num1(x.get("yes"))}%</b></span>'
         f'</span></li>'
         for i, x in enumerate(pool[:5], 1)) + "<!-- HOME_HOT_END -->"
 
@@ -2096,12 +2098,18 @@ def main() -> int:
     fam_groups = {f: [m for m in ms if m["key"] in slug_map] for f, ms in FAM.groups(items).items()}
     # 대표 이슈(15~20개) — 색인 유지 + 심층 보강. 나머지 이슈는 noindex,follow(허브로 연결)
     reps = DEPTH.representative_keys([it for it in items if it["key"] not in dup_of])
+    # 정치 결과·분쟁 질문(FAM.is_sensitive) — noindex, 홈·허브 목록·sitemap 제외(2026-12-28)
+    hidden = {it["key"] for it in items if FAM.is_sensitive(it)}
+    items_pub = [it for it in items if it["key"] not in hidden]
+    fam_pub = {f: ms for f, ms in fam_groups.items() if f not in FAM.SENSITIVE_FAMILIES}
+    ended_pub = [r for r in ended if not FAM.is_sensitive(dict(r[2].get("meta") or {}, key=r[0]))]
     indexed_live = {slug_map[it["key"]] for it in items
-                    if it["key"] not in dup_of and DEPTH.is_representative(it, reps)}
+                    if it["key"] not in dup_of and it["key"] not in hidden
+                    and DEPTH.is_representative(it, reps)}
 
     if args.sitemap_only:
-        indexed_ended = {slug for _, slug, _ in ended if page_is_indexable(slug)}
-        sitemap = render_sitemap(items, data, slug_map, ended, fam_groups, indexed_live, indexed_ended)
+        indexed_ended = {slug for _, slug, _ in ended_pub if page_is_indexable(slug)}
+        sitemap = render_sitemap(items, data, slug_map, ended, fam_pub, indexed_live, indexed_ended)
         if args.dry_run:
             print("(dry-run: sitemap.xml 을 쓰지 않았습니다)")
             return 0
@@ -2120,24 +2128,32 @@ def main() -> int:
             continue
         rep = DEPTH.is_representative(it, reps)
         tw = twins_of.get(it["key"])
-        doc = render_issue(it, items, data, link_map, hist, fam_groups, rep=rep, noindex=not rep, twins=tw)
+        sens = it["key"] in hidden
+        # 민감 주제가 아닌 페이지의 '관련 이슈'에는 민감 주제 질문을 걸지 않는다.
+        pool = items if sens else items_pub
+        doc = render_issue(it, pool, data, link_map, hist, fam_groups, rep=rep,
+                           noindex=(not rep) or sens, twins=tw)
         # 대표여도 본문이 1,500자 미만이면 색인하지 않는다(P0 색인 정리 규칙).
-        if rep and main_text_len(doc) < DEPTH.THIN_CHARS:
-            doc = render_issue(it, items, data, link_map, hist, fam_groups, rep=rep, noindex=True, twins=tw)
+        if rep and not sens and main_text_len(doc) < DEPTH.THIN_CHARS:
+            doc = render_issue(it, pool, data, link_map, hist, fam_groups, rep=rep, noindex=True, twins=tw)
             indexed_live.discard(slug_map[it["key"]])
         pages[f"{slug_map[it['key']]}.html"] = doc
     indexed_ended: set[str] = set()
     for key, slug, ent in ended:
-        doc = render_ended(key, slug, ent, items, link_map, data, noindex=False)
-        if main_text_len(doc) < DEPTH.THIN_CHARS:
-            doc = render_ended(key, slug, ent, items, link_map, data, noindex=True)
+        sens = FAM.is_sensitive(dict(ent.get("meta") or {}, key=key))
+        doc = render_ended(key, slug, ent, items_pub, link_map, data, noindex=sens)
+        if sens:
+            pass  # 민감 주제 마감 기록은 색인하지 않는다
+        elif main_text_len(doc) < DEPTH.THIN_CHARS:
+            doc = render_ended(key, slug, ent, items_pub, link_map, data, noindex=True)
         else:
             indexed_ended.add(slug)
         pages[f"{slug}.html"] = doc
     for fid, ms in fam_groups.items():
-        pages[f"{FAM.group_slug(fid)}.html"] = render_group(fid, ms, data, link_map)
-    pages["index.html"] = render_hub(items, data, link_map, ended, fam_groups, reps)
-    sitemap = render_sitemap(items, data, slug_map, ended, fam_groups, indexed_live, indexed_ended)
+        pages[f"{FAM.group_slug(fid)}.html"] = render_group(fid, ms, data, link_map,
+                                                           noindex=fid in FAM.SENSITIVE_FAMILIES)
+    pages["index.html"] = render_hub(items_pub, data, link_map, ended_pub, fam_pub, reps)
+    sitemap = render_sitemap(items, data, slug_map, ended, fam_pub, indexed_live, indexed_ended)
 
     if dup_of:
         print("  · 같은 질문 합침: " + ", ".join(f"{d} → {p}" for d, p in dup_of.items()))
@@ -2159,8 +2175,8 @@ def main() -> int:
 
     # 이슈별 OG 이미지 + index.html 초기 문구의 이슈 수 동기화
     build_og_images(items, slug_map, data)
-    sync_index_count(len(items))
-    sync_index_home(items, link_map, data)
+    sync_index_count(len(items_pub))
+    sync_index_home(items_pub, link_map, data)
 
     # 사라진 이슈 페이지 정리 — 지우지 않고 "새 주소로 이동" 안내 페이지로 바꾼다.
     # (검색엔진·블로그·X에 남은 구 주소가 404가 되지 않도록)

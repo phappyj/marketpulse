@@ -109,7 +109,7 @@ WATCH = [
         title="12월 FOMC, 기준금리 0.25%p 인상?",
         explain=(
             "미 연준(Fed)이 12월 8~9일 FOMC 회의에서 정책금리(연방기금금리 상단)를 0.25%p(25bp) "
-            "올릴 확률입니다. YES 확률이 90%를 넘는다는 것은 시장 참가자 대다수가 인상을 기정사실로 "
+            "올릴 확률입니다. 시장이 본 확률이 90%를 넘는다는 것은 시장 참가자 대다수가 인상을 기정사실로 "
             "보고 있다는 뜻으로, 이미 주가·채권금리·달러에 상당 부분 반영됐을 가능성이 큽니다."
         ),
         watch=(
@@ -609,7 +609,7 @@ def auto_explain(row: dict, cat_label: str) -> str:
     ]
     if abs(row["change_24h"]) >= 1:
         direction = "상승" if row["change_24h"] > 0 else "하락"
-        parts.append(f"최근 24시간 동안 YES 확률이 {abs(row['change_24h']):.1f}%p {direction}했습니다.")
+        parts.append(f"최근 24시간 동안 시장이 본 확률이 {abs(row['change_24h']):.1f}%p {direction}했습니다.")
     return " ".join(parts)
 
 
@@ -719,6 +719,12 @@ def pick_featured(items: list[dict], limit: int = 3) -> list[str]:
     # 해설이 붙은 큐레이션 항목을 먼저, 자동 선별(auto) 항목은 뒤로 — TOP 3는 해설 품질 우선.
     ranked = sorted(items, key=lambda it: (bool(it.get("auto")), not it.get("no_feature"), -score(it)))
     ranked = [it for it in ranked if not it.get("no_feature")]
+    # 2026-12-28: 정치 결과·분쟁 질문은 홈 TOP 3 에 올리지 않는다(scripts/issue_families.is_sensitive).
+    try:
+        import issue_families  # 같은 scripts/ 폴더
+        ranked = [it for it in ranked if not issue_families.is_sensitive(it)]
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! 민감 주제 판정 실패: {e}", file=sys.stderr)
     chosen, per_cat = [], {}
     # 1차: 카테고리 다양성 확보
     for item in ranked:
@@ -1452,7 +1458,10 @@ def build_static_pages() -> None:
         import build_articles  # 같은 scripts/ 폴더
         n = build_articles.sync_robots()
         if n:
-            print(f"  · 아티클 robots 전환 {n}개(지난 시황 noindex · 기간 규칙 articles_lib)")
+            print(f"  · 아티클 robots 전환 {n}개(날짜형 시황 noindex · 규칙 articles_lib.is_indexable)")
+        # 아티클 목록(/articles/)도 같은 규칙(심층 가이드만)으로 맞춘다.
+        if build_articles.write_index():
+            print("  · articles/index.html 갱신(심층 가이드 목록)")
     except Exception as e:  # noqa: BLE001 — 실패해도 이슈 갱신은 계속한다
         print(f"  ! 아티클 robots 정리 실패: {e}", file=sys.stderr)
     script = Path(__file__).resolve().parent / "build_issue_pages.py"
@@ -1606,6 +1615,13 @@ def main() -> int:
             it["page"] = issue_slugs.slug_for(it, rec)
     except Exception as e:  # noqa: BLE001 — 주소 계산 실패가 데이터 갱신을 막지는 않는다
         print(f"  ! 이슈 주소(page) 계산 실패: {e}", file=sys.stderr)
+    # 홈 목록에서 뺄 질문(정치 결과·분쟁) — app.js 가 목록·TOP 3·인기 TOP 5 에서 거른다(2026-12-28).
+    try:
+        import issue_families  # 같은 scripts/ 폴더
+        for it in data.get("items") or []:
+            it["hide_home"] = bool(issue_families.is_sensitive(it))
+    except Exception as e:  # noqa: BLE001 — 판정 실패가 데이터 갱신을 막지는 않는다
+        print(f"  ! 홈 목록 제외(hide_home) 판정 실패: {e}", file=sys.stderr)
     print(f"[5/5] {len(items)}개 항목 / TOP3: {', '.join(data['featured'])}")
     print("  → 출처: " + ", ".join(f"{s['label']} {s['count']}개" for s in data["sources"]))
 

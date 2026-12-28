@@ -100,6 +100,16 @@ def same_question_map(items: list) -> dict:
     return out
 
 
+# 2026-12-28: 정치 결과(퇴임·선거)와 전쟁·분쟁 질문은 페이지는 남기되 색인하지 않고(noindex,follow)
+# 홈 목록·이슈 허브 목록·sitemap 에서 뺀다(AdSense '가치가 별로 없는 콘텐츠'·민감 주제 대응).
+SENSITIVE_FAMILIES = {"conflict", "elections"}
+
+
+def is_sensitive(it: dict) -> bool:
+    """정치 결과·분쟁 질문인지(SENSITIVE_FAMILIES)."""
+    return family_of(it) in SENSITIVE_FAMILIES
+
+
 def group_slug(fid: str) -> str:
     return f"group-{fid}"
 
@@ -288,7 +298,7 @@ def compare_sentence(it: dict, members: list) -> str:
         pos = "가장 낮습니다"
     else:
         pos = f"{r + 1}번째로 높습니다"
-    s = f"같은 {name} 질문 {len(members)}개 가운데 이 질문의 YES 확률이 {pos}."
+    s = f"같은 {name} 질문 {len(members)}개 가운데 이 질문에서 시장이 본 확률이 {pos}."
     near = []
     if r > 0:
         up = ranked[r - 1]
@@ -334,7 +344,7 @@ def data_watch(it: dict, pts: list) -> str:
     out = []
     d1w, d24 = _f(it.get("change_1w")), _f(it.get("change_24h"))
     if d1w is not None and abs(d1w) >= 3:
-        out.append(f"지난 1주 사이 YES 확률이 {_n1(abs(d1w))}%p {'올랐습니다' if d1w > 0 else '내렸습니다'}"
+        out.append(f"지난 1주 사이 시장이 본 확률이 {_n1(abs(d1w))}%p {'올랐습니다' if d1w > 0 else '내렸습니다'}"
                    + (f"(24시간 {('+' if d24 > 0 else '−') + _n1(abs(d24))}%p)." if d24 not in (None, 0) and abs(d24) >= 0.5 else "."))
     elif d24 is not None and abs(d24) >= 2:
         out.append(f"최근 24시간 사이 {_n1(abs(d24))}%p {'올라' if d24 > 0 else '내려'} 하루 움직임이 큰 편입니다.")

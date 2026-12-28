@@ -135,7 +135,7 @@ FAMILY_BACKGROUND = {
         "전망이 함께 확률을 움직입니다."
     ),
     "": (
-        "해외 공개 예측 데이터에서 이 질문의 YES 확률이 어떻게 매겨지고 있는지, 최근 며칠 사이 "
+        "해외 공개 예측 데이터에서 이 질문에서 시장이 본 확률이 어떻게 매겨지고 있는지, 최근 며칠 사이 "
         "어느 방향으로 움직였는지를 정리한 페이지입니다. 원문 질문의 판정 조건과 마감일을 함께 "
         "확인하면 숫자를 훨씬 정확하게 읽을 수 있습니다."
     ),
@@ -327,9 +327,9 @@ def recent_comment(it: dict, pts: list) -> str:
     if d1w is not None:
         bits.append(f"지난 1주 {_signed(d1w)}")
     if bits:
-        out.append(f"현재 YES 확률은 {yes}%이고, " + " · ".join(bits) + "입니다.")
+        out.append(f"현재 시장이 본 확률은 {yes}%이고, " + " · ".join(bits) + "입니다.")
     else:
-        out.append(f"현재 YES 확률은 {yes}%입니다.")
+        out.append(f"현재 시장이 본 확률은 {yes}%입니다.")
     if it.get("change_1m") is not None:
         out.append(f"1개월 전과 비교하면 {_signed(it.get('change_1m'))} 차이입니다.")
     # 거래량·유동성 숫자는 공개 화면에 쓰지 않는다(2026-12-21, 애드센스 재심사 전 정리 —
@@ -356,7 +356,7 @@ def faq(it: dict, kind_label: str, kind_text: str, end_kr_txt: str) -> list[tupl
     yes = float(it.get("yes") or 0)
     qa: list[tuple[str, str]] = []
     qa.append((
-        f"‘{title}’의 YES 확률 {_n1(yes)}%는 무슨 뜻인가요?",
+        f"‘{title}’에서 시장이 본 확률 {_n1(yes)}%는 무슨 뜻인가요?",
         f"해외 공개 예측 데이터에서 이 질문의 YES가 {_n1(yes)}%로 매겨져 있다는 뜻입니다. "
         f"참가자들이 같은 판단을 {_n1(yes)}%의 비중으로 ‘그렇다’고 본다는 의미이며, 결과를 "
         "보장하는 예측이 아닙니다.",

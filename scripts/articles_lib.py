@@ -181,16 +181,31 @@ def index_until(a: dict) -> date | None:
     return ev + timedelta(days=NEWS_FRESH_DAYS) if ev else None
 
 
+# 2026-12-28 AdSense '가치가 별로 없는 콘텐츠' 2차 대응: 날짜가 박힌 자동 시황 글은 기간과 상관없이
+# 색인하지 않는다(noindex,follow · sitemap·홈·목록에서 제외). 색인·목록에는 심층 가이드만 남긴다.
+# 새 글도 build_articles.py 가 같은 규칙으로 robots 를 쓰고, 2시간 갱신(sync_robots)이 이미 쓰인 페이지를 맞춘다.
+# (index_until · event_day 는 운영 참고용으로 남겨 두되 색인 판정에는 쓰지 않는다.)
+GUIDES_ONLY = True
+
+
 def is_indexable(a: dict, today: date | None = None) -> bool:
-    """개별 아티클 페이지를 색인할지(robots index + sitemap)."""
+    """개별 아티클 페이지를 색인할지(robots index + sitemap) — 심층 가이드만."""
     if is_daily(a):
         return False
     if is_evergreen(a):
         return True
+    if GUIDES_ONLY:
+        return False
     until = index_until(a)
     if until is None:
         return False   # 날짜를 못 읽는 뉴스형 글은 보수적으로 색인하지 않는다
     return (today or _kst_today()) <= until
+
+
+def guides(items: list | None = None) -> list:
+    """색인·목록에 남는 심층 가이드(최신 우선)."""
+    items = articles() if items is None else items
+    return [a for a in items if is_indexable(a)]
 
 
 SERIES = [
@@ -245,7 +260,8 @@ def daily_weeks(items: list | None = None) -> list:
         w["items"].sort(key=lambda a: (str(a.get("published") or ""), str(a.get("data_as_of") or ""),
                                        str(a.get("slug"))))
         # 하루 기록이 충분하고, 그 주가 끝난 지 DIGEST_FRESH_DAYS 일이 안 지난 묶음만 색인(2026-12-24)
-        w["indexable"] = (len(w["items"]) >= DIGEST_MIN
+        # 2026-12-28: 하루 기록을 모은 주간 묶음도 날짜형 자동 글이라 색인하지 않는다(GUIDES_ONLY).
+        w["indexable"] = (not GUIDES_ONLY and len(w["items"]) >= DIGEST_MIN
                           and _kst_today() <= w["end"] + timedelta(days=DIGEST_FRESH_DAYS))
     return out
 

@@ -131,7 +131,7 @@ ABOUT = """    <h1>서비스 소개</h1>
 
     <h2>확률 카드 퍼가기</h2>
     <p>이슈 상세 페이지의 <strong>‘이 확률 카드 퍼가기’</strong>에서 코드를 복사해, HTML을 붙일 수 있는 곳에 넣으면
-      아래처럼 이슈의 YES 확률·24시간 변동·출처가 담긴 카드가 표시됩니다. 카드를 누르면 예측판의 해당 이슈 페이지로 이동합니다.</p>
+      아래처럼 이슈에서 시장이 본 확률·24시간 변동·출처가 담긴 카드가 표시됩니다. 카드를 누르면 예측판의 해당 이슈 페이지로 이동합니다.</p>
     <div class="emb-prev">
       <iframe src="/embed.html?id=fed-dec-hike" width="100%" height="180"
               title="퍼가기 카드 예시 — 12월 FOMC 금리" loading="lazy" scrolling="no"></iframe>

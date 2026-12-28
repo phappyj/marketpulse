@@ -686,8 +686,10 @@ def render_card(a: dict, idx: dict) -> str:
 
 
 def render_index(items: list, doc: dict, idx: dict, weeks: list | None = None) -> str:
-    # 하루 시황 기록은 카드로 늘어놓지 않고 아래 '주간 묶음' 목록으로 보여 준다.
-    items = [a for a in items if not articles_lib.is_daily(a)]
+    # 2026-12-28: 목록에는 색인하는 심층 가이드만 싣는다. 날짜형 시황 글·주간 묶음은 목록에서 뺀다
+    # (페이지 자체는 noindex,follow 로 남고, 각 글 안의 링크로는 계속 열린다).
+    items = articles_lib.guides(items)
+    weeks = []
     url = f"{SITE}/articles/"
     title = "확률 리포트 — 시장 확률로 읽는 금리·코인 해설 | 예측판"
     desc = ("금리·코인·AI 이슈를 글로벌 예측시장의 확률 데이터로 풀어 쓰는 예측판의 검색형 해설 아카이브입니다. "
@@ -761,7 +763,7 @@ def render_index(items: list, doc: dict, idx: dict, weeks: list | None = None) -
           ③ 배경과 상반된 시각 ④ 리스크·관전 포인트 ⑤ 자주 묻는 질문 순서로 정리합니다.
           수치는 해외 공개 예측 데이터가 공개한 값을 그대로 옮긴 것이며, 글마다 데이터 기준 시각을 밝힙니다.
           글은 <strong>속보형(짧은 수치 정리) · 해설형(배경·상반된 시각) · 심층 가이드(방법·기준 설명)</strong> 세 가지
-          포맷으로 나뉩니다. 비트코인·코스피 같은 하루짜리 시황 기록은 주 단위 묶음 페이지로 모아 보여 줍니다.</p>
+          포맷으로 나뉩니다. 이 목록에는 날짜가 지나도 그대로 읽을 수 있는 <strong>심층 가이드</strong>만 싣습니다.</p>
         <p><strong>누가 쓰나요</strong> — 예측판 운영자가 직접 작성하고 검토합니다. 자동 번역문을 그대로 싣지 않으며,
           모든 글에 작성자·발행일·최종 수정일과 출처, 문의 창구를 표시합니다. 편집 원칙과 AI 보조 사용 안내는 <a href="/about.html">서비스 소개</a>에 있습니다.</p>
         <p><strong>무엇을 하지 않나요</strong> — 베팅·거래·투자 권유는 하지 않습니다. 예측판은 매매 기능이 없는 정보 사이트이고,
@@ -1193,6 +1195,21 @@ def sync_robots(dry_run: bool = False) -> int:
             if not dry_run:
                 p.write_text(new, encoding="utf-8")
     return changed
+
+
+def write_index(dry_run: bool = False) -> bool:
+    """articles/index.html(목록)만 다시 쓴다 — 2시간 갱신용. 목록에는 심층 가이드만 싣는다."""
+    items = articles_lib.articles()
+    if not items:
+        return False
+    doc_html = render_index(items, articles_lib.load(), market_index(), articles_lib.daily_weeks(items))
+    p = articles_lib.ARTICLES_DIR / "index.html"
+    old = p.read_text(encoding="utf-8") if p.exists() else ""
+    if doc_html == old:
+        return False
+    if not dry_run:
+        p.write_text(doc_html, encoding="utf-8")
+    return True
 
 
 def main() -> int:
