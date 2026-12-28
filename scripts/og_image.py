@@ -206,7 +206,7 @@ def render(it: dict, votes: dict, updated_label: str) -> bytes:
 
     # ---- ② 글로벌 시장 확률 (크게) ---------------------------------------
     num_y = 372
-    d.text((MARGIN, num_y - 52), "글로벌 시장 확률 · YES", font=font("Bold", 21), fill=INK2)
+    d.text((MARGIN, num_y - 52), "시장이 본 확률", font=font("Bold", 21), fill=INK2)
     num_txt = f"{yes:.1f}%"
     nf = font("ExtraBold", 116)
     while tw(d, num_txt, nf) > 470 and nf.size > 70:

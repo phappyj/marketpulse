@@ -278,6 +278,12 @@
       : '<span class="dlt down" title="최근 24시간 변동">▼ ' + pct(Math.abs(n)) + 'p</span>';
   }
 
+  // 홈 목록에 보여 줄 이슈 — 정치 결과·분쟁 질문(hide_home)은 목록·TOP 3·인기 TOP 5 에서 뺀다(2026-12-28).
+  // 상세 페이지·itemByKey 는 그대로 전체 목록을 쓴다.
+  function listItems() {
+    return ((state.data && state.data.items) || []).filter(function (it) { return !it.hide_home; });
+  }
+
   function itemByKey(key) {
     var items = (state.data && state.data.items) || [];
     for (var i = 0; i < items.length; i++) { if (items[i].key === key) return items[i]; }
@@ -286,7 +292,7 @@
 
   /* ---------------- 1클릭 투표 ---------------- */
   /* 라벨 — 카드·상세 공용. 글로벌 시장 확률과 예측판 유저 투표를 같은 언어로 구분합니다. */
-  var LB_GLOBAL = '<span class="src-lb glob">🌐 글로벌 시장 확률<b class="y">YES</b></span>';
+  var LB_GLOBAL = '<span class="src-lb glob">🌐 시장이 본 확률</span>';
   var LB_USER = '<span class="src-lb user">🇰🇷 예측판 유저 투표</span>';
 
   function voteTotal(key) {
@@ -309,7 +315,7 @@
     var mine = state.mine[key] || "";
     var tip = tot
       ? "예측판 유저 투표 " + tot + "명 참여 (YES " + t.yes + " · NO " + t.no + ")" + (mine ? " · 내 선택 " + (mine === "yes" ? "YES" : "NO") : "")
-      : "예측판 유저 투표 — 위의 글로벌 시장 확률과 별개로, 당신의 판단은?";
+      : "예측판 유저 투표 — 위의 시장이 본 확률과 별개로, 당신의 판단은?";
     return '' +
       '<div class="vote-row" data-vote="' + esc(key) + '" role="group" aria-label="예측판 유저 투표">' +
         '<button type="button" class="vbtn yes' + (mine === "yes" ? " mine" : "") + '" data-choice="yes" aria-pressed="' + (mine === "yes") + '" title="' + esc(tip) + '">' +
@@ -325,7 +331,7 @@
   function renderFeatured() {
     var el = $("featured");
     if (!el) return;
-    var items = (state.data && state.data.items || []).filter(function (it) { return it.featured; })
+    var items = listItems().filter(function (it) { return it.featured; })
       .sort(function (a, b) { return (a.featured_rank || 9) - (b.featured_rank || 9); })
       .slice(0, 3);
     if (!items.length) { el.innerHTML = '<span class="loading">주요 이슈를 준비 중입니다.</span>'; return; }
@@ -343,7 +349,7 @@
   function renderSidebar() {
     var el = $("side-hot");
     if (!el || !state.data) return;
-    var items = (state.data.items || []).slice().sort(function (a, b) {
+    var items = listItems().slice().sort(function (a, b) {
       var fa = a.featured ? 1 : 0, fb = b.featured ? 1 : 0;
       if (fa !== fb) return fb - fa;
       return heatOf(b) - heatOf(a);
@@ -353,7 +359,7 @@
           '<span class="rk">' + (i + 1) + '</span>' +
           '<span class="hot-t">' +
             '<span class="ti">' + esc(it.title) + '</span>' +
-            '<span class="mt">' + esc(CAT_LABEL[it.category] || "기타") + ' · YES <b>' + pct(it.yes) + '%</b></span>' +
+            '<span class="mt">' + esc(CAT_LABEL[it.category] || "기타") + ' · 시장이 본 확률 <b>' + pct(it.yes) + '%</b></span>' +
           '</span>' +
         '</li>';
     }).join("");
@@ -403,7 +409,7 @@
     var el = $("grid");
     if (!el) return;
     var q = state.q.trim().toLowerCase();
-    var items = ((state.data && state.data.items) || []).filter(function (it) {
+    var items = listItems().filter(function (it) {
       if (state.cat !== "all" && it.category !== state.cat) return false;
       if (!q) return true;
       var hay = (it.title + " " + (it.question || "") + " " + (it.event_title || "") + " " + (it.option || "")).toLowerCase();
@@ -424,7 +430,7 @@
   }
 
   function updateTabCounts() {
-    var items = (state.data && state.data.items) || [];
+    var items = listItems();
     Array.prototype.forEach.call(document.querySelectorAll("#tabs .chip-btn"), function (tab) {
       var cat = tab.getAttribute("data-cat");
       var n = cat === "all" ? items.length : items.filter(function (i) { return i.category === cat; }).length;
@@ -1204,7 +1210,7 @@
         indexItems(data);
         if (!LIVE.applied) setStamp(data.updated_label || data.updated_at || "—");
         var pill = $("pill-count");
-        if (pill) pill.textContent = "오늘의 이슈 " + (data.count || (data.items || []).length) + "개";
+        if (pill) pill.textContent = "오늘의 이슈 " + listItems().length + "개";
         renderFeatured();
         renderCards();
         renderSidebar();

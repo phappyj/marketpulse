@@ -133,6 +133,12 @@ _BRAND_RULES = [
     (_re.compile(r"(?<![\w/.-])(?:Kalshi|KALSHI)(?![\w-])|칼시"), TAG_STORED),
     (_re.compile(r"(?<![\w/.-])(?:Polymarket|POLYMARKET)(?![\w-])|폴리마켓"), TAG_LIVE),
 ]
+# 2026-12-28: 배당·내기처럼 읽히는 표현도 공개 화면에서 걸러 '시장이 본 확률'로 맞춘다.
+#   (주식 '배당'·'배당락'은 그대로 둔다 — '배당률'만 바꾼다)
+_BRAND_RULES += [
+    (_re.compile(r"돈을\s*걸고\s*"), ""),          # '참가자들이 돈을 걸고 매긴 확률' → '참가자들이 매긴 확률'
+    (_re.compile(r"배당률"), "시장이 본 확률"),
+]
 _SKIP_KEYS = {"slug", "related_keys", "related_articles", "ref_topic", "category", "format", "url", "href"}
 
 

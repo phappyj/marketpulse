@@ -500,14 +500,14 @@ def render(store: dict, markets: dict, now: datetime) -> str:
         if r["href"]:
             q = f'<a href="{E(r["href"])}" lang="en">{q}</a> <span class="kp-note">(Korean page)</span>'
         mrows.append(
-            f'<tr><td data-l="Question">{q}</td><td class="n" data-l="Market odds (yes)">{r["yes"]:.1f}%</td>'
+            f'<tr><td data-l="Question">{q}</td><td class="n" data-l="Market-implied probability (yes)">{r["yes"]:.1f}%</td>'
             f'<td class="n" data-l="Price level (USD)">{E(level_usd)}</td>'
             f'<td class="n" data-l="Same level on Upbit">{E(level_krw)}</td>'
             f'<td class="n" data-l="Distance">{pct(dist)} from now</td></tr>')
     m_upd = fmt_kst(str(markets.get("updated_at") or "")) if markets.get("updated_at") else ""
     if mrows:
         markets_html = (
-            '<div class="kp-card"><table class="kp-t"><thead><tr><th>Market question</th><th class="n">Market odds (yes)</th>'
+            '<div class="kp-card"><table class="kp-t"><thead><tr><th>Market question</th><th class="n">Market-implied probability (yes)</th>'
             '<th class="n">Price level (global, USD)</th><th class="n">Same level on Upbit (KRW)</th>'
             f'<th class="n">Distance</th></tr></thead><tbody>{"".join(mrows)}</tbody></table>'
             f'<p class="kp-note">Odds as of {E(m_upd)}. "Same level on Upbit" applies today\'s exchange rate and today\'s '
@@ -573,7 +573,7 @@ def render(store: dict, markets: dict, now: datetime) -> str:
 <h2>How the premium has moved</h2>
 {trend_html or '<p class="kp-note">The range table appears once a few readings have been collected.</p>'}
 
-<h2>Market odds, converted into Upbit won prices</h2>
+<h2>Market-implied probabilities, converted into Upbit won prices</h2>
 <p>Public prediction markets ask questions such as "Will Bitcoin reach a given dollar price by a date?" Those levels are set in
 US dollars on global exchanges. Korean traders watch Upbit in won, and the premium moves every one of those levels. The table converts each
 open price question into the won price you would see on Upbit at today's exchange rate and premium.</p>
@@ -592,7 +592,7 @@ a negative number means a discount.</p>
 <p><b>Global price:</b> {E(", ".join(srcs) or "Coinbase Exchange or Kraken")} spot price in US dollars; when two sources respond, their average is used.</p>
 <p><b>Exchange rate:</b> {fx_line or "—"}. Reference rates are published once per business day, so on weekends and holidays the
 premium uses the last published rate and can drift by a few tenths of a percent.</p>
-<p><b>Market odds:</b> public prediction-market data collected by YECHEUKPAN every 2 hours. Odds are what market participants
+<p><b>Market-implied probability:</b> public prediction-market data collected by YECHEUKPAN every 2 hours. These are probabilities market participants
 priced; YECHEUKPAN does not calculate or guarantee them.</p>
 <p>Readings outside ±{PREMIUM_LIMIT:.0f}% or where global sources disagree by more than {GLOBAL_SPREAD_LIMIT:.0f}% are discarded.</p>
 </div>

@@ -55,7 +55,9 @@ DISCLAIMER = (
 )
 
 # 공개 피드에 절대 들어가면 안 되는 문자열(소문자 비교)
-BANNED = ["polymarket", "kalshi", "배당", "토토", "카지노"]
+# 2026-12-28: '배당' → '배당률'. 주식 배당(배당락·배당 마지막 매수일) 해설 제목이 '배당'에 걸려
+#   12월 27일부터 api/today.json 이 갱신되지 못했다(검증 실패 → 기존 파일 유지). 막으려던 것은 배당률(odds) 표현이다.
+BANNED = ["polymarket", "kalshi", "배당률", "토토", "카지노"]
 
 CATEGORY_FALLBACK = {
     "economy": "경제·금리",
