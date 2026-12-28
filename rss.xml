@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Mon, 28 Dec 2026 22:35:22 +0900</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 23:41:26 +0900</lastBuildDate>
     <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -58,6 +58,20 @@
       <category>연준 금리 인상</category>
     </item>
     <item>
+      <title>비트코인 연말·연초 확률 질문은 언제 끝나나 — 정오 12시(ET)가 새벽 2시(KST)인 이유</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-year-end-new-year-questions-resolution-time-et-kst-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-year-end-new-year-questions-resolution-time-et-kst-guide.html</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <description>해외 공개 예측 데이터의 비트코인 날짜 질문은 미국 동부시간 정오(12:00 ET)에 마감해 한국시간으로는 다음 날 새벽 2시에 끝납니다. 판정은 그 시점의 Binance BTC/USDT 1분봉 종가입니다. 12월 28일부터 1월 1일까지 질문의 마감 시각과 터치형·구간형·월평균형 질문의 차이, 연말 유동성이 얇을 때 확률이 흔들리는 이유를 정리했습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 마감 시간</category>
+      <category>비트코인 12월 31일</category>
+      <category>비트코인 1월 1일</category>
+      <category>비트코인 5만 달러 확률</category>
+      <category>비트코인 연말 확률</category>
+      <category>정오 12시 ET</category>
+    </item>
+    <item>
       <title>비트코인 48,771달러 — 배당 마지막 매수일 서울 개장, 5만 달러 확률 34.5%</title>
       <link>https://yecheukpan.kr/articles/bitcoin-48771-december-28-2026-seoul-open-dividend-last-buy-day-50000-odds-345.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-48771-december-28-2026-seoul-open-dividend-last-buy-day-50000-odds-345.html</guid>
@@ -70,6 +84,20 @@
       <category>비트코인 50000 확률</category>
       <category>비트코인 오전 시황</category>
       <category>배당 마지막 매수일</category>
+    </item>
+    <item>
+      <title>비트코인 48,589달러 — 뉴욕 개장·배당락 전날 밤, 새해 첫날 5만 달러 29.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-48589-december-28-2026-night-new-york-open-ex-dividend-eve-50000-odds-295.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-48589-december-28-2026-night-new-york-open-ex-dividend-eve-50000-odds-295.html</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 28일 밤 11시 33분(한국시간) 비트코인은 48,589달러로 24시간 전보다 2.49% 내렸습니다. 새벽 50,436달러에서 오후 47,680달러까지 밀렸다가 되돌린 값입니다. &#x27;1월 1일 50,000달러 이상&#x27; 확률은 29.5%(24시간 −16.5%포인트), 오늘 마감 질문은 3.1%입니다. 뉴욕은 23:30 다우 50,399.50(−0.28%)·나스닥 24,975.22(−0.84%)로 개장했고, 코스피는 5,139.09(−2.05%)로 마감했습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 48589</category>
+      <category>비트코인 12월 28일</category>
+      <category>비트코인 밤 시황</category>
+      <category>비트코인 5만 달러</category>
+      <category>비트코인 50000 확률</category>
+      <category>뉴욕 증시 개장</category>
     </item>
     <item>
       <title>연말 배당락일·배당 마지막 매수일 계산법 — 2026년 12월 29일 배당락과 기준일 확인</title>
