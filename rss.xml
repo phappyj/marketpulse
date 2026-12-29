@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Tue, 29 Dec 2026 08:35:32 +0900</lastBuildDate>
-    <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:19:30 +0900</lastBuildDate>
+    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -42,6 +42,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>공포·탐욕 지수 12가 말하는 것 — 극단적 공포 지수 읽는 법과 한계</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-fear-greed-index-extreme-fear-reading-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-fear-greed-index-extreme-fear-reading-guide.html</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+      <description>비트코인 공포·탐욕 지수는 12월 29일 12로 &#x27;극단적 공포&#x27; 구간에 있습니다. 0~100 지수의 구간별 의미, 변동성·모멘텀·소셜·설문·점유율 다섯 구성요소, 극단적 공포가 매수 신호인지를 둘러싼 상반된 시각, 펀딩비·미결제약정·김치 프리미엄과 함께 읽는 순서를 정리했습니다.</description>
+      <category>코인·금융</category>
+      <category>공포탐욕지수</category>
+      <category>공포 탐욕 지수 12</category>
+      <category>극단적 공포</category>
+      <category>비트코인 공포탐욕지수</category>
+      <category>Fear and Greed Index</category>
+      <category>크립토 공포탐욕 지수</category>
+    </item>
+    <item>
+      <title>비트코인 48,969달러 — 배당락일 서울 개장, 코스피 5,201.76(+1.22%)·SK하이닉스 +3.26%, 새해 첫날 5만 달러 36.0%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-48969-december-29-2026-seoul-open-ex-dividend-day-50000-odds-360.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-48969-december-29-2026-seoul-open-ex-dividend-day-50000-odds-360.html</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 29일 오전 9시 13분(한국시간) 비트코인은 48,969달러로 24시간 전보다 0.21% 내렸습니다. 밤사이 47,680달러 저점에서 2.7% 되돌린 값입니다. &#x27;1월 1일 50,000달러 이상&#x27; 확률은 36.0%(전날 밤 29.5%에서 6.5%포인트 상승)입니다. 배당락일 서울은 코스피 5,201.76(+1.22%)·SK하이닉스 1,171,000원(+3.26%)으로 출발했고, 뉴욕은 12월 28일 필라델피아 반도체 +0.84%로 마감했습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 48969</category>
+      <category>비트코인 12월 29일</category>
+      <category>비트코인 아침 시황</category>
+      <category>비트코인 5만 달러</category>
+      <category>비트코인 50000 확률</category>
+      <category>코스피 5201</category>
     </item>
     <item>
       <title>2027년 FOMC 회의 일정과 금리 전망 — 1월 27일 첫 회의, 25bp 인상 확률 89.5%</title>
