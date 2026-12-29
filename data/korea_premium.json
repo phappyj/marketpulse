@@ -1,24 +1,24 @@
 {
  "schema": 1,
  "latest": {
-  "t": "2026-12-29T11:35:29Z",
+  "t": "2026-12-29T12:37:23Z",
   "fx": 1339.4,
   "fx_date": "2026-12-28",
   "fx_source": "European Central Bank reference rate (via Frankfurter)",
   "assets": {
    "BTC": {
-    "krw": 65073000.0,
-    "usd": 48275.935,
-    "premium": 0.638,
+    "krw": 65199000.0,
+    "usd": 48332.845,
+    "premium": 0.714,
     "global_sources": [
      "Coinbase Exchange",
      "Kraken"
     ]
    },
    "ETH": {
-    "krw": 2086000.0,
-    "usd": 1548.435,
-    "premium": 0.58,
+    "krw": 2088000.0,
+    "usd": 1548.725,
+    "premium": 0.657,
     "global_sources": [
      "Coinbase Exchange",
      "Kraken"
@@ -201,6 +201,11 @@
    "t": "2026-12-29T11:35:29Z",
    "btc": 0.638,
    "eth": 0.58
+  },
+  {
+   "t": "2026-12-29T12:37:23Z",
+   "btc": 0.714,
+   "eth": 0.657
   }
  ]
 }

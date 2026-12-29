@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Tue, 29 Dec 2026 20:35:29 +0900</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 21:48:47 +0900</lastBuildDate>
     <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -44,6 +44,20 @@
       <category>주간 리포트</category>
     </item>
     <item>
+      <title>김치 프리미엄이란? 계산법과 원인 — 업비트 가격과 원·달러 환율로 읽는 법</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-kimchi-premium-calculation-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-kimchi-premium-calculation-guide.html</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+      <description>김치 프리미엄은 같은 비트코인이 국내 원화 거래소에서 해외보다 얼마나 비싸게 거래되는지 나타내는 비율입니다. 12월 29일 밤 업비트 65,172,000원과 원·달러 1,331.0원으로 계산하면 +1.2%입니다. 계산법, 네 가지 원인, 높은 프리미엄이 말해주는 것과 한계, 체크 순서를 정리했습니다.</description>
+      <category>코인·금융</category>
+      <category>김치 프리미엄</category>
+      <category>김치 프리미엄 계산</category>
+      <category>김치 프리미엄 계산법</category>
+      <category>김치 프리미엄 원인</category>
+      <category>업비트 김치 프리미엄</category>
+      <category>김프 계산</category>
+    </item>
+    <item>
       <title>공포·탐욕 지수 12가 말하는 것 — 극단적 공포 지수 읽는 법과 한계</title>
       <link>https://yecheukpan.kr/articles/bitcoin-fear-greed-index-extreme-fear-reading-guide.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-fear-greed-index-extreme-fear-reading-guide.html</guid>
@@ -70,6 +84,20 @@
       <category>비트코인 5만 달러</category>
       <category>비트코인 50000 확률</category>
       <category>코스피 5201</category>
+    </item>
+    <item>
+      <title>비트코인 48,373달러 — 배당락일 서울 마감 코스피 5,238.44(+1.93%), 새해 첫날 5만 달러 24.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-48373-december-29-2026-seoul-ex-dividend-close-50000-odds-245.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-48373-december-29-2026-seoul-ex-dividend-close-50000-odds-245.html</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 29일 밤 9시 38분(한국시간) 비트코인은 48,373달러로 24시간 전과 비슷한 수준(+0.03%)입니다. 오전 48,969달러에서 10시 49,319달러까지 오른 뒤 오후 8시 48,173달러까지 밀렸습니다. &#x27;1월 1일 50,000달러 이상&#x27; 확률은 36.0%에서 24.5%로 내렸고, 배당락일 서울은 코스피 5,238.44(+1.93%)·코스닥 761.80(+3.27%)으로 마감했습니다.</description>
+      <category>코인·금융</category>
+      <category>비트코인 48373</category>
+      <category>비트코인 12월 29일</category>
+      <category>비트코인 밤 시황</category>
+      <category>비트코인 5만 달러</category>
+      <category>비트코인 50000 확률</category>
+      <category>코스피 5238</category>
     </item>
     <item>
       <title>2027년 FOMC 회의 일정과 금리 전망 — 1월 27일 첫 회의, 25bp 인상 확률 89.5%</title>
