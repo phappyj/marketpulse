@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Wed, 30 Dec 2026 08:35:29 +0900</lastBuildDate>
-    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Wed, 30 Dec 2026 09:25:04 +0900</lastBuildDate>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -42,6 +42,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>미 10년물 국채금리 5% 시대 — 비트코인·코스피에 왜 부담인가, 실질금리와 기간프리미엄 읽는 법</title>
+      <link>https://yecheukpan.kr/articles/us-10-year-treasury-yield-5-percent-bitcoin-kospi-reading-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/us-10-year-treasury-yield-5-percent-bitcoin-kospi-reading-guide.html</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2026년 12월 29일 미 10년물 국채금리는 5.06%(장중 5.109%)로 2001년 이후 처음 5%를 넘겨 연말을 마감할 것으로 보입니다. 10년물 금리를 실질금리·기대 인플레이션·기간프리미엄으로 나눠 읽는 법, 주식·비트코인에 옮겨지는 경로, 4.75~5% 전망과 5.75~6% 위험 시나리오를 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>미 10년물 금리</category>
+      <category>10년물 국채금리 5%</category>
+      <category>미국 국채 금리 의미</category>
+      <category>실질금리</category>
+      <category>기간프리미엄</category>
+      <category>손익분기 인플레이션</category>
+    </item>
+    <item>
+      <title>코스피 5,148.85 개장(−1.71%) — 폐장일 반도체만 빠졌다, 비트코인 48,048달러·새해 첫날 5만 달러 19.0%</title>
+      <link>https://yecheukpan.kr/articles/kospi-5148-december-30-2026-closing-day-semiconductor-bitcoin-48048-new-year-odds-190.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5148-december-30-2026-closing-day-semiconductor-bitcoin-48048-new-year-odds-190.html</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 30일 2026년 마지막 거래일 아침 9시 17분, 코스피는 5,148.85(−1.71%)로 밀렸고 코스닥은 768.39(+0.87%)로 올랐습니다. 간밤 필라델피아 반도체 −1.94%와 트렌드포스 메모리 가격 전망에 삼성전자 −3.04%, SK하이닉스 −3.72%가 내렸습니다. 비트코인은 48,048달러로 새해 첫날 50,000달러 이상 확률이 24.5%에서 19.0%로 내렸습니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 5148</category>
+      <category>코스피 폐장일</category>
+      <category>12월 30일 코스피</category>
+      <category>삼성전자 175600</category>
+      <category>SK하이닉스 1114000</category>
+      <category>코스닥 768</category>
     </item>
     <item>
       <title>김치 프리미엄이란? 계산법과 원인 — 업비트 가격과 원·달러 환율로 읽는 법</title>
