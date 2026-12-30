@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Wed, 30 Dec 2026 20:35:27 +0900</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 21:47:56 +0900</lastBuildDate>
     <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -58,6 +58,20 @@
       <category>손익분기 인플레이션</category>
     </item>
     <item>
+      <title>코스피 5,177.80 폐장(−1.16%) — 2026년 +22.9% 마감, 비트코인 48,661달러·새해 첫날 5만 달러 22.0%</title>
+      <link>https://yecheukpan.kr/articles/kospi-5177-2026-year-end-close-229-percent-bitcoin-48661-new-year-odds-220.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5177-2026-year-end-close-229-percent-bitcoin-48661-new-year-odds-220.html</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 30일 2026년 마지막 거래일, 코스피는 5,177.80(−1.16%)으로 폐장하며 연간 22.9% 올랐고 코스닥은 779.11(+2.27%)로 마감해 연간 15.8% 내렸습니다. 삼성전자 −2.76%, SK하이닉스 −2.85% 속 삼성바이오로직스 +8.45%, LG에너지솔루션 +3.53%가 뛰었습니다. 비트코인은 48,661달러로 반등했고 새해 첫날 50,000달러 이상 확률은 22.0%입니다.</description>
+      <category>경제·금리</category>
+      <category>코스피 5177</category>
+      <category>코스피 폐장</category>
+      <category>2026년 코스피 연간 수익률</category>
+      <category>코스피 연간 상승률</category>
+      <category>코스닥 779</category>
+      <category>삼성전자 176100</category>
+    </item>
+    <item>
       <title>코스피 5,148.85 개장(−1.71%) — 폐장일 반도체만 빠졌다, 비트코인 48,048달러·새해 첫날 5만 달러 19.0%</title>
       <link>https://yecheukpan.kr/articles/kospi-5148-december-30-2026-closing-day-semiconductor-bitcoin-48048-new-year-odds-190.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/kospi-5148-december-30-2026-closing-day-semiconductor-bitcoin-48048-new-year-odds-190.html</guid>
@@ -70,6 +84,20 @@
       <category>삼성전자 175600</category>
       <category>SK하이닉스 1114000</category>
       <category>코스닥 768</category>
+    </item>
+    <item>
+      <title>FOMC 의사록 읽는 법 — 점도표 4.6%·&#x27;추가 인상&#x27; 문구·2027년 금리 경로 해석</title>
+      <link>https://yecheukpan.kr/articles/fomc-minutes-reading-guide-dot-plot-2027-rate-path.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/fomc-minutes-reading-guide-dot-plot-2027-rate-path.html</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <description>FOMC 의사록은 기준금리 결정문에 드러나지 않은 위원들의 논쟁을 보여줍니다. 12월 31일 새벽 4시(한국시간) 공개되는 12월 회의 의사록을 앞두고 점도표 중간값 4.6%, 9명 대 8명의 인상 횟수 분열, &#x27;several·some·many&#x27; 문구와 발표 전후 확인 순서를 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>FOMC 의사록</category>
+      <category>연준 의사록</category>
+      <category>FOMC 의사록 읽는 법</category>
+      <category>점도표 중간값</category>
+      <category>점도표 4.6%</category>
+      <category>2027년 금리 인상</category>
     </item>
     <item>
       <title>김치 프리미엄이란? 계산법과 원인 — 업비트 가격과 원·달러 환율로 읽는 법</title>
