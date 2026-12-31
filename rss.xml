@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2026 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Thu, 31 Dec 2026 21:08:37 +0900</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 21:38:05 +0900</lastBuildDate>
     <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -44,6 +44,20 @@
       <category>주간 리포트</category>
     </item>
     <item>
+      <title>2027년 1월 미국 경제 캘린더 — 고용보고서 1월 8일·CPI 1월 13일·FOMC 1월 26~27일 (한국시간)</title>
+      <link>https://yecheukpan.kr/articles/january-2027-us-economic-calendar-kst-cpi-jobs-fomc-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/january-2027-us-economic-calendar-kst-cpi-jobs-fomc-guide.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>2027년 1월 미국 경제지표 발표 일정을 한국시간으로 정리했습니다. 1월 8일 고용보고서, 1월 13일 CPI, 1월 26~27일 FOMC(결과 1월 28일 새벽 4시), 1월 28일 4분기 GDP와 12월 PCE, 휴장일(1/1·1/18)과 실적 시즌까지 한 표에 담았습니다.</description>
+      <category>경제·금리</category>
+      <category>2027년 1월 경제 캘린더</category>
+      <category>미국 경제지표 일정</category>
+      <category>1월 CPI 발표일</category>
+      <category>고용보고서 1월 8일</category>
+      <category>FOMC 1월 26 27일</category>
+      <category>미국 CPI 한국시간</category>
+    </item>
+    <item>
       <title>달러인덱스 107 · 원·달러 1,331원 · 엔화 162엔 — 달러 강세가 코스피와 비트코인에 옮겨지는 경로</title>
       <link>https://yecheukpan.kr/articles/dollar-index-107-usd-krw-1331-yen-162-kospi-bitcoin-guide.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/dollar-index-107-usd-krw-1331-yen-162-kospi-bitcoin-guide.html</guid>
@@ -56,6 +70,20 @@
       <category>달러인덱스 구성</category>
       <category>원달러 환율</category>
       <category>원달러 1330</category>
+    </item>
+    <item>
+      <title>비트코인 50,983달러, 2026년 마지막 밤 — 12월 31일 $50,000 85.5%·뉴욕 마지막 거래일 유가 5.7% 급등·2027년 1월 체크리스트</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-50983-december-31-2026-new-years-eve-nyse-final-day-2027-january-checklist.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-50983-december-31-2026-new-years-eve-nyse-final-day-2027-january-checklist.html</guid>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+      <description>12월 31일 21:34 비트코인은 50,983달러로 24시간 전보다 4.76% 올랐습니다. 오전 10시 51,725달러까지 오른 뒤 5만 달러 위에서 횡보 중이고, 12월 31일 50,000달러 이상 확률은 아침 51.0%에서 85.5%로 뛰었습니다. 뉴욕 마지막 거래일에는 유가가 5.7% 급등한 가운데 선물이 하락했습니다.</description>
+      <category>경제·금리</category>
+      <category>비트코인 5만 달러</category>
+      <category>비트코인 50983</category>
+      <category>비트코인 51000</category>
+      <category>비트코인 12월 31일</category>
+      <category>비트코인 새해 첫날</category>
+      <category>비트코인 1월 1일</category>
     </item>
     <item>
       <title>비트코인 5만 달러 돌파 — 새해 첫날 50,000달러 22.0%→51.5%, 뉴욕 3일 연속 하락·FOMC 의사록 매파</title>
