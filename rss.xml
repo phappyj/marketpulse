@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2027 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Fri, 01 Jan 2027 08:35:28 +0900</lastBuildDate>
-    <pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+    <lastBuildDate>Fri, 01 Jan 2027 09:19:52 +0900</lastBuildDate>
+    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -42,6 +42,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>정제 구리 15% 관세 시대 — 구리·유가가 물가와 금리, 코스피·비트코인으로 번지는 경로 읽는 법</title>
+      <link>https://yecheukpan.kr/articles/copper-15-percent-tariff-2027-inflation-rates-kospi-bitcoin-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/copper-15-percent-tariff-2027-inflation-rates-kospi-bitcoin-guide.html</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>미국이 2027년 1월 1일부터 정제 구리 수입에 15% 관세를 매기고 2028년에는 30%로 올립니다. 12월 31일 COMEX 구리는 10.9% 오르며 10년물 금리를 5.20%로 밀어올렸습니다. 구리·유가가 물가, 금리, 달러, 코스피와 비트코인으로 번지는 경로와 확인 순서를 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>구리 관세 15%</category>
+      <category>정제 구리 관세</category>
+      <category>구리 가격</category>
+      <category>COMEX 구리</category>
+      <category>LME 구리</category>
+      <category>구리 인플레이션</category>
+    </item>
+    <item>
+      <title>비트코인 49,432달러, 새해 첫 아침 — &#x27;12/31 $50,000&#x27; 정산 0%·뉴욕 2026 최종 마감·1/1 $50,000 24.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-49432-january-1-2027-new-year-morning-50000-settlement-zero-nyse-2026-final-close.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-49432-january-1-2027-new-year-morning-50000-settlement-zero-nyse-2026-final-close.html</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2027년 1월 1일 09:08 비트코인은 49,432달러입니다. 12월 31일 밤 50,983달러에서 밤사이 50,000달러가 무너지며 1월 1일 새벽 2시 정산된 &#x27;12/31 $50,000 이상&#x27; 질문은 0%(아니오)로 끝났습니다. 1월 1일 $50,000 이상 확률은 72.5%에서 24.5%로 내렸고, 뉴욕은 4일 연속 하락으로 2026년을 마쳤습니다.</description>
+      <category>경제·금리</category>
+      <category>비트코인 49432</category>
+      <category>비트코인 새해 첫날</category>
+      <category>비트코인 1월 1일</category>
+      <category>비트코인 5만 달러 정산</category>
+      <category>12월 31일 50000</category>
+      <category>뉴욕증시 2026 마감</category>
     </item>
     <item>
       <title>2027년 1월 미국 경제 캘린더 — 고용보고서 1월 8일·CPI 1월 13일·FOMC 1월 26~27일 (한국시간)</title>
