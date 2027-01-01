@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2027 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Fri, 01 Jan 2027 21:36:23 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 21:41:40 +0900</lastBuildDate>
     <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -44,6 +44,20 @@
       <category>주간 리포트</category>
     </item>
     <item>
+      <title>호르무즈 해협 기뢰·브렌트유 90달러 — 정유·항공·해운·코스피 1월 4일 개장 체크 가이드</title>
+      <link>https://yecheukpan.kr/articles/hormuz-strait-tanker-mines-oil-90-brent-kospi-airline-refiner-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/hormuz-strait-tanker-mines-oil-90-brent-kospi-airline-refiner-guide.html</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>브렌트유가 12월 31일 7.13% 오른 배럴당 90.33달러로 마감했습니다. 이란 혁명수비대는 호르무즈 해협 인근 유조선 기뢰 피격을 잇달아 발표했고, 5개국 외무장관은 1월 3일 테헤란에서 만납니다. 유가·운임·금리와 1월 4일 10시 코스피 첫 개장에서 업종별로 무엇을 확인할지 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>호르무즈 해협</category>
+      <category>호르무즈 봉쇄</category>
+      <category>유조선 기뢰</category>
+      <category>브렌트유 90달러</category>
+      <category>WTI 80달러</category>
+      <category>유가 급등</category>
+    </item>
+    <item>
       <title>정제 구리 15% 관세 시대 — 구리·유가가 물가와 금리, 코스피·비트코인으로 번지는 경로 읽는 법</title>
       <link>https://yecheukpan.kr/articles/copper-15-percent-tariff-2027-inflation-rates-kospi-bitcoin-guide.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/copper-15-percent-tariff-2027-inflation-rates-kospi-bitcoin-guide.html</guid>
@@ -56,6 +70,20 @@
       <category>COMEX 구리</category>
       <category>LME 구리</category>
       <category>구리 인플레이션</category>
+    </item>
+    <item>
+      <title>비트코인 49,433달러 신정 밤 — &#x27;1/1 $50,000&#x27; 24.5%→14.0%·이더리움 1,600 80.5%·1/4 개장 체크포인트</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-49433-january-1-2027-night-50000-odds-140-eth-1600-805-first-bell.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-49433-january-1-2027-night-50000-odds-140-eth-1600-805-first-bell.html</guid>
+      <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2027년 1월 1일 21:34 비트코인은 49,433달러로 아침과 제자리입니다. 1월 2일 새벽 2시 정산되는 &#x27;1/1 $50,000 이상&#x27; 확률은 24.5%에서 14.0%로 내렸고, 이더리움 $1,600 확률은 52.0%에서 80.5%로 뛰었습니다. 12월 수출 1,413억 달러·호르무즈 기뢰 보도·미 10년물 5.20%가 1월 4일 첫 개장을 기다립니다.</description>
+      <category>경제·금리</category>
+      <category>비트코인 49433</category>
+      <category>비트코인 1월 1일 밤</category>
+      <category>비트코인 5만 달러</category>
+      <category>1월 2일 50000 정산</category>
+      <category>이더리움 1600</category>
+      <category>ETH 1600 80.5%</category>
     </item>
     <item>
       <title>비트코인 49,432달러, 새해 첫 아침 — &#x27;12/31 $50,000&#x27; 정산 0%·뉴욕 2026 최종 마감·1/1 $50,000 24.5%</title>

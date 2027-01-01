@@ -1,8 +1,8 @@
 {
  "schema": 1,
  "site": "예측판 YECHEUKPAN",
- "updated_at": "2027-01-01T21:36:15+09:00",
- "updated_at_utc": "2027-01-01T12:36:15+00:00",
+ "updated_at": "2027-01-01T21:36:56+09:00",
+ "updated_at_utc": "2027-01-01T12:36:56+00:00",
  "updated_label": "2027년 1월 1일 21:36 (KST)",
  "source": "해외 공개 예측 데이터",
  "sources": [
@@ -20,7 +20,7 @@
   }
  ],
  "source_note": "해외 공개 예측 데이터(비베팅 정보 지표)를 한국어로 정리했습니다. 베팅·거래 기능은 제공하지 않습니다.",
- "pool_size": 1953,
+ "pool_size": 1934,
  "count": 27,
  "categories": [
   {

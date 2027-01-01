@@ -5,10 +5,10 @@
   "lang": "ko-KR",
   "title": "예측판 오늘의 확률 — AI용 요약 피드",
   "description": "해외 공개 예측 데이터(비베팅 정보 지표)의 마켓 가격을 확률(%)로 환산해 한국어로 정리하는 정보 사이트입니다. 매매·입금·베팅 기능은 제공하지 않고, 한국 정치·선거 마켓은 다루지 않습니다.",
-  "updated_at": "2027-01-01T21:36:15+09:00",
-  "updated_at_utc": "2027-01-01T12:36:15+00:00",
+  "updated_at": "2027-01-01T21:36:56+09:00",
+  "updated_at_utc": "2027-01-01T12:36:56+00:00",
   "updated_label": "2027년 1월 1일 21:36 (KST)",
-  "generated_at": "2027-01-01T21:36:23+09:00",
+  "generated_at": "2027-01-01T21:41:40+09:00",
   "source": "해외 공개 예측 데이터 기반 · 매매·투자 권유 아님",
   "source_note": "해외 공개 예측 데이터(비베팅 정보 지표)를 한국어로 정리했습니다. 베팅·거래 기능은 제공하지 않습니다.",
   "disclaimer": "확률은 예측시장 참여자들이 매긴 가격이지 예측판의 전망이 아닙니다. 정보 제공 전용이며 투자·베팅 권유가 아닙니다.",
@@ -320,8 +320,8 @@
       "explain": "코인·금융 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will the price of Bitcoin be above $50,000 on January 1?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다. 최근 24시간 동안 시장이 본 확률이 61.0%p 하락했습니다.",
       "issue_url": "https://yecheukpan.kr/issues/bitcoin-above-50k-on-january-1-2027-odds.html",
       "issue_path": "/issues/bitcoin-above-50k-on-january-1-2027-odds.html",
-      "article_url": null,
-      "article_title": null
+      "article_url": "https://yecheukpan.kr/articles/bitcoin-49433-january-1-2027-night-50000-odds-140-eth-1600-805-first-bell.html",
+      "article_title": "비트코인 49,433달러 신정 밤 — '1/1 $50,000' 24.5%→14.0%·이더리움 1,600 80.5%·1/4 개장 체크포인트"
     },
     {
       "id": "auto-8142541",
@@ -340,8 +340,8 @@
       "explain": "코인·금융 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will Bitcoin dip to $48,000 December 28-January 3?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다. 최근 24시간 동안 시장이 본 확률이 17.5%p 상승했습니다.",
       "issue_url": "https://yecheukpan.kr/issues/bitcoin-dip-to-48k-december-28-january-3-2027-odds.html",
       "issue_path": "/issues/bitcoin-dip-to-48k-december-28-january-3-2027-odds.html",
-      "article_url": null,
-      "article_title": null
+      "article_url": "https://yecheukpan.kr/articles/bitcoin-49433-january-1-2027-night-50000-odds-140-eth-1600-805-first-bell.html",
+      "article_title": "비트코인 49,433달러 신정 밤 — '1/1 $50,000' 24.5%→14.0%·이더리움 1,600 80.5%·1/4 개장 체크포인트"
     },
     {
       "id": "auto-8085205",
@@ -380,8 +380,8 @@
       "explain": "코인·금융 분야의 글로벌 예측시장 마켓으로, 원문 질문은 \"Will Bitcoin reach $52,000 on January 1?\"입니다. 표시된 확률은 이 마켓에 참여한 전 세계 참가자들이 매긴 기대값(0~100%)이며, 확률 60%는 '60%의 확률로 일어난다'와 같은 의미로 읽으면 됩니다.",
       "issue_url": "https://yecheukpan.kr/issues/bitcoin-reach-52k-on-january-1-2027-odds.html",
       "issue_path": "/issues/bitcoin-reach-52k-on-january-1-2027-odds.html",
-      "article_url": null,
-      "article_title": null
+      "article_url": "https://yecheukpan.kr/articles/bitcoin-49433-january-1-2027-night-50000-odds-140-eth-1600-805-first-bell.html",
+      "article_title": "비트코인 49,433달러 신정 밤 — '1/1 $50,000' 24.5%→14.0%·이더리움 1,600 80.5%·1/4 개장 체크포인트"
     },
     {
       "id": "kxopenshare-27jan04-15.0",
@@ -560,8 +560,8 @@
       "explain": "호르무즈 해협 통항이 언제 정상으로 돌아올지를 시점별로 묻는 해외 공개 예측 데이터입니다. 전 세계 원유·LNG 물동량의 길목이라 유가·해운 운임에 직접 영향을 줍니다.",
       "issue_url": "https://yecheukpan.kr/issues/hormuz-strait-reopen-by-2027-jul-1-odds.html",
       "issue_path": "/issues/hormuz-strait-reopen-by-2027-jul-1-odds.html",
-      "article_url": null,
-      "article_title": null
+      "article_url": "https://yecheukpan.kr/articles/hormuz-strait-tanker-mines-oil-90-brent-kospi-airline-refiner-guide.html",
+      "article_title": "호르무즈 해협 기뢰·브렌트유 90달러 — 정유·항공·해운·코스피 1월 4일 개장 체크 가이드"
     },
     {
       "id": "kxtrumpout27-27-28",
@@ -666,6 +666,26 @@
       "headline": "15% → 30%"
     },
     {
+      "title": "비트코인 49,433달러 신정 밤 — '1/1 $50,000' 24.5%→14.0%·이더리움 1,600 80.5%·1/4 개장 체크포인트",
+      "url": "https://yecheukpan.kr/articles/bitcoin-49433-january-1-2027-night-50000-odds-140-eth-1600-805-first-bell.html",
+      "path": "/articles/bitcoin-49433-january-1-2027-night-50000-odds-140-eth-1600-805-first-bell.html",
+      "summary": "새해 첫날 서울과 뉴욕이 쉬는 사이 비트코인은 49,100~49,600달러 좁은 범위에서 제자리였다. 5만 달러 확률은 14.0%로 내려앉았고, 반대로 이더리움 1,600달러 확률은 80.5%로 뛰었다.",
+      "category": "economy",
+      "published": "2027-01-01",
+      "data_as_of": "2027-01-01 21:34 (KST)",
+      "headline": "49,433"
+    },
+    {
+      "title": "호르무즈 해협 기뢰·브렌트유 90달러 — 정유·항공·해운·코스피 1월 4일 개장 체크 가이드",
+      "url": "https://yecheukpan.kr/articles/hormuz-strait-tanker-mines-oil-90-brent-kospi-airline-refiner-guide.html",
+      "path": "/articles/hormuz-strait-tanker-mines-oil-90-brent-kospi-airline-refiner-guide.html",
+      "summary": "유가를 밀어올린 것은 수급이 아니라 호르무즈의 기뢰와 공습 보도였다. 1월 3일 테헤란 회담과 1월 4일 첫 개장을 앞두고 유가·운임·금리가 업종별로 갈리는 경로를 짚는다.",
+      "category": "economy",
+      "published": "2027-01-01",
+      "data_as_of": "2027-01-01 21:34 (KST)",
+      "headline": "90.33"
+    },
+    {
       "title": "비트코인 5만 달러 돌파 — 새해 첫날 50,000달러 22.0%→51.5%, 뉴욕 3일 연속 하락·FOMC 의사록 매파",
       "url": "https://yecheukpan.kr/articles/bitcoin-50085-december-31-2026-50000-reclaim-fomc-minutes-new-year-odds-515.html",
       "path": "/articles/bitcoin-50085-december-31-2026-50000-reclaim-fomc-minutes-new-year-odds-515.html",
@@ -674,26 +694,6 @@
       "published": "2026-12-31",
       "data_as_of": "2026-12-31 09:08 (KST)",
       "headline": "50,085"
-    },
-    {
-      "title": "달러인덱스 107 · 원·달러 1,331원 · 엔화 162엔 — 달러 강세가 코스피와 비트코인에 옮겨지는 경로",
-      "url": "https://yecheukpan.kr/articles/dollar-index-107-usd-krw-1331-yen-162-kospi-bitcoin-guide.html",
-      "path": "/articles/dollar-index-107-usd-krw-1331-yen-162-kospi-bitcoin-guide.html",
-      "summary": "달러인덱스는 미국 달러가 유로·엔화·파운드 등 6개 통화에 대해 얼마나 강한지 보여주는 지표다. 지수가 107에 가까우면 원화·신흥국 자산과 비트코인에 어떤 경로로 부담이 오는지, 지금 숫자로 읽는 순서를 정리했다.",
-      "category": "economy",
-      "published": "2026-12-31",
-      "data_as_of": "2026-12-31 09:08 (KST)",
-      "headline": "106.98"
-    },
-    {
-      "title": "비트코인 50,983달러, 2026년 마지막 밤 — 12월 31일 $50,000 85.5%·뉴욕 마지막 거래일 유가 5.7% 급등·2027년 1월 체크리스트",
-      "url": "https://yecheukpan.kr/articles/bitcoin-50983-december-31-2026-new-years-eve-nyse-final-day-2027-january-checklist.html",
-      "path": "/articles/bitcoin-50983-december-31-2026-new-years-eve-nyse-final-day-2027-january-checklist.html",
-      "summary": "2026년 마지막 밤, 비트코인은 5만 달러 위에서 하루를 마치고 있다. 새벽 3시 48,190달러에서 반등해 오전 10시 51,725달러를 찍었고, '12월 31일 50,000달러 이상' 확률은 85.5%까지 올랐다. 뉴욕은 마지막 거래일을 유가 급등과 함께 하락 출발했다.",
-      "category": "economy",
-      "published": "2026-12-31",
-      "data_as_of": "2026-12-31 21:34 (KST)",
-      "headline": "50,983"
     }
   ],
   "weekly_report": {
