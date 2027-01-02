@@ -6,7 +6,7 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2027 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sat, 02 Jan 2027 20:35:31 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 21:47:16 +0900</lastBuildDate>
     <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
@@ -44,6 +44,20 @@
       <category>주간 리포트</category>
     </item>
     <item>
+      <title>주말 유가 급등은 어디서 확인하나 — 24시간 원유 퍼프·1월 4일 개장 갭, WTI·브렌트·정유·항공·코스피로 전달되는 순서</title>
+      <link>https://yecheukpan.kr/articles/weekend-oil-24h-perp-futures-reopen-gap-wti-brent-refiner-airline-kospi-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/weekend-oil-24h-perp-futures-reopen-gap-wti-brent-refiner-airline-kospi-guide.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <description>뉴욕·런던 유가 선물이 닫힌 주말에 공습 같은 충격이 나오면 어디서 가격을 봐야 할까요. 24시간 원유 퍼프의 읽는 법과 세 가지 함정, 1월 4일 08:00 KST 선물 재개 갭, 유가가 정유·항공·화학·코스피·비트코인으로 전달되는 순서를 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>주말 유가</category>
+      <category>유가 선물 휴장</category>
+      <category>24시간 유가</category>
+      <category>원유 퍼프</category>
+      <category>WTI 퍼프</category>
+      <category>브렌트유 주말</category>
+    </item>
+    <item>
       <title>확전 리스크오프 가이드 — 이란 공습·호르무즈 봉쇄 때 유가·금·달러·비트코인·방산주가 움직이는 순서</title>
       <link>https://yecheukpan.kr/articles/geopolitical-shock-risk-off-oil-gold-dollar-bitcoin-defense-stocks-guide.html</link>
       <guid isPermaLink="true">https://yecheukpan.kr/articles/geopolitical-shock-risk-off-oil-gold-dollar-bitcoin-defense-stocks-guide.html</guid>
@@ -56,6 +70,20 @@
       <category>유가 급등</category>
       <category>금값 상승</category>
       <category>달러 인덱스</category>
+    </item>
+    <item>
+      <title>비트코인 47,000달러 보합 — 유가만 91달러, 23:00 트럼프 기자회견·22:30 이란 터미널 봉쇄 앞두고 WTI 1월 $90 93.5%</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-47000-oil-91-january-2-2027-trump-press-conference-hormuz-tanker-ban-50k-705.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-47000-oil-91-january-2-2027-trump-press-conference-hormuz-tanker-ban-50k-705.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2027년 1월 2일 21:39 비트코인은 47,000달러로 아침 46,909달러와 사실상 같은 수준입니다. 반면 주말 24시간 시장의 WTI는 91.37달러(+10.2%), 브렌트는 99.88달러(+8.3%)로 뛰었고 WTI 1월 $100 확률은 61.1%입니다. 22:30 이란 유류터미널 접안 금지와 23:00 트럼프 기자회견이 다음 변수입니다.</description>
+      <category>경제·금리</category>
+      <category>비트코인 47000</category>
+      <category>비트코인 보합</category>
+      <category>유가 91달러</category>
+      <category>WTI 90달러</category>
+      <category>브렌트 99달러</category>
+      <category>트럼프 기자회견</category>
     </item>
     <item>
       <title>비트코인 46,909달러 — 미·이스라엘 이란 공습 &#x27;트루 얼라이언스&#x27;에 24h −5.13%, &#x27;1/1 $50,000&#x27; 0% 정산</title>
