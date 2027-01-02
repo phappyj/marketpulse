@@ -6,8 +6,8 @@
     <description>해외 공개 예측 데이터가 매긴 확률로 읽는 경제·코인·AI 뉴스. 시장이 지금 몇 %로 보고 있는지 숫자와 근거로 정리한 확률 리포트.</description>
     <language>ko-KR</language>
     <copyright>© 2027 예측판 YECHEUKPAN</copyright>
-    <lastBuildDate>Sat, 02 Jan 2027 08:35:31 +0900</lastBuildDate>
-    <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
+    <lastBuildDate>Sat, 02 Jan 2027 09:29:34 +0900</lastBuildDate>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
     <ttl>120</ttl>
     <generator>build_rss.py</generator>
     <atom:link href="https://yecheukpan.kr/rss.xml" rel="self" type="application/rss+xml"/>
@@ -42,6 +42,34 @@
       <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
       <description>예측판 방문자 투표와 해외 공개 예측 데이터를 같은 질문으로 비교했습니다. 질문 25개 · 판정 0개 · 표본 부족 25개.</description>
       <category>주간 리포트</category>
+    </item>
+    <item>
+      <title>확전 리스크오프 가이드 — 이란 공습·호르무즈 봉쇄 때 유가·금·달러·비트코인·방산주가 움직이는 순서</title>
+      <link>https://yecheukpan.kr/articles/geopolitical-shock-risk-off-oil-gold-dollar-bitcoin-defense-stocks-guide.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/geopolitical-shock-risk-off-oil-gold-dollar-bitcoin-defense-stocks-guide.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <description>미·이스라엘의 이란 공습 재개로 브렌트유가 94달러대로 올라서고 비트코인은 46,909달러까지 밀렸습니다. 확전 국면에서 유가, 금, 달러, 미국 10년물, 비트코인, 방산·정유·항공·코스피가 어떤 순서로 반응하는지와 확인할 숫자 5개를 정리했습니다.</description>
+      <category>경제·금리</category>
+      <category>확전 리스크오프</category>
+      <category>이란 공습</category>
+      <category>호르무즈 봉쇄</category>
+      <category>유가 급등</category>
+      <category>금값 상승</category>
+      <category>달러 인덱스</category>
+    </item>
+    <item>
+      <title>비트코인 46,909달러 — 미·이스라엘 이란 공습 &#x27;트루 얼라이언스&#x27;에 24h −5.13%, &#x27;1/1 $50,000&#x27; 0% 정산</title>
+      <link>https://yecheukpan.kr/articles/bitcoin-46909-january-2-2027-us-israel-iran-strikes-50000-no-48000-odds-175.html</link>
+      <guid isPermaLink="true">https://yecheukpan.kr/articles/bitcoin-46909-january-2-2027-us-israel-iran-strikes-50000-no-48000-odds-175.html</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <description>2027년 1월 2일 09:18 비트코인은 46,909달러로 24시간 전보다 5.13% 내렸습니다. 미·이스라엘의 이란 공습 재개로 06:00 한 시간에 1,450달러가 빠졌고, &#x27;1/1 $50,000 이상&#x27;은 0%로 정산됐습니다. 1/2 $48,000은 17.5%, 이란 휴전 확률은 0.1%입니다.</description>
+      <category>경제·금리</category>
+      <category>비트코인 46909</category>
+      <category>비트코인 급락</category>
+      <category>이란 공습</category>
+      <category>트루 얼라이언스</category>
+      <category>미국 이스라엘 이란</category>
+      <category>1월 2일 비트코인</category>
     </item>
     <item>
       <title>호르무즈 해협 기뢰·브렌트유 90달러 — 정유·항공·해운·코스피 1월 4일 개장 체크 가이드</title>
